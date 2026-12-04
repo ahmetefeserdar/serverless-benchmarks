@@ -1,0 +1,76 @@
+{
+  "version": "0.1",
+  "trace_id": "muse-webfetch-001-r04",
+  "task": "What is serverless computing and how does it differ from cloud computing in general? Use Wikipedia.",
+  "source": {
+    "kind": "recorded",
+    "model": "muse-spark-1.3-contributor",
+    "agent": "minimal-loop",
+    "recorded_at": "2026-12-02"
+  },
+  "steps": [
+    {
+      "id": 1,
+      "type": "llm",
+      "latency_s": 1.965,
+      "input_tokens": 653,
+      "output_tokens": 308
+    },
+    {
+      "id": 2,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "page": "Serverless_computing"
+      },
+      "group": 1
+    },
+    {
+      "id": 3,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "page": "Cloud_computing"
+      },
+      "group": 1
+    },
+    {
+      "id": 4,
+      "type": "llm",
+      "latency_s": 3.998,
+      "input_tokens": 4099,
+      "output_tokens": 558
+    },
+    {
+      "id": 5,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "start_index": 5000,
+        "page": "Cloud_computing"
+      },
+      "group": 2
+    },
+    {
+      "id": 6,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "start_index": 5000,
+        "page": "Serverless_computing"
+      },
+      "group": 2
+    },
+    {
+      "id": 7,
+      "type": "llm",
+      "latency_s": 4.756,
+      "input_tokens": 6432,
+      "output_tokens": 695
+    }
+  ]
+}

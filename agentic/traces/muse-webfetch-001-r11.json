@@ -1,0 +1,104 @@
+{
+  "version": "0.1",
+  "trace_id": "muse-webfetch-001-r11",
+  "task": "What is serverless computing and how does it differ from cloud computing in general? Use Wikipedia.",
+  "source": {
+    "kind": "recorded",
+    "model": "muse-spark-1.3-contributor",
+    "agent": "minimal-loop",
+    "recorded_at": "2026-12-02"
+  },
+  "steps": [
+    {
+      "id": 1,
+      "type": "llm",
+      "latency_s": 1.631,
+      "input_tokens": 653,
+      "output_tokens": 261
+    },
+    {
+      "id": 2,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "page": "Serverless_computing"
+      },
+      "group": 1
+    },
+    {
+      "id": 3,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "page": "Cloud_computing"
+      },
+      "group": 1
+    },
+    {
+      "id": 4,
+      "type": "llm",
+      "latency_s": 2.857,
+      "input_tokens": 4099,
+      "output_tokens": 323
+    },
+    {
+      "id": 5,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "start_index": 5000,
+        "page": "Cloud_computing"
+      },
+      "group": 2
+    },
+    {
+      "id": 6,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "start_index": 5000,
+        "page": "Serverless_computing"
+      },
+      "group": 2
+    },
+    {
+      "id": 7,
+      "type": "llm",
+      "latency_s": 5.156,
+      "input_tokens": 6430,
+      "output_tokens": 710
+    },
+    {
+      "id": 8,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "start_index": 10000,
+        "page": "Cloud_computing"
+      },
+      "group": 3
+    },
+    {
+      "id": 9,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "page": "Function_as_a_service"
+      },
+      "group": 3
+    },
+    {
+      "id": 10,
+      "type": "llm",
+      "latency_s": 7.138,
+      "input_tokens": 8890,
+      "output_tokens": 949
+    }
+  ]
+}

@@ -39,6 +39,8 @@ Format, fields and decisions: [`TRACE_FORMAT.md`](TRACE_FORMAT.md).
 | `agentic/traces/` | recorded and synthetic traces (`*.transcript.json` are local only, ignored) | all |
 | `agentic/results/` | replay outputs (ignored by git; regenerate) | — |
 | `agentic/PLAN.md` | roles and milestones | — |
+| `agentic/DECISIONS.md` | design decisions: choice, alternatives, why (report: design section) | all |
+| `agentic/experiments/` | one file per experiment: question, setup, hypothesis written before the run, results, verdict | all |
 
 Category number 700 because 600 is taken by SeBS workflows. Each benchmark: `config.json`,
 `input.py` (`generate_input`, `validate_output`, sizes test/small/large), `python/function.py`.
