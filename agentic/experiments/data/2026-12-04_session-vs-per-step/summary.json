@@ -1,0 +1,1026 @@
+[
+ {
+  "point": "synthetic",
+  "scale": 0,
+  "mode": "one-call",
+  "billed_s": 2.0123688049998236,
+  "total_s": 2.0124922819995845,
+  "billed_reps": [
+   2.0929024810002375,
+   2.0123688049998236,
+   2.006114143000559
+  ],
+  "total_reps": [
+   2.0930279069998505,
+   2.0124922819995845,
+   2.0062362980006583
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.98,
+    "cpu_mhz_avg": 3871
+   },
+   {
+    "rep": 1,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.9,
+    "cpu_mhz_avg": 2819
+   },
+   {
+    "rep": 2,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.99,
+    "cpu_mhz_avg": 2312
+   }
+  ],
+  "download_ms": 14.93,
+  "extract_ms": 42.68,
+  "save_ms": 0,
+  "upload_ms": 0,
+  "deps_restore_ms": 0,
+  "llm_wait_ms": 0.12
+ },
+ {
+  "point": "synthetic",
+  "scale": 0,
+  "mode": "per-step",
+  "billed_s": 2.195801762000883,
+  "total_s": 2.196041526999579,
+  "billed_reps": [
+   2.2249526139994487,
+   2.195801762000883,
+   2.1949543660002746
+  ],
+  "total_reps": [
+   2.2251909859996886,
+   2.196041526999579,
+   2.1951576170004046
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.98,
+    "cpu_mhz_avg": 3159
+   },
+   {
+    "rep": 1,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.9,
+    "cpu_mhz_avg": 1250
+   },
+   {
+    "rep": 2,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.99,
+    "cpu_mhz_avg": 978
+   }
+  ],
+  "download_ms": 23.5,
+  "extract_ms": 134.57,
+  "save_ms": 33.09,
+  "upload_ms": 12.879999999999999,
+  "deps_restore_ms": 0.0,
+  "llm_wait_ms": 0.0
+ },
+ {
+  "point": "synthetic",
+  "scale": 0.25,
+  "mode": "one-call",
+  "billed_s": 2.4324162229995636,
+  "total_s": 2.712722436000149,
+  "billed_reps": [
+   2.4455792210001164,
+   2.4283449759996074,
+   2.4324162229995636
+  ],
+  "total_reps": [
+   2.725979501000438,
+   2.7086233509999147,
+   2.712722436000149
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.99,
+    "cpu_mhz_avg": 2026
+   },
+   {
+    "rep": 1,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.84,
+    "cpu_mhz_avg": 1487
+   },
+   {
+    "rep": 2,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.77,
+    "cpu_mhz_avg": 1179
+   }
+  ],
+  "download_ms": 16.96,
+  "extract_ms": 30.47,
+  "save_ms": 0,
+  "upload_ms": 0,
+  "deps_restore_ms": 0,
+  "llm_wait_ms": 387.74
+ },
+ {
+  "point": "synthetic",
+  "scale": 0.25,
+  "mode": "per-step",
+  "billed_s": 2.242164401998707,
+  "total_s": 2.9102932610003336,
+  "billed_reps": [
+   2.242164401998707,
+   2.222529622001275,
+   2.280128202999549
+  ],
+  "total_reps": [
+   2.9102932610003336,
+   2.890912016000584,
+   2.948276950000036
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.91,
+    "cpu_mhz_avg": 814
+   },
+   {
+    "rep": 1,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.84,
+    "cpu_mhz_avg": 851
+   },
+   {
+    "rep": 2,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.77,
+    "cpu_mhz_avg": 1120
+   }
+  ],
+  "download_ms": 28.94,
+  "extract_ms": 151.04,
+  "save_ms": 40.62,
+  "upload_ms": 13.21,
+  "deps_restore_ms": 0.0,
+  "llm_wait_ms": 0.0
+ },
+ {
+  "point": "synthetic",
+  "scale": 0.5,
+  "mode": "one-call",
+  "billed_s": 2.819913517999339,
+  "total_s": 3.38041387299927,
+  "billed_reps": [
+   2.8162514420009757,
+   2.819913517999339,
+   2.8253927150008167
+  ],
+  "total_reps": [
+   3.3767310330003966,
+   3.38041387299927,
+   3.385837657000593
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.71,
+    "cpu_mhz_avg": 740
+   },
+   {
+    "rep": 1,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.65,
+    "cpu_mhz_avg": 1208
+   },
+   {
+    "rep": 2,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.47,
+    "cpu_mhz_avg": 991
+   }
+  ],
+  "download_ms": 17.21,
+  "extract_ms": 41.63,
+  "save_ms": 0,
+  "upload_ms": 0,
+  "deps_restore_ms": 0,
+  "llm_wait_ms": 775.24
+ },
+ {
+  "point": "synthetic",
+  "scale": 0.5,
+  "mode": "per-step",
+  "billed_s": 2.2558906759995807,
+  "total_s": 3.5915830670001014,
+  "billed_reps": [
+   2.2558906759995807,
+   2.2886905129998922,
+   2.2347039950009275
+  ],
+  "total_reps": [
+   3.5915830670001014,
+   3.624307682000108,
+   3.5706095839996124
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.65,
+    "cpu_mhz_avg": 1240
+   },
+   {
+    "rep": 1,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.6,
+    "cpu_mhz_avg": 806
+   },
+   {
+    "rep": 2,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.47,
+    "cpu_mhz_avg": 934
+   }
+  ],
+  "download_ms": 32.0,
+  "extract_ms": 162.07,
+  "save_ms": 40.65,
+  "upload_ms": 17.43,
+  "deps_restore_ms": 0.0,
+  "llm_wait_ms": 0.0
+ },
+ {
+  "point": "synthetic",
+  "scale": 1,
+  "mode": "one-call",
+  "billed_s": 3.6272292680005194,
+  "total_s": 4.747452067000268,
+  "billed_reps": [
+   3.627114767999956,
+   3.6360920070001157,
+   3.6272292680005194
+  ],
+  "total_reps": [
+   4.747344659999726,
+   4.756415177000235,
+   4.747452067000268
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.35,
+    "cpu_mhz_avg": 1127
+   },
+   {
+    "rep": 1,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.38,
+    "cpu_mhz_avg": 2464
+   },
+   {
+    "rep": 2,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.48,
+    "cpu_mhz_avg": 1058
+   }
+  ],
+  "download_ms": 16.57,
+  "extract_ms": 30.45,
+  "save_ms": 0,
+  "upload_ms": 0,
+  "deps_restore_ms": 0,
+  "llm_wait_ms": 1550.33
+ },
+ {
+  "point": "synthetic",
+  "scale": 1,
+  "mode": "per-step",
+  "billed_s": 2.2691241530001207,
+  "total_s": 4.939672583999709,
+  "billed_reps": [
+   2.2691241530001207,
+   2.3464363259990932,
+   2.265394661000755
+  ],
+  "total_reps": [
+   4.939672583999709,
+   5.0168718389995774,
+   4.936069405000126
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.32,
+    "cpu_mhz_avg": 2396
+   },
+   {
+    "rep": 1,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.35,
+    "cpu_mhz_avg": 906
+   },
+   {
+    "rep": 2,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.44,
+    "cpu_mhz_avg": 1892
+   }
+  ],
+  "download_ms": 28.810000000000002,
+  "extract_ms": 145.22,
+  "save_ms": 32.81,
+  "upload_ms": 15.149999999999999,
+  "deps_restore_ms": 0.0,
+  "llm_wait_ms": 0.0
+ },
+ {
+  "point": "synthetic",
+  "scale": 2,
+  "mode": "one-call",
+  "billed_s": 5.154176643999563,
+  "total_s": 7.394655607999994,
+  "billed_reps": [
+   5.171069544000602,
+   5.149091649000184,
+   5.154176643999563
+  ],
+  "total_reps": [
+   7.411470717000157,
+   7.389292528000624,
+   7.394655607999994
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.41,
+    "cpu_mhz_avg": 859
+   },
+   {
+    "rep": 1,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.24,
+    "cpu_mhz_avg": 876
+   },
+   {
+    "rep": 2,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.25,
+    "cpu_mhz_avg": 819
+   }
+  ],
+  "download_ms": 14.38,
+  "extract_ms": 30.06,
+  "save_ms": 0,
+  "upload_ms": 0,
+  "deps_restore_ms": 0,
+  "llm_wait_ms": 3100.44
+ },
+ {
+  "point": "synthetic",
+  "scale": 2,
+  "mode": "per-step",
+  "billed_s": 2.2922393519984325,
+  "total_s": 7.63287069099988,
+  "billed_reps": [
+   2.3117326960000355,
+   2.2583422219995555,
+   2.2922393519984325
+  ],
+  "total_reps": [
+   7.652229393999733,
+   7.598977296000157,
+   7.63287069099988
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.26,
+    "cpu_mhz_avg": 1451
+   },
+   {
+    "rep": 1,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.36,
+    "cpu_mhz_avg": 1393
+   },
+   {
+    "rep": 2,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.22,
+    "cpu_mhz_avg": 717
+   }
+  ],
+  "download_ms": 31.41,
+  "extract_ms": 164.23,
+  "save_ms": 40.64,
+  "upload_ms": 14.26,
+  "deps_restore_ms": 0.0,
+  "llm_wait_ms": 0.0
+ },
+ {
+  "point": "synthetic",
+  "scale": 4,
+  "mode": "one-call",
+  "billed_s": 8.24890432200118,
+  "total_s": 12.729398377000507,
+  "billed_reps": [
+   8.264488024999991,
+   8.246215692000078,
+   8.24890432200118
+  ],
+  "total_reps": [
+   12.744813868000165,
+   12.726653673999863,
+   12.729398377000507
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.12,
+    "cpu_mhz_avg": 1237
+   },
+   {
+    "rep": 1,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.93,
+    "cpu_mhz_avg": 1118
+   },
+   {
+    "rep": 2,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.78,
+    "cpu_mhz_avg": 1143
+   }
+  ],
+  "download_ms": 14.44,
+  "extract_ms": 30.04,
+  "save_ms": 0,
+  "upload_ms": 0,
+  "deps_restore_ms": 0,
+  "llm_wait_ms": 6200.47
+ },
+ {
+  "point": "synthetic",
+  "scale": 4,
+  "mode": "per-step",
+  "billed_s": 2.278860997001175,
+  "total_s": 12.959649460000037,
+  "billed_reps": [
+   2.278860997001175,
+   2.273491283999647,
+   2.287627921999956
+  ],
+  "total_reps": [
+   12.959649460000037,
+   12.954077359000621,
+   12.968206982000083
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 1.02,
+    "cpu_mhz_avg": 1244
+   },
+   {
+    "rep": 1,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.81,
+    "cpu_mhz_avg": 1050
+   },
+   {
+    "rep": 2,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.82,
+    "cpu_mhz_avg": 810
+   }
+  ],
+  "download_ms": 36.74,
+  "extract_ms": 168.51,
+  "save_ms": 40.7,
+  "upload_ms": 19.09,
+  "deps_restore_ms": 0.0,
+  "llm_wait_ms": 0.0
+ },
+ {
+  "point": "synthetic",
+  "scale": 8,
+  "mode": "one-call",
+  "billed_s": 14.446638489000179,
+  "total_s": 23.407090401999994,
+  "billed_reps": [
+   14.453221601000223,
+   14.442893746000664,
+   14.446638489000179
+  ],
+  "total_reps": [
+   23.41352290099985,
+   23.403394324000146,
+   23.407090401999994
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.72,
+    "cpu_mhz_avg": 1727
+   },
+   {
+    "rep": 1,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.7,
+    "cpu_mhz_avg": 1157
+   },
+   {
+    "rep": 2,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.76,
+    "cpu_mhz_avg": 1274
+   }
+  ],
+  "download_ms": 18.13,
+  "extract_ms": 29.8,
+  "save_ms": 0,
+  "upload_ms": 0,
+  "deps_restore_ms": 0,
+  "llm_wait_ms": 12400.25
+ },
+ {
+  "point": "synthetic",
+  "scale": 8,
+  "mode": "per-step",
+  "billed_s": 2.2495611450003707,
+  "total_s": 23.610234054999637,
+  "billed_reps": [
+   2.240552029000355,
+   2.2495611450003707,
+   2.30429545700008
+  ],
+  "total_reps": [
+   23.601429137000196,
+   23.610234054999637,
+   23.66497618699941
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.73,
+    "cpu_mhz_avg": 789
+   },
+   {
+    "rep": 1,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.75,
+    "cpu_mhz_avg": 918
+   },
+   {
+    "rep": 2,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.54,
+    "cpu_mhz_avg": 913
+   }
+  ],
+  "download_ms": 35.61,
+  "extract_ms": 159.15,
+  "save_ms": 31.810000000000002,
+  "upload_ms": 14.52,
+  "deps_restore_ms": 0.0,
+  "llm_wait_ms": 0.0
+ },
+ {
+  "point": "e1-waits",
+  "scale": 1,
+  "mode": "one-call",
+  "billed_s": 10.874539983999966,
+  "total_s": 19.125015059999896,
+  "billed_reps": [
+   10.875954183000431,
+   10.874539983999966,
+   10.867288723999991
+  ],
+  "total_reps": [
+   19.12631769499967,
+   19.125015059999896,
+   19.117759179999666
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.73,
+    "cpu_mhz_avg": 1221
+   },
+   {
+    "rep": 1,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.82,
+    "cpu_mhz_avg": 992
+   },
+   {
+    "rep": 2,
+    "mode": "one-call",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.58,
+    "cpu_mhz_avg": 1105
+   }
+  ],
+  "download_ms": 18.13,
+  "extract_ms": 29.56,
+  "save_ms": 0,
+  "upload_ms": 0,
+  "deps_restore_ms": 0,
+  "llm_wait_ms": 8830.41
+ },
+ {
+  "point": "e1-waits",
+  "scale": 1,
+  "mode": "per-step",
+  "billed_s": 2.2451033850002204,
+  "total_s": 19.325974772000336,
+  "billed_reps": [
+   2.2989481619997605,
+   2.2445692259998395,
+   2.2451033850002204
+  ],
+  "total_reps": [
+   19.379699138999968,
+   19.32539150499997,
+   19.325974772000336
+  ],
+  "machine": [
+   {
+    "rep": 0,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.66,
+    "cpu_mhz_avg": 1454
+   },
+   {
+    "rep": 1,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.74,
+    "cpu_mhz_avg": 820
+   },
+   {
+    "rep": 2,
+    "mode": "per-step",
+    "power": {
+     "ADP1": null,
+     "BAT0": "Not charging",
+     "ucsi-source-psy-USBC000:001": "Charging",
+     "ucsi-source-psy-USBC000:002": "Not charging"
+    },
+    "epp": "balance_performance",
+    "loadavg_1m": 0.41,
+    "cpu_mhz_avg": 1054
+   }
+  ],
+  "download_ms": 36.48,
+  "extract_ms": 152.9,
+  "save_ms": 40.129999999999995,
+  "upload_ms": 16.58,
+  "deps_restore_ms": 0.0,
+  "llm_wait_ms": 0.0
+ }
+]

@@ -17,6 +17,7 @@ the entry that replaces it.
 | D8 | 2026-12-02 | API keys never enter the repository or the traces | active |
 | D9 | 2026-12-02 | Keep v0.1 internally, export to ATIF | planned |
 | D10 | 2026-12-02 | Serve pages from our own web server with injected latency | active (E2) |
+| D11 | 2026-12-04 | Local experiments: plugged in, modes interleaved, machine state logged | active |
 
 ---
 
@@ -68,3 +69,7 @@ the entry that replaces it.
 - **Alternatives:** read snapshots from object storage (current); Mahimahi-style record-and-replay of full HTTP traffic.
 - **Why:** the benchmarks are about fetching external resources, so the network cost must be part of the measurement and must be controllable. Suggested by Copik at the midterm; precedent: Mahimahi (USENIX ATC 2015), self-hosted sites in WebArena.
 - **Design (2026-12-04):** Python standard-library threaded server, pages at `/wiki/<Title>`; delay is injected before the response (latency only, no bandwidth limit); fixed or sampled from a measured distribution with a seed; every request logged. Locally bound to the Docker bridge address only. `web-fetch` takes an optional `base_url` and falls back to object storage without it. On a cloud platform the same server runs on a small VM. First check: `experiments/2026-12-04_pseudonet.md` (E2).
+
+### D11: how local experiments are run (2026-12-04)
+- **Choice:** local measurements run with the laptop plugged in; when two modes are compared, they alternate per repetition; power supply state, CPU energy preference, load and CPU frequency are logged before every replay.
+- **Why:** E3's first run on battery slowed down by ~1.8× partway through (CPU energy preference `balance_power`; a CPU micro-test took 1.16 s on battery vs 0.69–0.83 s plugged in). Alternating the modes makes any remaining drift hit both equally. Details: `experiments/2026-12-04_session-vs-per-step.md`.

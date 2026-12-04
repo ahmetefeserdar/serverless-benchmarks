@@ -1,0 +1,63 @@
+{
+  "trace_id": "code-exec-click-yes-001",
+  "latency_scale": 4.0,
+  "session_mode": "one-call",
+  "pseudonet": null,
+  "runs": [
+    {
+      "rep": 0,
+      "total_s": 12.744813868000165,
+      "llm_s": 4.480325843000173,
+      "tool_s": 8.264488024999991
+    }
+  ],
+  "steps": [
+    {
+      "rep": 0,
+      "step": 1,
+      "type": "llm",
+      "wall_s": 3.2802121690001513
+    },
+    {
+      "rep": 0,
+      "step": 2,
+      "type": "session",
+      "tool": "code-exec",
+      "group": null,
+      "wall_s": 8.26430113799961,
+      "is_cold": false,
+      "import_s": 2.5033950805664062e-05,
+      "function_s": 2.0189,
+      "measurement": {
+        "download_ms": 16.77,
+        "extract_ms": 42.96,
+        "archive_bytes": 11594573,
+        "repo_bytes": 933403,
+        "deps_bytes": 34119647,
+        "llm_wait_ms": 6200.47,
+        "peak_rss_function_kb": 57704,
+        "peak_rss_tools_kb": 53536
+      },
+      "session": "ws",
+      "steps": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "llm_wait_s": 6.20047,
+      "diverged": []
+    },
+    {
+      "rep": 0,
+      "step": 11,
+      "type": "llm",
+      "wall_s": 1.200113674000022
+    }
+  ]
+}

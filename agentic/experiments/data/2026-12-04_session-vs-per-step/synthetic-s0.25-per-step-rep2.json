@@ -1,0 +1,229 @@
+{
+  "trace_id": "code-exec-click-yes-001",
+  "latency_scale": 0.25,
+  "session_mode": "per-step",
+  "pseudonet": null,
+  "runs": [
+    {
+      "rep": 0,
+      "total_s": 2.948276950000036,
+      "llm_s": 0.6681487470004868,
+      "tool_s": 2.280128202999549
+    }
+  ],
+  "steps": [
+    {
+      "rep": 0,
+      "step": 1,
+      "type": "llm",
+      "wall_s": 0.20518867999999202
+    },
+    {
+      "rep": 0,
+      "step": 2,
+      "type": "tool",
+      "tool": "code-exec",
+      "group": null,
+      "wall_s": 0.5515964129999702,
+      "is_cold": false,
+      "import_s": 1.1920928955078125e-05,
+      "function_s": 0.51947,
+      "measurement": {
+        "download_ms": 17.75,
+        "extract_ms": 30.16,
+        "archive_bytes": 11594573,
+        "repo_bytes": 933403,
+        "deps_bytes": 34119647,
+        "llm_wait_ms": 0.0,
+        "peak_rss_function_kb": 57352,
+        "peak_rss_tools_kb": 53464,
+        "save_ms": 16.63,
+        "upload_ms": 6.87,
+        "state_bytes": 392596,
+        "deps_restore_ms": 0.0
+      },
+      "session": "ws",
+      "diverged": false
+    },
+    {
+      "rep": 0,
+      "step": 3,
+      "type": "tool",
+      "tool": "code-exec",
+      "group": null,
+      "wall_s": 0.7697435250001945,
+      "is_cold": false,
+      "import_s": 3.814697265625e-06,
+      "function_s": 0.7654299999999999,
+      "measurement": {
+        "download_ms": 1.51,
+        "extract_ms": 13.09,
+        "archive_bytes": 392596,
+        "repo_bytes": 933403,
+        "deps_bytes": 34119647,
+        "llm_wait_ms": 0.0,
+        "peak_rss_function_kb": 56980,
+        "peak_rss_tools_kb": 43884,
+        "save_ms": 0.0,
+        "upload_ms": 0.0,
+        "state_bytes": 0,
+        "deps_restore_ms": 0.0
+      },
+      "session": "ws",
+      "diverged": false
+    },
+    {
+      "rep": 0,
+      "step": 4,
+      "type": "llm",
+      "wall_s": 0.16021535900017625
+    },
+    {
+      "rep": 0,
+      "step": 5,
+      "type": "tool",
+      "tool": "code-exec",
+      "group": null,
+      "wall_s": 0.04072703900055785,
+      "is_cold": false,
+      "import_s": 1.7881393432617188e-05,
+      "function_s": 0.03443,
+      "measurement": {
+        "download_ms": 4.96,
+        "extract_ms": 27.71,
+        "archive_bytes": 392596,
+        "repo_bytes": 933403,
+        "deps_bytes": 34119647,
+        "llm_wait_ms": 0.0,
+        "peak_rss_function_kb": 56980,
+        "peak_rss_tools_kb": 0,
+        "save_ms": 0.0,
+        "upload_ms": 0.0,
+        "state_bytes": 0,
+        "deps_restore_ms": 0.0
+      },
+      "session": "ws",
+      "diverged": false
+    },
+    {
+      "rep": 0,
+      "step": 6,
+      "type": "tool",
+      "tool": "code-exec",
+      "group": null,
+      "wall_s": 0.027259738999418914,
+      "is_cold": false,
+      "import_s": 7.867813110351562e-06,
+      "function_s": 0.021060000000000002,
+      "measurement": {
+        "download_ms": 1.63,
+        "extract_ms": 19.37,
+        "archive_bytes": 392596,
+        "repo_bytes": 933403,
+        "deps_bytes": 34119647,
+        "llm_wait_ms": 0.0,
+        "peak_rss_function_kb": 56980,
+        "peak_rss_tools_kb": 0,
+        "save_ms": 0.0,
+        "upload_ms": 0.0,
+        "state_bytes": 0,
+        "deps_restore_ms": 0.0
+      },
+      "session": "ws",
+      "diverged": false
+    },
+    {
+      "rep": 0,
+      "step": 7,
+      "type": "llm",
+      "wall_s": 0.22763869299978978
+    },
+    {
+      "rep": 0,
+      "step": 8,
+      "type": "tool",
+      "tool": "code-exec",
+      "group": null,
+      "wall_s": 0.07013229799940746,
+      "is_cold": false,
+      "import_s": 2.7894973754882812e-05,
+      "function_s": 0.06274,
+      "measurement": {
+        "download_ms": 3.96,
+        "extract_ms": 28.21,
+        "archive_bytes": 392596,
+        "repo_bytes": 933403,
+        "deps_bytes": 34119647,
+        "llm_wait_ms": 0.0,
+        "peak_rss_function_kb": 56980,
+        "peak_rss_tools_kb": 0,
+        "save_ms": 23.99,
+        "upload_ms": 6.34,
+        "state_bytes": 392585,
+        "deps_restore_ms": 0.0
+      },
+      "session": "ws",
+      "diverged": false
+    },
+    {
+      "rep": 0,
+      "step": 9,
+      "type": "tool",
+      "tool": "code-exec",
+      "group": null,
+      "wall_s": 0.7695319360000212,
+      "is_cold": false,
+      "import_s": 9.059906005859375e-06,
+      "function_s": 0.7653099999999999,
+      "measurement": {
+        "download_ms": 1.32,
+        "extract_ms": 20.32,
+        "archive_bytes": 392585,
+        "repo_bytes": 933410,
+        "deps_bytes": 34119647,
+        "llm_wait_ms": 0.0,
+        "peak_rss_function_kb": 56980,
+        "peak_rss_tools_kb": 43952,
+        "save_ms": 0.0,
+        "upload_ms": 0.0,
+        "state_bytes": 0,
+        "deps_restore_ms": 0.0
+      },
+      "session": "ws",
+      "diverged": false
+    },
+    {
+      "rep": 0,
+      "step": 10,
+      "type": "tool",
+      "tool": "code-exec",
+      "group": null,
+      "wall_s": 0.05059454799993546,
+      "is_cold": false,
+      "import_s": 3.0994415283203125e-06,
+      "function_s": 0.04573,
+      "measurement": {
+        "download_ms": 1.3,
+        "extract_ms": 12.73,
+        "archive_bytes": 392585,
+        "repo_bytes": 933410,
+        "deps_bytes": 34119647,
+        "llm_wait_ms": 0.0,
+        "peak_rss_function_kb": 56980,
+        "peak_rss_tools_kb": 27756,
+        "save_ms": 0.0,
+        "upload_ms": 0.0,
+        "state_bytes": 0,
+        "deps_restore_ms": 0.0
+      },
+      "session": "ws",
+      "diverged": false
+    },
+    {
+      "rep": 0,
+      "step": 11,
+      "type": "llm",
+      "wall_s": 0.07510601500052871
+    }
+  ]
+}
