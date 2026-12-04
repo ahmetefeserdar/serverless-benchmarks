@@ -1,0 +1,85 @@
+{
+  "trace_id": "muse-webfetch-001",
+  "latency_scale": 1.0,
+  "session_mode": "one-call",
+  "pseudonet": "http://172.17.0.1:8099",
+  "runs": [
+    {
+      "rep": 0,
+      "total_s": 17.10466101200018,
+      "llm_s": 15.318567437999718,
+      "tool_s": 1.7860935740004606
+    }
+  ],
+  "steps": [
+    {
+      "rep": 0,
+      "step": 1,
+      "type": "llm",
+      "wall_s": 2.5502146549997633
+    },
+    {
+      "rep": 0,
+      "step": 2,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": 1,
+      "wall_s": 1.1127502399999685,
+      "is_cold": false,
+      "import_s": 2.1457672119140625e-06,
+      "function_s": 0.387388,
+      "measurement": {
+        "fetch_time": 206624.0,
+        "fetch_size": 184757,
+        "compute_time": 180764.0,
+        "markdown_length": 17173
+      }
+    },
+    {
+      "rep": 0,
+      "step": 3,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": 1,
+      "wall_s": 1.1127502399999685,
+      "is_cold": false,
+      "import_s": 5.9604644775390625e-06,
+      "function_s": 0.671459,
+      "measurement": {
+        "fetch_time": 210861.0,
+        "fetch_size": 527382,
+        "compute_time": 460598.0,
+        "markdown_length": 62502
+      }
+    },
+    {
+      "rep": 0,
+      "step": 4,
+      "type": "llm",
+      "wall_s": 5.293263284999739
+    },
+    {
+      "rep": 0,
+      "step": 5,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": null,
+      "wall_s": 0.6730522579996432,
+      "is_cold": false,
+      "import_s": 1.7881393432617188e-05,
+      "function_s": 0.668998,
+      "measurement": {
+        "fetch_time": 223712.0,
+        "fetch_size": 527382,
+        "compute_time": 445286.0,
+        "markdown_length": 62502
+      }
+    },
+    {
+      "rep": 0,
+      "step": 6,
+      "type": "llm",
+      "wall_s": 7.475089498000216
+    }
+  ]
+}

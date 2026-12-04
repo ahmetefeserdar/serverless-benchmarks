@@ -1,0 +1,125 @@
+{
+  "trace_id": "muse-webfetch-001-r05",
+  "latency_scale": 1.0,
+  "session_mode": "one-call",
+  "pseudonet": "http://172.17.0.1:8099",
+  "runs": [
+    {
+      "rep": 0,
+      "total_s": 16.7798272,
+      "llm_s": 15.0366943060003,
+      "tool_s": 1.7431328939997002
+    }
+  ],
+  "steps": [
+    {
+      "rep": 0,
+      "step": 1,
+      "type": "llm",
+      "wall_s": 2.311106437000035
+    },
+    {
+      "rep": 0,
+      "step": 2,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": 1,
+      "wall_s": 0.6820840310001586,
+      "is_cold": false,
+      "import_s": 2.86102294921875e-06,
+      "function_s": 0.161588,
+      "measurement": {
+        "fetch_time": 4333.0,
+        "fetch_size": 184757,
+        "compute_time": 157255.0,
+        "markdown_length": 17173
+      }
+    },
+    {
+      "rep": 0,
+      "step": 3,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": 1,
+      "wall_s": 0.6820840310001586,
+      "is_cold": false,
+      "import_s": 5.9604644775390625e-06,
+      "function_s": 0.467115,
+      "measurement": {
+        "fetch_time": 5750.0,
+        "fetch_size": 527382,
+        "compute_time": 461365.0,
+        "markdown_length": 62502
+      }
+    },
+    {
+      "rep": 0,
+      "step": 4,
+      "type": "llm",
+      "wall_s": 3.5662103300001036
+    },
+    {
+      "rep": 0,
+      "step": 5,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": null,
+      "wall_s": 0.4647977260001426,
+      "is_cold": false,
+      "import_s": 2.3126602172851562e-05,
+      "function_s": 0.46012000000000003,
+      "measurement": {
+        "fetch_time": 21187.0,
+        "fetch_size": 527382,
+        "compute_time": 438933.0,
+        "markdown_length": 62502
+      }
+    },
+    {
+      "rep": 0,
+      "step": 6,
+      "type": "llm",
+      "wall_s": 3.0592078700001366
+    },
+    {
+      "rep": 0,
+      "step": 7,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": 3,
+      "wall_s": 0.5958512610000071,
+      "is_cold": false,
+      "import_s": 1.9073486328125e-06,
+      "function_s": 0.45923899999999995,
+      "measurement": {
+        "fetch_time": 4750.0,
+        "fetch_size": 527382,
+        "compute_time": 454489.0,
+        "markdown_length": 62502
+      }
+    },
+    {
+      "rep": 0,
+      "step": 8,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": 3,
+      "wall_s": 0.5958512610000071,
+      "is_cold": false,
+      "import_s": 2.002716064453125e-05,
+      "function_s": 0.13081700000000002,
+      "measurement": {
+        "fetch_time": 15789.0,
+        "fetch_size": 116494,
+        "compute_time": 115028.0,
+        "markdown_length": 7280
+      }
+    },
+    {
+      "rep": 0,
+      "step": 9,
+      "type": "llm",
+      "wall_s": 6.100169669000024
+    }
+  ]
+}

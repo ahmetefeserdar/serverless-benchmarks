@@ -1,0 +1,102 @@
+{
+  "trace_id": "muse-webfetch-001-r04",
+  "latency_scale": 1.0,
+  "session_mode": "one-call",
+  "pseudonet": "http://172.17.0.1:8099",
+  "runs": [
+    {
+      "rep": 0,
+      "total_s": 12.042399635000038,
+      "llm_s": 10.719479739000235,
+      "tool_s": 1.322919895999803
+    }
+  ],
+  "steps": [
+    {
+      "rep": 0,
+      "step": 1,
+      "type": "llm",
+      "wall_s": 1.9652507380001225
+    },
+    {
+      "rep": 0,
+      "step": 2,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": 1,
+      "wall_s": 0.6826112909998301,
+      "is_cold": false,
+      "import_s": 3.0994415283203125e-06,
+      "function_s": 0.173873,
+      "measurement": {
+        "fetch_time": 4361.0,
+        "fetch_size": 184757,
+        "compute_time": 169512.0,
+        "markdown_length": 17173
+      }
+    },
+    {
+      "rep": 0,
+      "step": 3,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": 1,
+      "wall_s": 0.6826112909998301,
+      "is_cold": false,
+      "import_s": 5.9604644775390625e-06,
+      "function_s": 0.455744,
+      "measurement": {
+        "fetch_time": 4972.0,
+        "fetch_size": 527382,
+        "compute_time": 450772.0,
+        "markdown_length": 62502
+      }
+    },
+    {
+      "rep": 0,
+      "step": 4,
+      "type": "llm",
+      "wall_s": 3.998115169999892
+    },
+    {
+      "rep": 0,
+      "step": 5,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": 2,
+      "wall_s": 0.6399993039999572,
+      "is_cold": false,
+      "import_s": 2.09808349609375e-05,
+      "function_s": 0.472157,
+      "measurement": {
+        "fetch_time": 19121.0,
+        "fetch_size": 527382,
+        "compute_time": 453036.0,
+        "markdown_length": 62502
+      }
+    },
+    {
+      "rep": 0,
+      "step": 6,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": 2,
+      "wall_s": 0.6399993039999572,
+      "is_cold": false,
+      "import_s": 2.1457672119140625e-06,
+      "function_s": 0.163212,
+      "measurement": {
+        "fetch_time": 4237.0,
+        "fetch_size": 184757,
+        "compute_time": 158975.0,
+        "markdown_length": 17173
+      }
+    },
+    {
+      "rep": 0,
+      "step": 7,
+      "type": "llm",
+      "wall_s": 4.756113831000221
+    }
+  ]
+}

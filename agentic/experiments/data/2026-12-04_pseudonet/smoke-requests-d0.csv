@@ -1,0 +1,3 @@
+time,client,path,status,delay_ms,bytes
+1796386693.320109,host,/health,200,0.000,2
+1796386693.711686,172.17.0.4,/wiki/Serverless_computing,200,0.000,184757

@@ -1,0 +1,154 @@
+{
+  "trace_id": "muse-webfetch-001-r03",
+  "latency_scale": 1.0,
+  "session_mode": "one-call",
+  "pseudonet": "http://172.17.0.1:8099",
+  "runs": [
+    {
+      "rep": 0,
+      "total_s": 26.198197364999942,
+      "llm_s": 22.33522012200001,
+      "tool_s": 3.862977242999932
+    }
+  ],
+  "steps": [
+    {
+      "rep": 0,
+      "step": 1,
+      "type": "llm",
+      "wall_s": 1.9692225580001832
+    },
+    {
+      "rep": 0,
+      "step": 2,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": 1,
+      "wall_s": 1.1218071469997994,
+      "is_cold": false,
+      "import_s": 1.1920928955078125e-05,
+      "function_s": 0.408998,
+      "measurement": {
+        "fetch_time": 209074.0,
+        "fetch_size": 184757,
+        "compute_time": 199924.0,
+        "markdown_length": 17173
+      }
+    },
+    {
+      "rep": 0,
+      "step": 3,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": 1,
+      "wall_s": 1.1218071469997994,
+      "is_cold": false,
+      "import_s": 3.0994415283203125e-06,
+      "function_s": 0.661181,
+      "measurement": {
+        "fetch_time": 208277.0,
+        "fetch_size": 527382,
+        "compute_time": 452904.0,
+        "markdown_length": 62502
+      }
+    },
+    {
+      "rep": 0,
+      "step": 4,
+      "type": "llm",
+      "wall_s": 3.5051509830000214
+    },
+    {
+      "rep": 0,
+      "step": 5,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": null,
+      "wall_s": 0.6694596089996594,
+      "is_cold": false,
+      "import_s": 1.71661376953125e-05,
+      "function_s": 0.664767,
+      "measurement": {
+        "fetch_time": 218155.0,
+        "fetch_size": 527382,
+        "compute_time": 446612.0,
+        "markdown_length": 62502
+      }
+    },
+    {
+      "rep": 0,
+      "step": 6,
+      "type": "llm",
+      "wall_s": 2.472214745999736
+    },
+    {
+      "rep": 0,
+      "step": 7,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": null,
+      "wall_s": 0.7065393430002587,
+      "is_cold": false,
+      "import_s": 1.811981201171875e-05,
+      "function_s": 0.702299,
+      "measurement": {
+        "fetch_time": 222024.0,
+        "fetch_size": 527382,
+        "compute_time": 480275.0,
+        "markdown_length": 62502
+      }
+    },
+    {
+      "rep": 0,
+      "step": 8,
+      "type": "llm",
+      "wall_s": 4.0022365640002135
+    },
+    {
+      "rep": 0,
+      "step": 9,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": null,
+      "wall_s": 0.6692587560000902,
+      "is_cold": false,
+      "import_s": 3.3855438232421875e-05,
+      "function_s": 0.664575,
+      "measurement": {
+        "fetch_time": 224691.0,
+        "fetch_size": 527382,
+        "compute_time": 439884.0,
+        "markdown_length": 62502
+      }
+    },
+    {
+      "rep": 0,
+      "step": 10,
+      "type": "llm",
+      "wall_s": 4.303205242999866
+    },
+    {
+      "rep": 0,
+      "step": 11,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": null,
+      "wall_s": 0.6952677919998678,
+      "is_cold": false,
+      "import_s": 2.9087066650390625e-05,
+      "function_s": 0.6916439999999999,
+      "measurement": {
+        "fetch_time": 221472.0,
+        "fetch_size": 527382,
+        "compute_time": 470172.0,
+        "markdown_length": 62502
+      }
+    },
+    {
+      "rep": 0,
+      "step": 12,
+      "type": "llm",
+      "wall_s": 6.08319002799999
+    }
+  ]
+}

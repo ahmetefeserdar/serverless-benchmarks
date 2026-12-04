@@ -1,0 +1,744 @@
+{
+ "page": "Serverless_computing",
+ "calls_per_delay": 21,
+ "dropped_first": true,
+ "slope": 1.0030624287856071,
+ "intercept_ms": 4.6358451274362835,
+ "rows": [
+  {
+   "delay_ms": 0,
+   "call": 0,
+   "fetch_ms": 10.39,
+   "compute_ms": 159.263,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 1,
+   "fetch_ms": 4.39,
+   "compute_ms": 159.736,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 2,
+   "fetch_ms": 4.09,
+   "compute_ms": 170.53,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 3,
+   "fetch_ms": 4.418,
+   "compute_ms": 183.314,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 4,
+   "fetch_ms": 4.409,
+   "compute_ms": 174.243,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 5,
+   "fetch_ms": 3.968,
+   "compute_ms": 171.33,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 6,
+   "fetch_ms": 4.279,
+   "compute_ms": 171.431,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 7,
+   "fetch_ms": 4.204,
+   "compute_ms": 173.722,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 8,
+   "fetch_ms": 4.135,
+   "compute_ms": 174.165,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 9,
+   "fetch_ms": 4.464,
+   "compute_ms": 187.964,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 10,
+   "fetch_ms": 4.697,
+   "compute_ms": 187.031,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 11,
+   "fetch_ms": 4.585,
+   "compute_ms": 185.8,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 12,
+   "fetch_ms": 4.35,
+   "compute_ms": 176.565,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 13,
+   "fetch_ms": 4.469,
+   "compute_ms": 182.653,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 14,
+   "fetch_ms": 4.348,
+   "compute_ms": 185.882,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 15,
+   "fetch_ms": 4.528,
+   "compute_ms": 177.616,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 16,
+   "fetch_ms": 4.542,
+   "compute_ms": 179.195,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 17,
+   "fetch_ms": 4.558,
+   "compute_ms": 177.552,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 18,
+   "fetch_ms": 4.268,
+   "compute_ms": 178.006,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 19,
+   "fetch_ms": 4.285,
+   "compute_ms": 177.932,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 0,
+   "call": 20,
+   "fetch_ms": 4.477,
+   "compute_ms": 190.029,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 0,
+   "fetch_ms": 14.403,
+   "compute_ms": 178.908,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 1,
+   "fetch_ms": 14.785,
+   "compute_ms": 184.067,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 2,
+   "fetch_ms": 14.714,
+   "compute_ms": 181.991,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 3,
+   "fetch_ms": 14.606,
+   "compute_ms": 181.337,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 4,
+   "fetch_ms": 14.521,
+   "compute_ms": 187.557,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 5,
+   "fetch_ms": 14.695,
+   "compute_ms": 186.075,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 6,
+   "fetch_ms": 14.564,
+   "compute_ms": 182.602,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 7,
+   "fetch_ms": 14.634,
+   "compute_ms": 182.602,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 8,
+   "fetch_ms": 14.657,
+   "compute_ms": 166.455,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 9,
+   "fetch_ms": 14.87,
+   "compute_ms": 181.647,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 10,
+   "fetch_ms": 14.706,
+   "compute_ms": 190.691,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 11,
+   "fetch_ms": 15.516,
+   "compute_ms": 184.591,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 12,
+   "fetch_ms": 15.281,
+   "compute_ms": 184.429,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 13,
+   "fetch_ms": 14.841,
+   "compute_ms": 186.56,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 14,
+   "fetch_ms": 15.119,
+   "compute_ms": 181.85,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 15,
+   "fetch_ms": 14.64,
+   "compute_ms": 192.202,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 16,
+   "fetch_ms": 14.554,
+   "compute_ms": 205.001,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 17,
+   "fetch_ms": 14.801,
+   "compute_ms": 185.462,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 18,
+   "fetch_ms": 14.296,
+   "compute_ms": 178.096,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 19,
+   "fetch_ms": 14.721,
+   "compute_ms": 195.752,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 10,
+   "call": 20,
+   "fetch_ms": 15.045,
+   "compute_ms": 198.941,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 0,
+   "fetch_ms": 54.186,
+   "compute_ms": 187.923,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 1,
+   "fetch_ms": 54.912,
+   "compute_ms": 186.461,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 2,
+   "fetch_ms": 54.875,
+   "compute_ms": 178.639,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 3,
+   "fetch_ms": 54.621,
+   "compute_ms": 178.384,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 4,
+   "fetch_ms": 55.233,
+   "compute_ms": 180.959,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 5,
+   "fetch_ms": 54.308,
+   "compute_ms": 189.781,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 6,
+   "fetch_ms": 54.323,
+   "compute_ms": 180.738,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 7,
+   "fetch_ms": 54.694,
+   "compute_ms": 181.467,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 8,
+   "fetch_ms": 54.504,
+   "compute_ms": 183.72,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 9,
+   "fetch_ms": 54.974,
+   "compute_ms": 190.452,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 10,
+   "fetch_ms": 55.038,
+   "compute_ms": 183.591,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 11,
+   "fetch_ms": 54.509,
+   "compute_ms": 194.639,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 12,
+   "fetch_ms": 55.01,
+   "compute_ms": 180.578,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 13,
+   "fetch_ms": 54.255,
+   "compute_ms": 181.472,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 14,
+   "fetch_ms": 54.432,
+   "compute_ms": 180.646,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 15,
+   "fetch_ms": 55.044,
+   "compute_ms": 180.755,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 16,
+   "fetch_ms": 54.417,
+   "compute_ms": 192.209,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 17,
+   "fetch_ms": 54.469,
+   "compute_ms": 178.852,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 18,
+   "fetch_ms": 54.695,
+   "compute_ms": 195.687,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 19,
+   "fetch_ms": 55.119,
+   "compute_ms": 189.171,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 50,
+   "call": 20,
+   "fetch_ms": 56.316,
+   "compute_ms": 186.984,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 0,
+   "fetch_ms": 104.646,
+   "compute_ms": 179.761,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 1,
+   "fetch_ms": 105.674,
+   "compute_ms": 193.548,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 2,
+   "fetch_ms": 105.6,
+   "compute_ms": 186.291,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 3,
+   "fetch_ms": 105.397,
+   "compute_ms": 179.922,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 4,
+   "fetch_ms": 104.74,
+   "compute_ms": 181.141,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 5,
+   "fetch_ms": 105.077,
+   "compute_ms": 190.331,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 6,
+   "fetch_ms": 105.03,
+   "compute_ms": 167.651,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 7,
+   "fetch_ms": 104.416,
+   "compute_ms": 185.346,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 8,
+   "fetch_ms": 105.134,
+   "compute_ms": 180.366,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 9,
+   "fetch_ms": 105.517,
+   "compute_ms": 182.368,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 10,
+   "fetch_ms": 105.009,
+   "compute_ms": 178.44,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 11,
+   "fetch_ms": 105.886,
+   "compute_ms": 181.703,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 12,
+   "fetch_ms": 104.928,
+   "compute_ms": 185.993,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 13,
+   "fetch_ms": 104.973,
+   "compute_ms": 177.391,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 14,
+   "fetch_ms": 104.932,
+   "compute_ms": 180.434,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 15,
+   "fetch_ms": 104.641,
+   "compute_ms": 182.444,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 16,
+   "fetch_ms": 104.977,
+   "compute_ms": 192.273,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 17,
+   "fetch_ms": 106.017,
+   "compute_ms": 197.587,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 18,
+   "fetch_ms": 105.585,
+   "compute_ms": 203.569,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 19,
+   "fetch_ms": 106.237,
+   "compute_ms": 182.347,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 100,
+   "call": 20,
+   "fetch_ms": 105.375,
+   "compute_ms": 183.747,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 0,
+   "fetch_ms": 204.836,
+   "compute_ms": 183.181,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 1,
+   "fetch_ms": 205.0,
+   "compute_ms": 206.201,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 2,
+   "fetch_ms": 205.639,
+   "compute_ms": 212.504,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 3,
+   "fetch_ms": 204.947,
+   "compute_ms": 220.442,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 4,
+   "fetch_ms": 204.932,
+   "compute_ms": 177.682,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 5,
+   "fetch_ms": 205.529,
+   "compute_ms": 187.703,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 6,
+   "fetch_ms": 205.413,
+   "compute_ms": 183.1,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 7,
+   "fetch_ms": 204.752,
+   "compute_ms": 185.622,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 8,
+   "fetch_ms": 205.16,
+   "compute_ms": 204.844,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 9,
+   "fetch_ms": 205.085,
+   "compute_ms": 188.365,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 10,
+   "fetch_ms": 205.309,
+   "compute_ms": 185.533,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 11,
+   "fetch_ms": 204.678,
+   "compute_ms": 184.259,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 12,
+   "fetch_ms": 204.655,
+   "compute_ms": 190.406,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 13,
+   "fetch_ms": 206.037,
+   "compute_ms": 196.409,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 14,
+   "fetch_ms": 204.622,
+   "compute_ms": 187.533,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 15,
+   "fetch_ms": 205.305,
+   "compute_ms": 179.525,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 16,
+   "fetch_ms": 205.042,
+   "compute_ms": 178.655,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 17,
+   "fetch_ms": 204.624,
+   "compute_ms": 194.873,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 18,
+   "fetch_ms": 205.499,
+   "compute_ms": 180.435,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 19,
+   "fetch_ms": 204.609,
+   "compute_ms": 190.338,
+   "bytes": 184757
+  },
+  {
+   "delay_ms": 200,
+   "call": 20,
+   "fetch_ms": 204.874,
+   "compute_ms": 182.733,
+   "bytes": 184757
+  }
+ ]
+}

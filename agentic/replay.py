@@ -234,11 +234,17 @@ def main():
     parser.add_argument("--session-mode", choices=["one-call", "per-step"], default="one-call",
                         help="one-call: a whole session in one invocation; per-step: one invocation per "
                              "tool step with workspace save/load through storage")
+    parser.add_argument("--pseudonet", metavar="URL",
+                        help="web-fetch reads pages over HTTP from this pseudo-internet server "
+                             "(agentic/pseudonet.py) instead of object storage")
     parser.add_argument("--out")
     args = parser.parse_args()
 
     trace = json.load(open(args.trace))
     tools = load_deployment(args.endpoints)
+    if args.pseudonet and "web-fetch" in tools:
+        url, defaults = tools["web-fetch"]
+        tools["web-fetch"] = (url, {**defaults, "base_url": args.pseudonet})
     print(f"task: {trace['task']}\n")
     steps, runs = [], []
     for rep in range(args.repeat):
@@ -248,7 +254,7 @@ def main():
         runs.append(summary)
     if args.out:
         json.dump({"trace_id": trace["trace_id"], "latency_scale": args.latency_scale,
-                   "session_mode": args.session_mode,
+                   "session_mode": args.session_mode, "pseudonet": args.pseudonet,
                    "runs": runs, "steps": steps}, open(args.out, "w"), indent=2)
         print(f"\nwrote {args.out}")
 

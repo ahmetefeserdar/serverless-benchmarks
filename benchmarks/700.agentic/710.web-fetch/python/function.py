@@ -5,7 +5,9 @@
 # main content, convert it to Markdown, and truncate it to the context budget.
 #
 # Pages come from stored snapshots in object storage ("page"), so that runs
-# are reproducible. A live "url" is supported for prototyping only.
+# are reproducible. With "base_url", the same snapshot is fetched over HTTP
+# from a pseudo-internet server (agentic/pseudonet.py) that injects network
+# latency. A live "url" is supported for prototyping only.
 
 import datetime
 import os
@@ -33,6 +35,11 @@ def fetch(event):
         response = httpx.get(event['url'], headers={'User-Agent': SEBS_USER_AGENT}, follow_redirects=True, timeout=30)
         response.raise_for_status()
         return event['url'], response.content
+    if 'base_url' in event:
+        url = event['base_url'].rstrip('/') + '/wiki/' + event['page']
+        response = httpx.get(url, headers={'User-Agent': SEBS_USER_AGENT}, timeout=30)
+        response.raise_for_status()
+        return event['page'], response.content
     bucket = event['bucket']['bucket']
     key = os.path.join(event['bucket']['input'], event['page'] + '.html')
     return event['page'], bytes(client.download_stream(bucket, key))

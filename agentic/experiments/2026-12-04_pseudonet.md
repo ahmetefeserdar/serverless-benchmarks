@@ -1,6 +1,6 @@
 # E2: pseudo-internet, how much does network delay matter for web-fetch? (2026-12-04)
 
-**Status:** planned. Hypotheses and decision rules below were written before any run.
+**Status:** done (2026-12-04). Hypotheses and decision rules were committed before any run (2abb6ac8).
 
 ## Question
 1. Does the pseudo-internet server (D10) add exactly the delay we configure, and nothing else?
@@ -50,10 +50,64 @@ Over all 20 traces the same arithmetic gives ~13% at 200 ms; these 5 have more t
 - `compute_time` (HTML parsing) is laptop CPU time; cloud CPUs differ.
 
 ## Results
-*(to be filled after the runs)*
+Ran 2026-12-04, 13:18–13:35, laptop, SeBS local backend, `710.web-fetch` size `test` (one container).
+Scripts: `2026-12-04_pseudonet_e2a.py`, `2026-12-04_pseudonet_e2b.py`. Raw outputs and the server's
+request logs: `data/2026-12-04_pseudonet/`.
+
+**E2a, the server itself** (`Serverless_computing`, 20 warm calls per delay, first call dropped):
+
+| injected d | 0 | 10 ms | 50 ms | 100 ms | 200 ms |
+|---|---|---|---|---|---|
+| `fetch_time`, median | 4.4 ms | 14.7 ms | 54.7 ms | 105.1 ms | 205.0 ms |
+| `compute_time`, median | 177.8 ms | 184.5 ms | 182.5 ms | 182.4 ms | 187.6 ms |
+
+Linear fit over all 100 kept calls: `fetch_time = 1.003 × d + 4.6 ms`. Through the server the
+function gets the same 184,757 bytes and produces the same Markdown as from object storage.
+
+**E2b, agent runs** (5 Muse traces, recorded LLM waits):
+
+| trace | tool calls | total d=0 | total d=200 | tool share d=0 | tool share d=200 |
+|---|---|---|---|---|---|
+| `muse-webfetch-001` | 3 | 16.57 s | 17.10 s | 7.6% | 10.4% |
+| `-r02` | 4 | 19.90 s | 20.62 s | 7.4% | 10.6% |
+| `-r03` | 6 | 25.01 s | 26.20 s | 10.7% | 14.7% |
+| `-r04` | 4 | 12.04 s | 12.87 s | 11.0% | 16.7% |
+| `-r05` | 5 | 16.78 s | 17.84 s | 10.4% | 15.7% |
+| **median** | | | | **10.4%** | **14.7%** |
+
+End-to-end growth from 0 to 200 ms: median **4.7%** (3.2–6.9%).
+
+**E2c, real Wikipedia** (`https://en.wikipedia.org/wiki/Serverless_computing`, 100 requests 1 s apart,
+from the laptop, 13:19 local time; every request opens a new connection, so the time includes DNS,
+TCP and TLS setup):
+
+| time to first byte | min | median | 95th percentile | max |
+|---|---|---|---|---|
+| | 47.6 ms | 133.8 ms | 263.0 ms | 2125.1 ms |
+
+Full download median 183.3 ms. The live page was 181.7–182.1 KB, while our snapshot (oldid
+1375122930, pinned 2026-11-11) is 184.8 KB: the article changed in the meantime.
 
 ## Verdict
-*(H1 / H2 / H3: right or wrong, and why)*
+- **H1 right.** Slope 1.003 (rule: 0.95–1.05), offset 4.6 ms (rule: ≤ 20 ms), parsing time unchanged
+  within +6% (rule: ±10%). The server adds exactly the configured delay, so it can be used for later runs.
+- **H2 right on the numbers, borderline on the rule.** Predicted 14.7% tool share and 4.8% growth at
+  200 ms; measured 14.7% and 4.7%. The arithmetic from E1 (each call adds `d`, LLM waits fixed) explains
+  the runs fully. The median is just below the 15% threshold, so by the rule network delay is a secondary
+  factor and E3 keeps one network setting. But 3 of the 5 runs are above 15%: for tool-heavy runs the
+  network is not negligible. Two things push the share down in practice: the measured real delay (E2c
+  median 134 ms) is below 200 ms, and on a cloud platform parallel calls pay the delay once, not once
+  per call.
+- **H3 right.** Median 133.8 ms (predicted 30–150 ms), 95th percentile 263 ms (predicted < 300 ms). Near
+  the top of the range: the predicted range assumed a closer Wikipedia data centre or connection reuse.
+  One request took 2.1 s, so the distribution has a long tail.
+- **Side result for D3:** the live article differs from the pinned snapshot after three weeks, which
+  confirms that replays must not fetch live pages.
 
 ## Next
-*(to be filled)*
+- E3 uses one network setting: the measured Wikipedia distribution (`--delay-file
+  data/2026-12-04_pseudonet/wikipedia-latency.json`), which is realistic and costs nothing extra.
+- E3 spends its runs on Copik's core question: one invocation per tool call vs one session, cold starts,
+  idle waiting for the model.
+- On GCP, `pseudonet.py` runs on a small VM; compare its measured delay with E2c.
+- Not done: bandwidth limits, named data-centre profiles with cited numbers (only if a reviewer asks).
