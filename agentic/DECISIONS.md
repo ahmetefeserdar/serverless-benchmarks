@@ -16,7 +16,7 @@ the entry that replaces it.
 | D7 | 2026-12-02 | Record traces with Muse Spark 1.3 Contributor | active |
 | D8 | 2026-12-02 | API keys never enter the repository or the traces | active |
 | D9 | 2026-12-02 | Keep v0.1 internally, export to ATIF | planned |
-| D10 | 2026-12-02 | Serve pages from our own web server with injected latency | planned |
+| D10 | 2026-12-02 | Serve pages from our own web server with injected latency | active (E2) |
 
 ---
 
