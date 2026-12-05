@@ -1,6 +1,6 @@
 # E4: one-call vs per-step on GCP, with cold starts (2026-12-05)
 
-**Status:** planned. Hypotheses and decision rules below were written before any run.
+**Status:** done (2026-12-05). Hypotheses and decision rules were committed before any run (7582e2d8); the memory amendment before run 2 (0da5b78a).
 
 ## Question
 E3 (local, warm) found per-step 4.8× cheaper than one-call with real model waits. On a real platform:
@@ -51,10 +51,61 @@ Model: one-call billed ≈ tool work (~11 s) + in-session waits (8.83 s) [+ cold
 *Rule:* if per-step bills ≥ 1.2× less than one-call both warm and cold, the headline stays ("one invocation per tool call"), with the latency price from H3 stated next to it. If the ratio is below 1.2× or per-step is more expensive, the report recommends one-call for compute-heavy tools on slow instances and per-step only when model waits dominate, and we compute the break-even wait from these numbers.
 
 ## Results
-*(to be filled)*
+Raw outputs in the git-ignored `private/`; committed copy without addresses and project id:
+`data/2026-12-05_gcp-session-vs-per-step/`. Laptop plugged in for every replay (logged).
+
+### Run 1 (256 MB): stopped by out-of-memory
+7 of 12 replays completed, then HTTP 503. Instances were killed for exceeding 256 MB (see the
+amendment), so calls landed on new instances in the middle of sessions; the data is kept in
+`run1-oom-256mb/` but not used.
+
+### Run 2 (512 MB): reported
+3 repetitions per cell, medians (range). Billed = sum of invocation wall times seen by the client.
+
+| | billed | end-to-end | cold calls per session |
+|---|---|---|---|
+| one-call, forced cold | 21.28 s (19.83–22.42) | 29.53 s | 1, 1, 1 |
+| one-call, warm | 19.00 s (18.03–22.00) | 27.25 s | 0, 0, 0 |
+| per-step, forced cold | 19.32 s (13.81–29.84) | 36.40 s | 1, 1, 2 |
+| per-step, "warm" | 17.50 s (16.80–17.70) | 34.58 s | 1, 1, 1 |
+
+- **Billed ratio one-call / per-step: 1.09× warm, 1.10× cold.** Per-step is cheaper by about 9–10%,
+  with a large spread in the cold cell.
+- **Per-step was never fully warm.** Every per-step session had at least one call on a new instance:
+  in "warm" runs it was the first call once and `apply_patch` (step 8) twice, although all calls were
+  sequential and the previous run had warmed an instance. With one request per instance, the platform
+  sometimes routes the next call to a newly started instance instead of the idle one.
+- **A call on a new instance pays twice:** ~2–3 s of instance start (client wall minus function time),
+  plus rebuilding the per-instance dependency cache in `/tmp` (`deps_restore`: 3.1–3.7 s; `apply_patch`
+  took 4.2 s in the function instead of 0.3 s). This is the ephemeral state from D5 being lost.
+- **Tool work:** one-call's function time (model waits excluded) median 9.9 s warm; per-step's summed
+  function time 13.7 s warm. The 3.9 s difference is mostly that cache rebuild.
+- **End to end, per-step is 7.3 s slower warm (+27%) and 6.9 s slower cold (+23%).**
+- **Forced cold start:** +2.3 s billed for one-call (21.28 vs 19.00 s).
+- Calibration from the adapter check (per-step overhead 3.1 s) was a single run at 256 MB, which was
+  already out of memory once; it underestimated the overhead.
 
 ## Verdict
-*(to be filled)*
+- **H1 wrong.** Predicted per-step 1.2–1.8× cheaper (~1.4×); measured **1.09–1.10×**. Per-step's overhead
+  on GCP is ~7.3 s per session (vs 0.24 s locally), which nearly cancels the 8.8 s of model waits it avoids
+  billing. Causes: slower cloud CPU, calls on new instances that rebuild the dependency cache, and client
+  round trips per call.
+- **H2 right on the count, wrong on the mechanism.** At most 2 cold calls per per-step session (1, 1, 1,
+  1, 1, 2), but not because sequential calls reuse the warm instance: one cold call appeared even in
+  "warm" sessions, often in the middle. The count stays low; its cost is higher than predicted because
+  each one also loses the ephemeral state.
+- **H3 wrong.** Predicted 2–5 s (7–18%) slower end to end; measured 6.9–7.3 s (23–27%).
+- **Rule outcome:** ratio < 1.2× → the recommendation becomes conditional. Per-step pays off only when the
+  model waits inside a session exceed per-step's overhead: on this platform and session, **break-even ≈
+  7.3 s of in-session model waits** (locally 0.24 s, E3). With E1's model (~4 s per turn) that is roughly
+  two model turns between tool calls. Tool-heavy sessions with few model turns should stay in one
+  invocation; long, model-bound sessions should be split, and their ephemeral state should be cheap to
+  rebuild or kept outside `/tmp`.
 
 ## Next
-*(to be filled)*
+- Report: E3 (mechanism, local) + E4 (real platform) as the core result: "the break-even model wait
+  depends on the platform's per-invocation overhead, which ephemeral state dominates".
+- Possible follow-ups, only if time allows: per-step with the dependency cache in the workspace snapshot
+  (`state = "full"`, D5) to avoid the rebuild; more repetitions for the high-variance cold cell; a
+  longer session (more model turns) to show the regime where per-step clearly wins.
+- The extra failing test on GCP (known problem above) is still open.

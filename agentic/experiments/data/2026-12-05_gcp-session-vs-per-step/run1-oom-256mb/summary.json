@@ -1,0 +1,114 @@
+[
+ {
+  "rep": 0,
+  "mode": "one-call",
+  "forced_cold": true,
+  "billed_s": 24.826503163996676,
+  "total_s": 33.07670037000207,
+  "invocations": 1,
+  "cold_calls": 1,
+  "first_call_wall_s": 24.826249359997746,
+  "first_call_function_s": 13.53597,
+  "power": {
+   "BAT0": "Full",
+   "ucsi-source-psy-USBC000:001": "Not charging",
+   "ucsi-source-psy-USBC000:002": "Charging"
+  }
+ },
+ {
+  "rep": 0,
+  "mode": "per-step",
+  "forced_cold": false,
+  "billed_s": 18.921388037008,
+  "total_s": 36.00180565399933,
+  "invocations": 7,
+  "cold_calls": 1,
+  "first_call_wall_s": 2.9782470319987624,
+  "first_call_function_s": 2.82651,
+  "power": {
+   "BAT0": "Full",
+   "ucsi-source-psy-USBC000:001": "Not charging",
+   "ucsi-source-psy-USBC000:002": "Charging"
+  }
+ },
+ {
+  "rep": 0,
+  "mode": "per-step",
+  "forced_cold": true,
+  "billed_s": 16.78417094900942,
+  "total_s": 33.86466091799957,
+  "invocations": 7,
+  "cold_calls": 1,
+  "first_call_wall_s": 6.3753708909935085,
+  "first_call_function_s": 3.9826,
+  "power": {
+   "BAT0": "Full",
+   "ucsi-source-psy-USBC000:001": "Not charging",
+   "ucsi-source-psy-USBC000:002": "Charging"
+  }
+ },
+ {
+  "rep": 0,
+  "mode": "one-call",
+  "forced_cold": false,
+  "billed_s": 21.78596152199316,
+  "total_s": 30.03620087699528,
+  "invocations": 1,
+  "cold_calls": 1,
+  "first_call_wall_s": 21.78557868200005,
+  "first_call_function_s": 10.578570000000003,
+  "power": {
+   "BAT0": "Full",
+   "ucsi-source-psy-USBC000:001": "Not charging",
+   "ucsi-source-psy-USBC000:002": "Charging"
+  }
+ },
+ {
+  "rep": 1,
+  "mode": "one-call",
+  "forced_cold": true,
+  "billed_s": 23.424910423003894,
+  "total_s": 31.67514249800297,
+  "invocations": 1,
+  "cold_calls": 1,
+  "first_call_wall_s": 23.424640577999526,
+  "first_call_function_s": 11.986690000000001,
+  "power": {
+   "BAT0": "Full",
+   "ucsi-source-psy-USBC000:001": "Not charging",
+   "ucsi-source-psy-USBC000:002": "Charging"
+  }
+ },
+ {
+  "rep": 1,
+  "mode": "per-step",
+  "forced_cold": false,
+  "billed_s": 19.46472569299658,
+  "total_s": 36.545129785001336,
+  "invocations": 7,
+  "cold_calls": 1,
+  "first_call_wall_s": 2.7540241470051114,
+  "first_call_function_s": 2.53861,
+  "power": {
+   "BAT0": "Full",
+   "ucsi-source-psy-USBC000:001": "Not charging",
+   "ucsi-source-psy-USBC000:002": "Charging"
+  }
+ },
+ {
+  "rep": 1,
+  "mode": "per-step",
+  "forced_cold": true,
+  "billed_s": 16.447737512993626,
+  "total_s": 33.52818420199765,
+  "invocations": 7,
+  "cold_calls": 1,
+  "first_call_wall_s": 5.590620217997639,
+  "first_call_function_s": 3.43473,
+  "power": {
+   "BAT0": "Full",
+   "ucsi-source-psy-USBC000:001": "Not charging",
+   "ucsi-source-psy-USBC000:002": "Charging"
+  }
+ }
+]
