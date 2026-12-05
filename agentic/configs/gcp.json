@@ -5,7 +5,7 @@
     "update_storage": false,
     "download_results": false,
     "architecture": "x64",
-    "system_variant": "package",
+    "system_variant": "function-gen2",
     "runtime": {
       "language": "python",
       "version": "3.11"
