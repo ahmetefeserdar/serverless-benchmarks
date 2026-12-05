@@ -3,7 +3,7 @@
 **Status:** done (2026-12-04). Hypotheses and decision rules were committed before any run (2abb6ac8).
 
 ## Question
-1. Does the pseudo-internet server (D10) add exactly the delay we configure, and nothing else?
+1. Does the pseudo-internet server (D9) add exactly the delay we configure, and nothing else?
 2. With realistic LLM waits (E1), how much does network delay change an agent run that uses `web-fetch`?
 3. What delay does a real fetch from Wikipedia have, measured from our machine (Copik: "fetch a real resource ~100× and use the distribution")?
 

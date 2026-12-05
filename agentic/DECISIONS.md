@@ -8,16 +8,17 @@ the entry that replaces it.
 | id | date | decision | status |
 |---|---|---|---|
 | D1 | 2026-11-11 | Agentic benchmarks live in category `700.agentic` | active |
-| D2 | 2026-11-11 | Own trace format (v0.1), LLM turns stored as latency only | active, see D9 |
-| D3 | 2026-11-11 | Pages are pinned Wikipedia snapshots, not live fetches | active, see D10 |
+| D2 | 2026-11-11 | Own trace format (v0.1), LLM turns stored as latency only | active, see D8 |
+| D3 | 2026-11-11 | Pages are pinned Wikipedia snapshots, not live fetches | active, see D9 |
 | D4 | 2026-11-11 | Parallel tool calls are a `group` of steps | active |
 | D5 | 2026-11-18 | Session state: `session` field, one-call vs per-step replay | active |
 | D6 | 2026-11-18 | Prototype traces with a local model (Ollama, qwen2.5:3b) | superseded by D7 |
 | D7 | 2026-12-02 | Record traces with Muse Spark 1.3 Contributor | active |
-| D8 | 2026-12-02 | API keys never enter the repository or the traces | active |
-| D9 | 2026-12-02 | Keep v0.1 internally, export to ATIF | planned |
-| D10 | 2026-12-02 | Serve pages from our own web server with injected latency | active (E2) |
-| D11 | 2026-12-04 | Local experiments: plugged in, modes interleaved, machine state logged | active |
+| D8 | 2026-12-02 | Keep v0.1 internally, export to ATIF | planned |
+| D9 | 2026-12-02 | Serve pages from our own web server with injected latency | active (E2) |
+| D10 | 2026-12-04 | Local experiments: plugged in, modes interleaved, machine state logged | active |
+| D11 | 2026-12-05 | Cloud runs on GCP Cloud Functions gen2, europe-west1 | active |
+| D12 | 2026-12-05 | Functions are public (SeBS HTTP trigger); addresses never committed, functions deleted after each session | active |
 
 ---
 
@@ -28,7 +29,7 @@ the entry that replaces it.
 ### D2: own trace format v0.1 (2026-11-11)
 - **Choice:** one JSON file per agent run with ordered `llm` and `tool` steps (`TRACE_FORMAT.md`). An `llm` step stores only `latency_s` and token counts, not the model's text.
 - **Alternatives:** store full chat transcripts (OpenAI message format); adopt an existing trajectory format.
-- **Why:** replay needs only how long the model took and which tools it called. Without message content the traces stay small and the replayer stays simple. At the midterm (2026-11-19) Copik asked us to check existing formats first and justify our own otherwise; see D9.
+- **Why:** replay needs only how long the model took and which tools it called. Without message content the traces stay small and the replayer stays simple. At the midterm (2026-11-19) Copik asked us to check existing formats first and justify our own otherwise; see D8.
 
 ### D3: pinned page snapshots (2026-11-11)
 - **Choice:** `record.py` fetches pages live while recording, then `snapshot.py` stores each page in `benchmarks-data` pinned by Wikipedia `oldid` (with sha256), and the trace refers to the stored page.
@@ -55,21 +56,27 @@ the entry that replaces it.
 - **Why:** recommended by Copik; $0.10 / $0.20 per 1M tokens, about 12× / 21× cheaper than standard. "Contributor" means Meta may train on the traffic, which is fine because our tasks are public. Rate limit 150 requests/min is enough. 20 recordings cost about $0.045 (`experiments/2026-12-02_muse-latency.md`).
 - **Later:** other models or harnesses add variation between trajectories (Copik's suggestion).
 
-### D8: no keys in the repository (2026-12-02)
-- **Choice:** the key lives in a private file outside the repository and is passed to `record.py` only as an environment variable. Traces store model name, latency and token counts, never request headers; raw transcripts (`traces/*.transcript.json`) are git-ignored.
-- **Check (2026-12-04):** every committed Muse trace contains only the fields of `TRACE_FORMAT.md`, and all their string values are page names, numbers, the model name and the date. No credential can be in them.
-
-### D9: ATIF export (2026-12-02, planned)
+### D8: ATIF export (2026-12-02, planned)
 - **Choice:** keep v0.1 as the replayer's input and add a converter to ATIF (Agent Trajectory Interchange Format, Harbor RFC 0001, v1.7).
 - **Alternatives:** OpenTelemetry GenAI spans (good timing, heavier, OTLP); SWE-agent trajectories (no formal spec).
 - **Why:** ATIF already has several tool calls per model output (our `group`) and token metrics; our extra fields (`latency_s`, `session`, `inputs_from`, `expect`) fit its `extra` objects. Converting keeps the replayer simple and makes our traces readable by existing tools.
 
-### D10: pseudo-internet (2026-12-02, planned)
+### D9: pseudo-internet (2026-12-02, planned)
 - **Choice:** a small web server serves the pinned pages and waits a configurable delay before answering (profiles such as same data centre, cross data centre, cross continent). `web-fetch` and the browser fetch from it over the network.
 - **Alternatives:** read snapshots from object storage (current); Mahimahi-style record-and-replay of full HTTP traffic.
 - **Why:** the benchmarks are about fetching external resources, so the network cost must be part of the measurement and must be controllable. Suggested by Copik at the midterm; precedent: Mahimahi (USENIX ATC 2015), self-hosted sites in WebArena.
 - **Design (2026-12-04):** Python standard-library threaded server, pages at `/wiki/<Title>`; delay is injected before the response (latency only, no bandwidth limit); fixed or sampled from a measured distribution with a seed; every request logged. Locally bound to the Docker bridge address only. `web-fetch` takes an optional `base_url` and falls back to object storage without it. On a cloud platform the same server runs on a small VM. First check: `experiments/2026-12-04_pseudonet.md` (E2).
 
-### D11: how local experiments are run (2026-12-04)
+### D10: how local experiments are run (2026-12-04)
 - **Choice:** local measurements run with the laptop plugged in; when two modes are compared, they alternate per repetition; power supply state, CPU energy preference, load and CPU frequency are logged before every replay.
 - **Why:** E3's first run on battery slowed down by ~1.8× partway through (CPU energy preference `balance_power`; a CPU micro-test took 1.16 s on battery vs 0.69–0.83 s plugged in). Alternating the modes makes any remaining drift hit both equally. Details: `experiments/2026-12-04_session-vs-per-step.md`.
+
+### D11: cloud platform (2026-12-05)
+- **Choice:** Google Cloud Functions gen2 (SeBS variant `function-gen2`), region `europe-west1`, in a dedicated project. SeBS deploys with a project-scoped service account that has the roles Editor and Cloud Run Admin (Editor alone cannot make a function callable, see D12).
+- **Alternatives:** AWS Lambda (Copik: new accounts are limited to about 10 concurrent functions); gen1 functions (older generation).
+- **Why:** GCP is the platform Copik suggested; gen2 is the current generation (built on Cloud Run). Deploying and calling the benchmarks costs cents at our scale.
+
+### D12: public functions, address hygiene (2026-12-05)
+- **Choice:** keep SeBS's HTTP trigger, which makes functions publicly callable (anyone with the address can call them, billed to our project). Raw cloud outputs stay in the git-ignored `experiments/private/`; committed copies go through `agentic/redact.py` (function addresses and project id removed); a local pre-commit hook refuses staged addresses and the project id; functions are deleted at the end of each session.
+- **Alternatives:** private functions with an identity token per call (~1–2 h of changes to SeBS and the replayer, and token handling would add time to every measured call).
+- **Why:** this is how SeBS measures HTTP invocations, so our numbers stay comparable; the exposure is limited to the hours a function exists.

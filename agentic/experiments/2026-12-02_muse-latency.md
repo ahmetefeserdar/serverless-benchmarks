@@ -23,7 +23,7 @@ Commands:
 sebs storage start all configs/storage.json --output-json out_storage.json
 sebs local start 710.web-fetch test out_benchmark.json --config configs/example.json \
   --storage-configuration out_storage.json --deployments 1 --architecture x64
-# key and model come from the environment (D8)
+# key and model come from the environment
 python3 agentic/record.py "<task>" out_benchmark.json agentic/traces/muse-webfetch-001-rNN.json
 python3 agentic/replay.py agentic/traces/muse-webfetch-001.json out_benchmark.json \
   --repeat 3 --out agentic/results/muse-webfetch-001.local.json
@@ -67,5 +67,5 @@ python3 agentic/replay.py agentic/traces/muse-webfetch-001.json out_benchmark.js
 - `Function_as_a_service` has no `oldid` in the snapshot manifest, so its revision is not pinned.
 
 ## Next
-- Feed this latency distribution (by turn number) into the LLM replay delays (D10, step B).
+- Feed this latency distribution (by turn number) into the LLM replay delays (D9, step B).
 - E2 (planned): pseudo-internet latency profiles × one-call / per-step replay. The hypothesis is written before running.
