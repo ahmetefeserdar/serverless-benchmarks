@@ -19,6 +19,7 @@ the entry that replaces it.
 | D10 | 2026-12-04 | Local experiments: plugged in, modes interleaved, machine state logged | active |
 | D11 | 2026-12-05 | Cloud runs on GCP Cloud Functions gen2, europe-west1 | active |
 | D12 | 2026-12-05 | Functions are public (SeBS HTTP trigger); addresses never committed, functions deleted after each session | active |
+| D13 | 2026-12-05 | GCP functions: one request per instance, 512 MB for code-exec | active |
 
 ---
 
@@ -80,3 +81,8 @@ the entry that replaces it.
 - **Choice:** keep SeBS's HTTP trigger, which makes functions publicly callable (anyone with the address can call them, billed to our project). Raw cloud outputs stay in the git-ignored `experiments/private/`; committed copies go through `agentic/redact.py` (function addresses and project id removed); a local pre-commit hook refuses staged addresses and the project id; functions are deleted at the end of each session.
 - **Alternatives:** private functions with an identity token per call (~1–2 h of changes to SeBS and the replayer, and token handling would add time to every measured call).
 - **Why:** this is how SeBS measures HTTP invocations, so our numbers stay comparable; the exposure is limited to the hours a function exists.
+
+### D13: GCP function settings (2026-12-05)
+- **Choice:** one request per instance (`gcp-concurrency: 1`); `720.code-exec` deployed with 512 MB.
+- **Alternatives:** GCP's default of up to 80 concurrent requests per instance; 256 MB (the benchmark's default).
+- **Why:** one request per instance matches the AWS Lambda model, so parallel tool calls need separate instances and cold starts are visible. 256 MB ran out of memory on GCP, because Cloud Run keeps `/tmp` in memory and the extracted workspace and dependencies live there (E4, run 1).
