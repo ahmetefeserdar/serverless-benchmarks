@@ -25,13 +25,14 @@ TRACE = os.path.join(AGENTIC, "traces", "code-fix-add.e1-waits.json")
 CONFIG = os.path.join(AGENTIC, "configs", "gcp.json")
 ENDPOINTS = os.path.join(OUT, "out_720.gcp.json")
 REPEAT = 3
+MEMORY_MB = 512  # 256 MB ran out of memory on GCP (run 1); see the experiment file
 ORDER = [("one-call", True), ("per-step", False), ("per-step", True), ("one-call", False)]
 SEBS = shlex.split(os.environ.get("SEBS_CMD", ".venv/bin/sebs"))
 
 
 def deploy(cold):
     cmd = SEBS + ["benchmark", "deploy", "720.code-exec", "large", ENDPOINTS, "--config", CONFIG,
-                  "--deployment", "gcp", "--output-dir", OUT]
+                  "--deployment", "gcp", "--output-dir", OUT, "--memory", str(MEMORY_MB)]
     if cold:
         cmd.append("--enforce-cold-start")
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

@@ -10,7 +10,7 @@ E3 (local, warm) found per-step 4.8× cheaper than one-call with real model wait
 ## Setup
 | | |
 |---|---|
-| platform | GCP Cloud Functions gen2, `europe-west1` (D11), 256 MB, 1 vCPU |
+| platform | GCP Cloud Functions gen2, `europe-west1` (D11), 1 vCPU, 512 MB (run 2; 256 MB in run 1, see amendment) |
 | concurrency | one request per instance (`gcp-concurrency: 1`, like AWS Lambda), so parallel calls need separate instances |
 | benchmark | `720.code-exec`, size `large`, workspace state in Cloud Storage |
 | trace | `traces/code-fix-add.e1-waits.json`: Ahmet's code-fix session with E1's real model waits (8.83 s inside the session, 17.08 s in total) |
@@ -30,6 +30,14 @@ Script: `2026-12-05_gcp-session-vs-per-step.py`. Raw outputs in the git-ignored 
 
 ### Known problem
 On GCP `run_tests` reports one more failing test than recorded (2 failed instead of 1 before the patch, 1 instead of 0 after it, out of ~611); locally the recording matches. Same tests run, so the timing is comparable, but replays are marked `diverged`. Cause not investigated yet (likely an environment-dependent test).
+
+## Amendment before run 2 (2026-12-05, hypotheses unchanged)
+Run 1 (256 MB) stopped in its second repetition with HTTP 503. Cloud Logging: `Memory limit of 256 MiB
+exceeded with 261 MiB used` (also once during the adapter check). On Cloud Run `/tmp` is held in memory,
+so the extracted workspace and dependencies (~46 MB) plus pytest exceed 256 MB; each kill also moves the
+next call to a new instance, which is why "warm" runs showed cold calls. Run 2 uses **512 MB** for both
+modes (same for both, so the comparison is unaffected; billed GB-s double for both). Run 1's outputs are
+kept in `private/.../run1-oom-256mb/` and summarised in the results.
 
 ## Hypotheses (written before running)
 Model: one-call billed ≈ tool work (~11 s) + in-session waits (8.83 s) [+ cold start]; per-step billed ≈ tool work + 3.1 s overhead [+ cold start], independent of the waits.
