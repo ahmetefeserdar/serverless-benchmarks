@@ -192,3 +192,6 @@ cache
 .vscode/
 # MacOS Finder
 **/.DS_Store
+
+# raw cloud outputs with function addresses: never commit (redacted copies go to experiments/data/)
+agentic/experiments/private/
