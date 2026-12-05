@@ -32,7 +32,9 @@ def load_deployment(paths):
         deployed = json.load(open(path))
         for function, inputs in zip(deployed["functions"], deployed["inputs"]):
             name = function["benchmark"].split(".", 1)[1]
-            tools[name] = ("http://" + function["url"], inputs)
+            url = function["url"]
+            # local containers give "ip:port"; cloud deployments (`sebs benchmark deploy`) a full URL
+            tools[name] = (url if url.startswith(("http://", "https://")) else "http://" + url, inputs)
     return tools
 
 

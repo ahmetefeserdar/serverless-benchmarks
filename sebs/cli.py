@@ -403,6 +403,105 @@ def invoke(
 
 
 @benchmark.command()
+@click.argument("benchmark", type=str)
+@click.argument("benchmark-input-size", type=click.Choice(["test", "small", "large"]))
+@click.argument("output", type=str)
+@click.option(
+    "--memory",
+    default=None,
+    type=int,
+    help="Override default memory settings for the benchmark function.",
+)
+@click.option(
+    "--timeout",
+    default=None,
+    type=int,
+    help="Override default timeout settings for the benchmark function.",
+)
+@click.option(
+    "--function-name",
+    default=None,
+    type=str,
+    help="Override function name for random generation.",
+)
+@click.option(
+    "--enforce-cold-start/--no-enforce-cold-start",
+    default=False,
+    help="Update the function configuration so that the next invocation starts a new instance.",
+)
+@storage_params
+@common_params
+def deploy(
+    benchmark,
+    benchmark_input_size,
+    output,
+    memory,
+    timeout,
+    function_name,
+    enforce_cold_start,
+    **kwargs,
+):
+    """Deploy a benchmark function with an HTTP trigger without invoking it.
+
+    Writes OUTPUT in the format of `sebs local start` ("functions" with an
+    "url", and "inputs"), so that external drivers such as the agentic
+    replayer can call cloud functions directly. The file contains the public
+    function address: keep it out of version control.
+    """
+    (config, output_dir, logging_filename, sebs_client, deployment_client) = parse_common_params(
+        **kwargs
+    )
+    experiment_config = sebs_client.get_experiment_config(config["experiments"])
+    update_nested_dict(config, ["experiments", "benchmark"], benchmark)
+    benchmark_obj = sebs_client.get_benchmark(
+        benchmark,
+        deployment_client,
+        experiment_config,
+        logging_filename=logging_filename,
+    )
+    if memory is not None:
+        benchmark_obj.benchmark_config.memory = memory
+    if timeout is not None:
+        benchmark_obj.benchmark_config.timeout = timeout
+
+    input_config = benchmark_obj.prepare_input(
+        deployment_client.system_resources,
+        size=benchmark_input_size,
+        replace_existing=experiment_config.update_storage,
+    )
+    func = deployment_client.get_function(
+        benchmark_obj,
+        function_name if function_name else deployment_client.default_function_name(benchmark_obj),
+    )
+    triggers = func.triggers(Trigger.TriggerType.HTTP)
+    trigger = (
+        triggers[0]
+        if triggers
+        else deployment_client.create_trigger(func, Trigger.TriggerType.HTTP)
+    )
+    if enforce_cold_start:
+        deployment_client.enforce_cold_start([func], benchmark_obj)
+
+    with open(output, "w") as out_f:
+        json.dump(
+            {
+                "functions": [
+                    {
+                        "benchmark": benchmark,
+                        "name": func.name,
+                        "url": trigger.url,
+                        "config": json.loads(sebs.utils.serialize(func.config.serialize())),
+                    }
+                ],
+                "inputs": [input_config],
+            },
+            out_f,
+            indent=2,
+        )
+    sebs_client.logging.info(f"Deployed {func.name}; endpoints written to {os.path.abspath(output)}")
+
+
+@benchmark.command()
 @common_params
 def process(**kwargs):
     """Process benchmark results and download cloud metrics."""
