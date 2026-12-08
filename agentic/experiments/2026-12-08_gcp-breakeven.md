@@ -1,6 +1,6 @@
 # E5: where is the break-even on GCP? (2026-12-08)
 
-**Status:** planned. Hypotheses and decision rules below were written before any run.
+**Status:** done (2026-12-08). Hypotheses and decision rules were committed before any run (458e60b8).
 
 ## Question
 E4 measured one point (E1's real model waits, 8.83 s inside the session) and *calculated* the
@@ -47,10 +47,46 @@ measured value and we recheck E4's overhead breakdown (cold calls, cache rebuild
 the talk.
 
 ## Results
-*(to be filled)*
+Ran 2026-12-08 evening, laptop plugged in (logged), one deploy, no forced cold starts. Raw outputs in the
+git-ignored `private/`; committed copy: `data/2026-12-08_gcp-breakeven/`. Function deleted afterwards.
+
+| s | in-session waits W | one-call billed | per-step billed | cheaper | end-to-end one-call / per-step |
+|---|---|---|---|---|---|
+| 0 | 0 s | 11.09 s (10.60–15.24) | 13.14 s (13.04–16.31) | one-call 1.18× | 11.09 / 13.14 s (+18%) |
+| 0.5 | 4.4 s | 14.91 s (14.60–15.71) | 12.77 s (12.49–13.03) | per-step 1.17× | 19.03 / 21.32 s (+12%) |
+| 1 | 8.8 s | 19.78 s (19.75–20.19) | 12.77 s (12.70–12.94) | per-step 1.55× | 28.03 / 29.85 s (+6%) |
+| 1.5 | 13.2 s | 24.53 s (24.04–24.73) | 12.74 s (12.26–13.47) | per-step 1.93× | 36.90 / 38.36 s (+4%) |
+
+Medians of 3 (range). Fitted lines over the medians:
+- one-call billed = **1.024 × W + 10.80 s**
+- per-step billed = **−0.027 × W + 13.03 s**
+- **break-even W = 2.1 s** of in-session model waits.
+
+**Cold calls:** 1 of 84 per-step calls and 1 of 12 one-call calls, both in the very first replays after the
+deploy. Dependency-cache rebuilds (`deps_restore`): one, 2.0 s, in the first per-step replay. In E4, every
+per-step session had at least one call on a new instance.
 
 ## Verdict
-*(to be filled)*
+- **H1 right.** One-call slope 1.024 (rule 0.95–1.05), intercept 10.8 s (rule 9–12 s).
+- **H2 right.** Per-step medians 12.74–13.14 s, within ±2% of their mean (rule ±15%).
+- **H3 wrong.** Break-even at **2.1 s**, not 5–10 s (predicted 7.3 s). Per-step was much cheaper than in
+  E4: 12.8 s instead of 17.5 s, because here its calls almost never landed on a new instance.
+- **Recheck of E4 (as the rule requires):** E4 forced cold starts by updating the function configuration
+  before half of the replays. Each update rolls out a new revision, and the replays right after it kept
+  meeting new instances, including in the "warm" runs. E5 deployed once and never changed the configuration,
+  so the platform reused instances: per-step paid its overhead (≈ 2.0 s per session: round trips,
+  workspace restore and save) but almost no cache rebuilds. E4's 7.3 s is therefore the break-even **while
+  instances churn** (after deployments, scale-outs, idle evictions); E5's 2.1 s is the break-even on a
+  **stable deployment**.
+- **Rule outcome:** report the measured value. The talk and report state two regimes on GCP: ~2 s of
+  in-session model waits with warm, reused instances; ~7 s when sessions meet new instances. Locally
+  (E3) it is 0.24 s. With E1's model (~4 s per turn), one model turn inside a session is already enough
+  for per-step to bill less on a stable deployment.
+- **Method lesson:** forcing cold starts through configuration updates disturbs the calls that follow;
+  cold-start experiments should keep their "warm" controls on an untouched revision.
 
 ## Next
-*(to be filled)*
+- Talk/report figure: billed time vs in-session model waits, E3 (local) and E5 (GCP), with E4's churn
+  point marked.
+- E6 (optional): keep the dependency cache in the workspace snapshot (`state = "full"`), which matters
+  only in the churn regime.

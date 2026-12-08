@@ -1,0 +1,126 @@
+{
+  "functions": [
+    {
+      "benchmark": "720.code-exec",
+      "name": "sebs_7bc824b3_720_python_3_11_x64_gen2",
+      "url": "<function-url>",
+      "config": {
+        "architecture": "x64",
+        "memory": 512,
+        "runtime": {
+          "language": "python",
+          "language-variant": "default",
+          "version": "3.11"
+        },
+        "timeout": 120
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "bucket": {
+        "bucket": "sebs-benchmarks-7bc824b3",
+        "input": "720.code-exec-0-input",
+        "output": "720.code-exec-0-output"
+      },
+      "workspace": "workspace-large.tar.gz",
+      "repo": "click-8.1.7",
+      "src": "src",
+      "trace": [
+        {
+          "type": "llm",
+          "latency_s": 0.82,
+          "input_tokens": 420,
+          "output_tokens": 30
+        },
+        {
+          "type": "tool",
+          "tool": "install_deps",
+          "args": {},
+          "expect": {
+            "exit_code": 0
+          }
+        },
+        {
+          "type": "tool",
+          "tool": "run_tests",
+          "args": {},
+          "expect": {
+            "exit_code": 1,
+            "failed": 1
+          }
+        },
+        {
+          "type": "llm",
+          "latency_s": 0.64,
+          "input_tokens": 1900,
+          "output_tokens": 25
+        },
+        {
+          "type": "tool",
+          "tool": "grep",
+          "args": {
+            "pattern": "class BoolParamType"
+          },
+          "expect": {
+            "contains_file": "src/click/types.py"
+          }
+        },
+        {
+          "type": "tool",
+          "tool": "read_file",
+          "args": {
+            "path": "src/click/types.py"
+          },
+          "expect": {
+            "contains": "{\"1\", \"true\", \"t\", \"y\", \"on\"}"
+          }
+        },
+        {
+          "type": "llm",
+          "latency_s": 0.91,
+          "input_tokens": 4200,
+          "output_tokens": 60
+        },
+        {
+          "type": "tool",
+          "tool": "apply_patch",
+          "args": {
+            "path": "src/click/types.py",
+            "old": "{\"1\", \"true\", \"t\", \"y\", \"on\"}",
+            "new": "{\"1\", \"true\", \"t\", \"yes\", \"y\", \"on\"}"
+          },
+          "expect": {
+            "applied": true
+          }
+        },
+        {
+          "type": "tool",
+          "tool": "run_tests",
+          "args": {},
+          "expect": {
+            "exit_code": 0,
+            "failed": 0,
+            "passed": 589
+          }
+        },
+        {
+          "type": "tool",
+          "tool": "lint",
+          "args": {},
+          "expect": {
+            "issues": 0
+          }
+        },
+        {
+          "type": "llm",
+          "latency_s": 0.3,
+          "input_tokens": 4600,
+          "output_tokens": 15
+        }
+      ],
+      "llm_scale": 1.0,
+      "size": "large"
+    }
+  ]
+}
