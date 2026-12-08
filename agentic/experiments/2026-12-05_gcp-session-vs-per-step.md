@@ -82,6 +82,10 @@ amendment), so calls landed on new instances in the middle of sessions; the data
   function time 13.7 s warm. The 3.9 s difference is mostly that cache rebuild.
 - **End to end, per-step is 7.3 s slower warm (+27%) and 6.9 s slower cold (+23%).**
 - **Forced cold start:** +2.3 s billed for one-call (21.28 vs 19.00 s).
+- **Billing (checked 2026-12-08, last 30 days, whole project incl. E4a):** Cloud Run usage $0.01, offset by
+  "other savings" of −$0.01 (free allowance and/or promotional credits): net total $0.000001. Cloud Build and Cloud Storage do not
+  appear (within their free allowances). The dollar amount is too small to compare modes, so cost is
+  reported as billed time (GB-s).
 - Calibration from the adapter check (per-step overhead 3.1 s) was a single run at 256 MB, which was
   already out of memory once; it underestimated the overhead.
 
