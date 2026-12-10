@@ -13,25 +13,21 @@
   "workspace": "workspace-test.tar.gz"
  },
  "repeats": 1,
- "price_model": {
-  "memory_gb": 0.5,
-  "gb_s": 1.66667e-05,
-  "call": 2.0000000000000002e-07,
-  "put": 5e-06,
-  "get": 4.0000000000000003e-07
- },
  "traces": {
   "tomli-2.0.1-claude-code-builtin-20261208-212743-r01": {
    "llm_turns": 11,
    "tool_calls": 9,
    "replies_with_tools": 8,
    "median_wait_s": 1.735,
+   "billed_waits_s": 14.387,
+   "billed_waits_n": 8,
    "harness": "claude-code 2.1.339 (Claude Code) (builtin -> 720.code-exec)",
-   "breakeven_wait_per_turn_s": 0.2503438369947782,
+   "breakeven_wait_per_turn_s": 0.34422277586782,
+   "breakeven_wait_per_session_s": 2.75378220694256,
    "modes": {
     "session": {
      "calls": 1,
-     "billed_s": 23.359519470011698,
+     "billed_s": 16.5935194700117,
      "e2e_s": 23.359519470011698,
      "waits_s": 21.153,
      "load_s": 0.64187,
@@ -40,9 +36,10 @@
      "saves": 0,
      "loads": 1,
      "deps_misses": 0,
+     "own_s": 2.206519470011699,
      "matches": true,
      "tests_pass_at_end": true,
-     "cost_usd": 0.000195263051575422
+     "cost_usd": null
     },
     "reply": {
      "calls": 8,
@@ -55,9 +52,10 @@
      "saves": 2,
      "loads": 8,
      "deps_misses": 0,
+     "own_s": 4.352704837001511,
      "matches": true,
      "tests_pass_at_end": true,
-     "cost_usd": 5.1072612853426544e-05
+     "cost_usd": null
     },
     "step": {
      "calls": 9,
@@ -70,11 +68,12 @@
      "saves": 2,
      "loads": 9,
      "deps_misses": 0,
+     "own_s": 4.960301676954259,
      "matches": true,
      "tests_pass_at_end": true,
-     "cost_usd": 5.6735929979646776e-05
+     "cost_usd": null
     },
-    "step-cold": {
+    "no-reuse": {
      "calls": 9,
      "billed_s": 13.87094051000895,
      "e2e_s": 35.02467846500233,
@@ -85,16 +84,17 @@
      "saves": 2,
      "loads": 16,
      "deps_misses": 7,
+     "own_s": 13.87094051000895,
      "matches": true,
      "tests_pass_at_end": true,
-     "cost_usd": 0.00013379140209908308
+     "cost_usd": null
     }
    },
    "runs": {
     "session": [
      {
       "calls": 1,
-      "billed_s": 23.359519470011698,
+      "billed_s": 16.5935194700117,
       "e2e_s": 23.359519470011698,
       "waits_s": 21.153,
       "load_s": 0.64187,
@@ -104,7 +104,8 @@
       "loads": 1,
       "deps_misses": 0,
       "matches": true,
-      "tests_pass_at_end": true
+      "tests_pass_at_end": true,
+      "own_s": 2.206519470011699
      }
     ],
     "reply": [
@@ -120,7 +121,8 @@
       "loads": 8,
       "deps_misses": 0,
       "matches": true,
-      "tests_pass_at_end": true
+      "tests_pass_at_end": true,
+      "own_s": 4.352704837001511
      }
     ],
     "step": [
@@ -136,10 +138,11 @@
       "loads": 9,
       "deps_misses": 0,
       "matches": true,
-      "tests_pass_at_end": true
+      "tests_pass_at_end": true,
+      "own_s": 4.960301676954259
      }
     ],
-    "step-cold": [
+    "no-reuse": [
      {
       "calls": 9,
       "billed_s": 13.87094051000895,
@@ -152,7 +155,8 @@
       "loads": 16,
       "deps_misses": 7,
       "matches": true,
-      "tests_pass_at_end": true
+      "tests_pass_at_end": true,
+      "own_s": 13.87094051000895
      }
     ]
    }
@@ -162,12 +166,15 @@
    "tool_calls": 12,
    "replies_with_tools": 10,
    "median_wait_s": 1.752,
+   "billed_waits_s": 24.544,
+   "billed_waits_n": 10,
    "harness": "claude-code 2.1.339 (Claude Code) (mcp -> 720.code-exec)",
-   "breakeven_wait_per_turn_s": 0.2342051661510665,
+   "breakeven_wait_per_turn_s": 0.30446671599638647,
+   "breakeven_wait_per_session_s": 3.044667159963865,
    "modes": {
     "session": {
      "calls": 1,
-     "billed_s": 36.97701011099282,
+     "billed_s": 26.768010110992822,
      "e2e_s": 36.97701011099282,
      "waits_s": 34.753,
      "load_s": 0.65588,
@@ -176,9 +183,10 @@
      "saves": 0,
      "loads": 1,
      "deps_misses": 0,
+     "own_s": 2.224010110992822,
      "matches": true,
      "tests_pass_at_end": true,
-     "cost_usd": 0.00030874236720844207
+     "cost_usd": null
     },
     "reply": {
      "calls": 10,
@@ -191,9 +199,10 @@
      "saves": 2,
      "loads": 10,
      "deps_misses": 0,
+     "own_s": 5.290685966989258,
      "matches": true,
      "tests_pass_at_end": true,
-     "cost_usd": 6.008913790300994e-05
+     "cost_usd": null
     },
     "step": {
      "calls": 12,
@@ -206,11 +215,12 @@
      "saves": 2,
      "loads": 12,
      "deps_misses": 0,
+     "own_s": 5.268677270956687,
      "matches": true,
      "tests_pass_at_end": true,
-     "cost_usd": 6.11057317359269e-05
+     "cost_usd": null
     },
-    "step-cold": {
+    "no-reuse": {
      "calls": 12,
      "billed_s": 18.41516789702291,
      "e2e_s": 53.16923841300316,
@@ -221,16 +231,17 @@
      "saves": 2,
      "loads": 22,
      "deps_misses": 10,
+     "own_s": 18.41516789702291,
      "matches": true,
      "tests_pass_at_end": true,
-     "cost_usd": 0.0001746600393946559
+     "cost_usd": null
     }
    },
    "runs": {
     "session": [
      {
       "calls": 1,
-      "billed_s": 36.97701011099282,
+      "billed_s": 26.768010110992822,
       "e2e_s": 36.97701011099282,
       "waits_s": 34.753,
       "load_s": 0.65588,
@@ -240,7 +251,8 @@
       "loads": 1,
       "deps_misses": 0,
       "matches": true,
-      "tests_pass_at_end": true
+      "tests_pass_at_end": true,
+      "own_s": 2.224010110992822
      }
     ],
     "reply": [
@@ -256,7 +268,8 @@
       "loads": 10,
       "deps_misses": 0,
       "matches": true,
-      "tests_pass_at_end": true
+      "tests_pass_at_end": true,
+      "own_s": 5.290685966989258
      }
     ],
     "step": [
@@ -272,10 +285,11 @@
       "loads": 12,
       "deps_misses": 0,
       "matches": true,
-      "tests_pass_at_end": true
+      "tests_pass_at_end": true,
+      "own_s": 5.268677270956687
      }
     ],
-    "step-cold": [
+    "no-reuse": [
      {
       "calls": 12,
       "billed_s": 18.41516789702291,
@@ -288,7 +302,8 @@
       "loads": 22,
       "deps_misses": 10,
       "matches": true,
-      "tests_pass_at_end": true
+      "tests_pass_at_end": true,
+      "own_s": 18.41516789702291
      }
     ]
    }
@@ -298,12 +313,15 @@
    "tool_calls": 15,
    "replies_with_tools": 12,
    "median_wait_s": 1.838,
+   "billed_waits_s": 27.37,
+   "billed_waits_n": 12,
    "harness": "minimal-loop",
-   "breakeven_wait_per_turn_s": 0.2765643946152592,
+   "breakeven_wait_per_turn_s": 0.2996114274998642,
+   "breakeven_wait_per_session_s": 3.59533712999837,
    "modes": {
     "session": {
      "calls": 1,
-     "billed_s": 30.476001787996267,
+     "billed_s": 29.50700178799627,
      "e2e_s": 30.476001787996267,
      "waits_s": 28.339,
      "load_s": 0.57023,
@@ -312,9 +330,10 @@
      "saves": 0,
      "loads": 1,
      "deps_misses": 0,
+     "own_s": 2.137001787996269,
      "matches": true,
      "tests_pass_at_end": true,
-     "cost_usd": 0.00025456718949999873
+     "cost_usd": null
     },
     "reply": {
      "calls": 12,
@@ -327,9 +346,10 @@
      "saves": 2,
      "loads": 12,
      "deps_misses": 0,
+     "own_s": 5.481295463003335,
      "matches": true,
      "tests_pass_at_end": true,
-     "cost_usd": 6.287755354661884e-05
+     "cost_usd": null
     },
     "step": {
      "calls": 15,
@@ -342,11 +362,12 @@
      "saves": 2,
      "loads": 15,
      "deps_misses": 0,
+     "own_s": 5.732338917994639,
      "matches": true,
      "tests_pass_at_end": true,
-     "cost_usd": 6.676958652227062e-05
+     "cost_usd": null
     },
-    "step-cold": {
+    "no-reuse": {
      "calls": 15,
      "billed_s": 22.64960766900913,
      "e2e_s": 50.98981570499751,
@@ -357,16 +378,17 @@
      "saves": 2,
      "loads": 28,
      "deps_misses": 13,
+     "own_s": 22.64960766900913,
      "matches": true,
      "tests_pass_at_end": true,
-     "cost_usd": 0.00021294710806853723
+     "cost_usd": null
     }
    },
    "runs": {
     "session": [
      {
       "calls": 1,
-      "billed_s": 30.476001787996267,
+      "billed_s": 29.50700178799627,
       "e2e_s": 30.476001787996267,
       "waits_s": 28.339,
       "load_s": 0.57023,
@@ -376,7 +398,8 @@
       "loads": 1,
       "deps_misses": 0,
       "matches": true,
-      "tests_pass_at_end": true
+      "tests_pass_at_end": true,
+      "own_s": 2.137001787996269
      }
     ],
     "reply": [
@@ -392,7 +415,8 @@
       "loads": 12,
       "deps_misses": 0,
       "matches": true,
-      "tests_pass_at_end": true
+      "tests_pass_at_end": true,
+      "own_s": 5.481295463003335
      }
     ],
     "step": [
@@ -408,10 +432,11 @@
       "loads": 15,
       "deps_misses": 0,
       "matches": true,
-      "tests_pass_at_end": true
+      "tests_pass_at_end": true,
+      "own_s": 5.732338917994639
      }
     ],
-    "step-cold": [
+    "no-reuse": [
      {
       "calls": 15,
       "billed_s": 22.64960766900913,
@@ -424,10 +449,13 @@
       "loads": 28,
       "deps_misses": 13,
       "matches": true,
-      "tests_pass_at_end": true
+      "tests_pass_at_end": true,
+      "own_s": 22.64960766900913
      }
     ]
    }
   }
- }
+ },
+ "prices": null,
+ "definitions": "2026-12-10 (see module docstring)"
 }

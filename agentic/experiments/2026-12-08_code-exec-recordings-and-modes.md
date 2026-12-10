@@ -1,17 +1,19 @@
 # Code-exec: recorded agent sessions and invocation modes (2026-12-08/09)
 
 **Status:** done. Data in [`data/2026-12-08_code-exec/`](data/2026-12-08_code-exec/).
+Results re-analysed on 2026-12-10 with the definitions agreed in the team (see Method); no new runs.
 
 ## Questions
 1. What do real coding-agent sessions on `720.code-exec` look like (turns, tool calls, model
    waits), with the same model under different harnesses?
 2. How should a session's tool calls be mapped to function invocations? Compared modes:
-   - **session**: the whole session in one invocation; the function waits through every model turn,
-     so the waits are billed.
+   - **session**: the whole session in one invocation; the function waits through the model's
+     turns, so those waits are billed.
    - **reply**: one invocation per model reply (all tool calls of that reply together).
    - **step**: one invocation per tool call.
-   - **step-cold**: one invocation per tool call, and every call starts in a new container
-     (installed dependencies reinstalled from storage each time): the worst case for splitting.
+   - **no-reuse** (called `step-cold` before 2026-12-10): one invocation per tool call, and nothing
+     is reused between calls (installed dependencies reinstalled from storage each time). A worst-case
+     bound for splitting, not a measured cold start.
 
    In reply and step the repository is loaded from object storage at the start of each call and saved
    back if the call changed it. Installed dependencies stay in the container's `/tmp`.
@@ -112,13 +114,26 @@ streams. They stay with the recorder until the terms for publishing raw Muse out
 - **Waits:** the function runs with `llm_scale=0`; the recorded model waits are added afterwards.
   With `SLEEP_WAITS=1` (used on GCP) the client also really sleeps them before each call of the split
   modes, so the platform may stop idle instances as in real use.
-- **Billed time:** the sum of client round trips of the invocations, plus the waits in `session`.
-- **Cost** uses a fixed price model, stored in every result file: 0.5 GB, $0.0000166667 per GB-s,
-  $0.20 per million calls, $0.005 per 1000 storage writes and $0.0004 per 1000 reads (AWS Lambda and
-  S3 list prices). Only ratios between modes matter.
-- **Break-even wait per turn:** the model wait per turn at which `step` and `session` are billed
-  the same.
-- **Cold calls:** `cold_calls` counts calls that started a new instance (SeBS's `is_cold`).
+Definitions (agreed in the team on 2026-12-10, same as in Ivan's experiments):
+- **Billed time (main metric):** the sum of client round trips of the invocations. In `session` it
+  also contains the model waits **from the first tool call through the model's final answer**: the
+  function only has to start at the first tool call, and it can only stop when the model answers
+  without calling a tool, because the agent cannot know which tool call is the last. Waits before
+  the first tool call are not billed.
+  This is measured by the client, so it includes the network round trip of every call (about 80 ms
+  to GCP). The platform bills only the time inside the function, rounded up to 100 ms per call
+  (Cloud Run). Per call the two are close; over many calls the client number is a little higher,
+  which makes the split modes look slightly worse than they are: a conservative error.
+- **Break-even:** the model wait per counted turn at which `step` and `session` are billed the
+  same, given with the number of counted waits (`billed_waits_n`); their product is the break-even
+  per session (`breakeven_wait_per_session_s`).
+- **Cold start:** a call that started a new instance (`cold_calls`, from SeBS's `is_cold`).
+  `no-reuse` is a separate worst-case mode, not a cold start.
+- **Cost (secondary):** only with the platform's own list prices, stored in every result file. GCP:
+  Cloud Run functions request-based billing in Tier 1 regions ($0.000024 per vCPU-s, $0.0000025 per
+  GiB-s, $0.40 per million requests; 1 vCPU, 0.5 GiB) and Cloud Storage Standard regional ($0.005
+  per 1000 writes, $0.0004 per 1000 reads), read 2026-12-10, free tier not subtracted. No cost for
+  local runs.
 
 ### Platforms
 | | local | GCP |
@@ -138,28 +153,30 @@ WSL2 (kernel 6.18). SeBS run with Python 3.11.18, recorders with Python 3.14. Go
 ### Results
 Every session replays correctly (all checks match the recording) in all four modes, on both platforms.
 
-Billed time, one call per session ÷ one call per tool call (range over the sessions of a group).
-Cost ratios are a little lower, because every call adds a request charge.
+Billed time, one call per session ÷ one call per tool call (range over the sessions of a group):
 | sessions | median wait per turn | local | GCP |
 |---|---|---|---|
-| tomli (3) | 1.7–1.8 s | 4.7–7.0× | 2.6–3.6× |
-| click easy (9) | 1.1–2.0 s | 3.4–6.4× | 1.9–3.2× |
-| click hard, Claude Code (2) | 2.2–2.4 s | 8.3–16× | 3.5–5.8× |
+| tomli (3) | 1.7–1.8 s | 3.3–5.2× | 2.1–2.6× |
+| click easy (9) | 1.1–2.0 s | 3.0–4.6× | 1.8–2.3× |
+| click hard, Claude Code (2) | 2.2–2.4 s | 8.2–15× | 3.5–5.4× |
 | click hard, minimal loop (3) | 5.2–7.5 s | 33–47× | 12–17× |
 
 **Main findings:**
-- **Break-even wait per turn:** at most 0.28 s locally and 0.17–0.61 s on GCP. Every recorded
-  session's model waits are far above that.
+- **Break-even wait per turn:** at most 0.34 s locally and 0.23–0.66 s on GCP (1.6–10 s per
+  session). Every recorded session's model waits are far above that. One local session has a
+  negative break-even: there the single long call was slower than all per-step calls together.
 - **reply vs step:** within ~10% of each other in most sessions. Loading the repository in a warm
   container is cheap, and running the tools dominates.
-- **step-cold:** costs 2–5× more than step. It is still cheaper than session for the long-wait
+- **no-reuse:** costs 2–5× more than step. It is still cheaper than session for the long-wait
   sessions, but not for every short one.
 - **New instances on GCP:** 4 of about 850 calls in the split modes started a new instance during
   the model waits. Each added several seconds of dependency reinstall. With one repeat this
   frequency is anecdotal.
 
-Per-session numbers: `results/local/*.json`, `results/gcp/*.json` (per mode: calls, billed_s, e2e_s,
-load_s, save_s, tools_s, cost_usd, cold_calls, matches, tests_pass_at_end).
+Per-session numbers: `results/local/*.json`, `results/gcp/*.json` (per mode: calls, billed_s, own_s,
+e2e_s, load_s, save_s, tools_s, cost_usd, cold_calls, matches, tests_pass_at_end; per session:
+billed_waits_s/_n and break-even per turn and per session). The local runs predate the cold-start
+count, so they have no `cold_calls`.
 
 ## Reproducing
 From `serverless-benchmarks/`, with `run-sebs-local.sh` one directory up (see `RECORDING_CODE_EXEC.md`):
@@ -180,6 +197,10 @@ RECORDINGS=agentic/experiments/data/2026-12-08_code-exec/traces \
 ENDPOINTS=<endpoints.json> RESULTS=<dir> PLATFORM=gcp SLEEP_WAITS=1 RECORDINGS=... \
   python agentic/compare_invocation_modes.py 1
 # and delete the function afterwards (it is publicly callable).
+
+# Re-analyse a results file with the current definitions (no function calls)
+REANALYZE=agentic/experiments/data/2026-12-08_code-exec/results/gcp/modes-recorded-tomli-2.0.1.json \
+  RECORDINGS=agentic/experiments/data/2026-12-08_code-exec/traces python agentic/compare_invocation_modes.py
 ```
 
 GCP project setup needed on a new account:
@@ -193,9 +214,24 @@ Recorded sessions are not deterministic: the same model, task and harness gave s
 lengths, and one hard run failed. Re-recording gives new sessions with the same statistical shape,
 not the same traces. The replays of these traces are deterministic in what they compute.
 
+### Check against the GCP bill
+Billing report of the project for 2026-12-01 to 12-10 (all GCP runs of this experiment, plus smoke
+tests and one failed run before `test_fast_edit` was deselected):
+| | billed by GCP | in the result files |
+|---|---|---|
+| function calls | 1,128 | 871 |
+| function time | 2,286 vCPU-s, 1,118 GiB-s | 1,636 s (client-measured) |
+| cost | CHF 0.05, covered by the free tier | — |
+
+The difference is the calls not in the result files (failed run, smoke tests, warm-up calls) and the
+100 ms rounding and instance start-up time that GCP bills. Pricing the billed usage with the price
+list in the script (2,286 × ($0.000024 + 0.5 × $0.0000025) + 1,128 × $0.40/M ≈ $0.058) gives the
+amount GCP charged, so the cost column uses the right prices. Memory is billed at ~0.49 GiB per
+vCPU-second, i.e. the configured 512 MB.
+
 ## Limitations
 - One run per harness for tomli and for Claude Code on the hard task; three otherwise.
 - GCP results are a single repeat, so cold-start frequency is not established.
 - The local and GCP clients differ (same machine vs. laptop → Belgium).
-- The cost model uses AWS list prices for both platforms. The absolute numbers are indicative; the
-  ratios between modes are the result.
+- Billed time is client-measured (includes the network round trip; see Method), not the platform's
+  own per-call billing. Per call the difference is small, and it works against the split modes.
