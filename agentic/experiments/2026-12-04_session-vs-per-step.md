@@ -101,3 +101,5 @@ point and mode (medians; repetitions within ±4%).
 - Report figure: billed time vs model-wait scale, both modes (this table).
 - Per-step overhead could shrink with `save = "changed"` and the per-container dependency cache (D5);
   measure only if E4 shows the overhead matters.
+
+**Re-analysis (2026-12-10):** numbers with the team's shared metric (final model turn billed to one-call, break-even per turn) are in `2026-12-08_gcp-breakeven.md`, section "Re-analysis with the shared metric".

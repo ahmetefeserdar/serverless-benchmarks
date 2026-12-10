@@ -1,0 +1,31 @@
+
+E3 local (warm)
+point                  span wait one-call old one-call new  per-step ratio old ratio new
+E3 synthetic s=0           0.00s        2.01s        2.01s     2.20s     1.09o     1.09o
+E3 synthetic s=0.25        0.46s        2.43s        2.51s     2.24s     1.08p     1.12p
+E3 synthetic s=0.5         0.93s        2.82s        2.97s     2.26s     1.25p     1.32p
+E3 synthetic s=1           1.85s        3.63s        3.93s     2.27s     1.60p     1.73p
+E3 synthetic s=2           3.70s        5.15s        5.75s     2.29s     2.25p     2.51p
+E3 synthetic s=4           7.40s        8.25s        9.45s     2.28s     3.62p     4.15p
+E3 synthetic s=8          14.80s       14.45s       16.85s     2.25s     6.42p     7.49p
+  one-call = 1.001 * W + 2.04;  per-step = 0.002 * W + 2.25
+  break-even: 0.20 s of waits from the first tool call to the final answer = 0.07 s per model turn (3 turns)
+
+E3 local, real waits
+point                  span wait one-call old one-call new  per-step ratio old ratio new
+E3 E1 waits               15.06s       10.87s       17.10s     2.25s     4.84p     7.62p
+
+E4 GCP, churn regime
+point                  span wait one-call old one-call new  per-step ratio old ratio new
+E4 warm                   15.06s       19.00s       25.23s    17.50s     1.09p     1.44p
+E4 cold                   15.06s       21.28s       27.51s    19.32s     1.10p     1.42p
+  break-even (one-call slope 1): 7.32 s over the span = 2.44 s per model turn
+
+E5 GCP, stable deployment
+point                  span wait one-call old one-call new  per-step ratio old ratio new
+E5 s=0                     0.00s       11.09s       11.09s    13.14s     1.18o     1.18o
+E5 s=0.5                   7.53s       14.91s       18.02s    12.77s     1.17p     1.41p
+E5 s=1                    15.06s       19.78s       26.01s    12.77s     1.55p     2.04p
+E5 s=1.5                  22.59s       24.53s       33.87s    12.74s     1.93p     2.66p
+  one-call = 1.014 * W + 10.80;  per-step = -0.016 * W + 13.03
+  break-even: 2.17 s of waits from the first tool call to the final answer = 0.72 s per model turn (3 turns)

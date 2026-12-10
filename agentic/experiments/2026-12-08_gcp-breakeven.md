@@ -90,3 +90,23 @@ per-step session had at least one call on a new instance.
   point marked.
 - E6 (optional): keep the dependency cache in the workspace snapshot (`state = "full"`), which matters
   only in the churn regime.
+
+## Re-analysis with the shared metric (2026-12-10)
+The team agreed on 2026-12-09 that one-call is billed for every model wait **from the first tool call
+until the final answer** (the agent does not know which tool call is its last), and that break-even is
+given **per model turn**. E3–E5 had billed one-call only for the waits between tool calls, not for the
+final turn. `2026-12-10_reanalysis_shared_metric.py` adds the final turn to one-call (one-call's billed
+time grows 1.02 s per second of wait, E5 H1); per-step is unchanged. Output:
+`data/2026-12-10_reanalysis/output.txt`. The verdicts above stay as they were; these are the numbers to
+use in the talk and report.
+
+| | per-step cheaper at E1's real waits | break-even per model turn (3 turns in the span) |
+|---|---|---|
+| local, warm (E3) | 4.8× → **7.6×** | **0.07 s** |
+| GCP, stable deployment (E5) | 1.55× → **2.04×** | **0.72 s** |
+| GCP, instance churn (E4) | 1.09× → **1.44×** | **2.44 s** |
+
+Ahmet's 17 recorded sessions (`2026-12-08_code-exec-recordings-and-modes.md`, same definitions): at most
+0.28 s per turn locally and 0.17–0.61 s on GCP. Our synthetic session is more tool-heavy (7 tool calls
+for 3 turns), so its GCP break-even per turn is somewhat higher. Real Muse turns take 1–7 s, above every
+break-even except possibly the churn regime with fast turns.

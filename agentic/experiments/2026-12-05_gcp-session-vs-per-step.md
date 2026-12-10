@@ -113,3 +113,5 @@ amendment), so calls landed on new instances in the middle of sessions; the data
   (`state = "full"`, D5) to avoid the rebuild; more repetitions for the high-variance cold cell; a
   longer session (more model turns) to show the regime where per-step clearly wins.
 - The extra failing test on GCP (known problem above) is still open.
+
+**Re-analysis (2026-12-10):** numbers with the team's shared metric (final model turn billed to one-call, break-even per turn) are in `2026-12-08_gcp-breakeven.md`, section "Re-analysis with the shared metric".
