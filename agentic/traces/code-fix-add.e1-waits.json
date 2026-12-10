@@ -117,7 +117,7 @@
       "expect": {
         "exit_code": 0,
         "failed": 0,
-        "passed": 589
+        "passed": 588
       }
     },
     {

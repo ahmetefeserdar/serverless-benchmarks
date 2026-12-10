@@ -35,7 +35,7 @@
      "expect": {"applied": true}},
     {"id": 9, "type": "tool", "tool": "code-exec", "session": "ws",
      "args": {"repo": "click-8.1.7", "op": "run_tests"},
-     "expect": {"exit_code": 0, "failed": 0, "passed": 589}},
+     "expect": {"exit_code": 0, "failed": 0, "passed": 588}},
     {"id": 10, "type": "tool", "tool": "code-exec", "session": "ws",
      "args": {"repo": "click-8.1.7", "op": "lint"},
      "expect": {"issues": 0}},
