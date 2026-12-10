@@ -73,8 +73,54 @@ REPOS = {
                 "good": '{"1", "true", "t", "yes", "y", "on"}',
                 "bad": '{"1", "true", "t", "y", "on"}'},
         "grep": "class BoolParamType", "grep_hit": "src/click/types.py",
+        # Uses the external `sed` program as an editor; GCP's Python runtime has no `sed`, so the
+        # test fails there whatever the code. Skipped so test counts are the same on every platform.
+        "deselect": ["tests/test_termui.py::test_fast_edit"],
     },
 }
+
+# Harder variant, chosen with CODE_EXEC_TASK=hard when generating the input (default: easy).
+# Two unrelated one-token bugs in different files of the same repository. The first makes
+# help-output tests fail with whitespace diffs, far from its cause in the formatter; after
+# fixing one bug, the agent still sees failing tests and has to keep looking.
+HARD = {
+    "large": {
+        "bugs": [
+            {"path": "src/click/formatting.py",
+             "good": "if term_len(first) <= first_col - col_spacing:",
+             "bad": "if term_len(first) < first_col - col_spacing:"},
+            {"path": "src/click/types.py",
+             "good": "operator.ge if self.max_open else operator.gt",
+             "bad": "operator.gt if self.max_open else operator.ge"},
+        ],
+        "grep": "def write_dl", "grep_hit": "src/click/formatting.py",
+        "expect": {"failed_before": 15, "passed_after": 588, "lint_issues": 0},
+    },
+}
+
+
+def _task(task=None):
+    task = task or os.environ.get("CODE_EXEC_TASK", "easy")
+    if task not in ("easy", "hard"):
+        raise ValueError(f"CODE_EXEC_TASK must be easy or hard, got {task!r}")
+    return task
+
+
+def _spec(size, task):
+    """Repository spec with the list of bugs to plant for this size and task."""
+    spec = dict(REPOS[size])
+    if task == "hard":
+        if size not in HARD:
+            raise ValueError(f"No hard task for size {size!r} (available: {', '.join(HARD)})")
+        spec.update({k: v for k, v in HARD[size].items() if k != "expect"})
+    else:
+        spec["bugs"] = [spec["bug"]]
+    return spec
+
+
+def _expect(size, task):
+    return HARD[size]["expect"] if task == "hard" else EXPECT[size]
+
 
 # size -> scale applied to recorded LLM latency (0 = measure tool cost only)
 LLM_SCALE = {"test": 0.0, "small": 0.5, "large": 1.0}
@@ -84,7 +130,7 @@ LLM_SCALE = {"test": 0.0, "small": 0.5, "large": 1.0}
 EXPECT = {
     "test":  {"failed_before": 1, "passed_after": 13, "lint_issues": 0},
     "small": {"failed_before": 29, "passed_after": 663, "lint_issues": 76},
-    "large": {"failed_before": 1, "passed_after": 589, "lint_issues": 0},
+    "large": {"failed_before": 1, "passed_after": 588, "lint_issues": 0},  # 1 test deselected
 }
 
 
@@ -114,17 +160,18 @@ def _replace_once(path, old, new):
         f.write(content.replace(old, new))
 
 
-def _build_workspace(size, tmp):
+def _build_workspace(size, tmp, task=None):
     ws = os.path.join(tmp, "workspace")
     repo = os.path.join(ws, "repo")
     os.makedirs(os.path.join(ws, "wheels"))
-    spec = REPOS[size]
+    spec = _spec(size, _task(task))
     archive = _fetch(spec["url"], spec["sha256"], spec["name"] + ".tar.gz")
     with tarfile.open(archive, "r:gz") as tar:
         top = tar.getmembers()[0].name.split("/")[0]
         tar.extractall(tmp)
     os.rename(os.path.join(tmp, top), repo)
-    _replace_once(os.path.join(repo, spec["bug"]["path"]), spec["bug"]["good"], spec["bug"]["bad"])
+    for bug in spec["bugs"]:
+        _replace_once(os.path.join(repo, bug["path"]), bug["good"], bug["bad"])
     for name, sha, url in WHEELS:
         src = _fetch(url, sha, name)
         with open(src, "rb") as fi, open(os.path.join(ws, "wheels", name), "wb") as fo:
@@ -134,8 +181,7 @@ def _build_workspace(size, tmp):
 
 def _trace(spec, expect):
     """The agent's session. Hand-written for now; latencies are typical LLM API times."""
-    bug = spec["bug"]
-    return [
+    steps = [
         {"type": "llm", "latency_s": 0.82, "input_tokens": 420, "output_tokens": 30},
         {"type": "tool", "tool": "install_deps", "args": {}, "expect": {"exit_code": 0}},
         {"type": "tool", "tool": "run_tests", "args": {},
@@ -143,12 +189,17 @@ def _trace(spec, expect):
         {"type": "llm", "latency_s": 0.64, "input_tokens": 1900, "output_tokens": 25},
         {"type": "tool", "tool": "grep", "args": {"pattern": spec["grep"]},
          "expect": {"contains_file": spec["grep_hit"]}},
-        {"type": "tool", "tool": "read_file", "args": {"path": bug["path"]},
-         "expect": {"contains": bug["bad"]}},
-        {"type": "llm", "latency_s": 0.91, "input_tokens": 4200, "output_tokens": 60},
-        {"type": "tool", "tool": "apply_patch",
-         "args": {"path": bug["path"], "old": bug["bad"], "new": bug["good"]},
-         "expect": {"applied": True}},
+    ]
+    for k, bug in enumerate(spec["bugs"]):
+        steps += [
+            {"type": "tool", "tool": "read_file", "args": {"path": bug["path"]},
+             "expect": {"contains": bug["bad"]}},
+            {"type": "llm", "latency_s": 0.91, "input_tokens": 4200 + 3000 * k, "output_tokens": 60},
+            {"type": "tool", "tool": "apply_patch",
+             "args": {"path": bug["path"], "old": bug["bad"], "new": bug["good"]},
+             "expect": {"applied": True}},
+        ]
+    return steps + [
         {"type": "tool", "tool": "run_tests", "args": {},
          "expect": {"exit_code": 0, "failed": 0, "passed": expect["passed_after"]}},
         {"type": "tool", "tool": "lint", "args": {},
@@ -158,19 +209,23 @@ def _trace(spec, expect):
 
 
 def generate_input(data_dir, size, benchmarks_bucket, input_paths, output_paths, upload_func, nosql_func):
+    task = _task()
+    name = f"workspace-{size}.tar.gz" if task == "easy" else f"workspace-{size}-{task}.tar.gz"
     with tempfile.TemporaryDirectory() as tmp:
-        ws, spec = _build_workspace(size, tmp)
-        archive = os.path.join(tmp, f"workspace-{size}.tar.gz")
+        ws, spec = _build_workspace(size, tmp, task)
+        archive = os.path.join(tmp, name)
         with tarfile.open(archive, "w:gz") as tar:
             tar.add(ws, arcname="workspace")
-        upload_func(0, f"workspace-{size}.tar.gz", archive)
+        upload_func(0, name, archive)
 
     return {
         "bucket": {"bucket": benchmarks_bucket, "input": input_paths[0], "output": output_paths[0]},
-        "workspace": f"workspace-{size}.tar.gz",
+        "workspace": name,
         "repo": spec["name"],
         "src": spec["src"],
-        "trace": _trace(spec, EXPECT[size]),
+        "deselect": spec.get("deselect", []),
+        "task": task,
+        "trace": _trace(spec, _expect(size, task)),
         "llm_scale": LLM_SCALE[size],
         "size": size,
     }

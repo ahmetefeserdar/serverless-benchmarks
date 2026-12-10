@@ -1,0 +1,764 @@
+{
+ "input": {
+  "bucket": {
+   "bucket": "<bucket>",
+   "input": "720.code-exec-0-input",
+   "output": "720.code-exec-0-output"
+  },
+  "workspace": "workspace-large-hard.tar.gz",
+  "repo": "click-8.1.7",
+  "src": "src",
+  "deselect": [
+   "tests/test_termui.py::test_fast_edit"
+  ],
+  "task": "hard",
+  "llm_scale": 1.0,
+  "size": "large"
+ },
+ "repeats": 1,
+ "sleep_waits": true,
+ "platform": "gcp",
+ "function": {
+  "benchmark": "720.code-exec",
+  "name": "sebs_<id>_720_python_3_11_x64_gen2",
+  "config": {
+   "architecture": "x64",
+   "memory": 512,
+   "runtime": {
+    "language": "python",
+    "language-variant": "default",
+    "version": "3.11"
+   },
+   "timeout": 120
+  }
+ },
+ "price_model": {
+  "memory_gb": 0.5,
+  "gb_s": 1.66667e-05,
+  "call": 2.0000000000000002e-07,
+  "put": 5e-06,
+  "get": 4.0000000000000003e-07
+ },
+ "traces": {
+  "click-8.1.7-hard-claude-code-builtin-20261208-223439-r01": {
+   "llm_turns": 29,
+   "tool_calls": 26,
+   "replies_with_tools": 25,
+   "median_wait_s": 2.162,
+   "harness": "claude-code 2.1.339 (Claude Code) (builtin -> 720.code-exec)",
+   "breakeven_wait_per_turn_s": 0.2206239078619421,
+   "modes": {
+    "session": {
+     "calls": 1,
+     "billed_s": 110.47654149900995,
+     "e2e_s": 110.47654149900995,
+     "waits_s": 85.68200000000002,
+     "load_s": 0.44078999999999996,
+     "save_s": 0.0,
+     "tools_s": 24.23861,
+     "saves": 0,
+     "loads": 1,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.0009212396871007746
+    },
+    "reply": {
+     "calls": 25,
+     "billed_s": 36.41990391194122,
+     "e2e_s": 122.11036736999371,
+     "waits_s": 85.68200000000002,
+     "load_s": 6.13442,
+     "save_s": 2.6387099999999997,
+     "tools_s": 23.32376,
+     "saves": 12,
+     "loads": 26,
+     "deps_misses": 1,
+     "cold_calls": 1,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.0003788998062645754
+    },
+    "step": {
+     "calls": 26,
+     "billed_s": 31.19263482700626,
+     "e2e_s": 116.88214805400197,
+     "waits_s": 85.68200000000002,
+     "load_s": 2.7358499999999997,
+     "save_s": 2.4940299999999995,
+     "tools_s": 23.69735,
+     "saves": 12,
+     "loads": 26,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.0003355391434356326
+    },
+    "step-cold": {
+     "calls": 26,
+     "billed_s": 90.51956387603423,
+     "e2e_s": 176.2088282119904,
+     "waits_s": 85.68200000000002,
+     "load_s": 61.35469000000001,
+     "save_s": 2.75289,
+     "tools_s": 23.66298999999999,
+     "saves": 12,
+     "loads": 51,
+     "deps_misses": 25,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.0008399312076263498
+    }
+   },
+   "runs": {
+    "session": [
+     {
+      "calls": 1,
+      "billed_s": 110.47654149900995,
+      "e2e_s": 110.47654149900995,
+      "waits_s": 85.68200000000002,
+      "load_s": 0.44078999999999996,
+      "save_s": 0.0,
+      "tools_s": 24.23861,
+      "saves": 0,
+      "loads": 1,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "reply": [
+     {
+      "calls": 25,
+      "billed_s": 36.41990391194122,
+      "e2e_s": 122.11036736999371,
+      "waits_s": 85.68200000000002,
+      "load_s": 6.13442,
+      "save_s": 2.6387099999999997,
+      "tools_s": 23.32376,
+      "saves": 12,
+      "loads": 26,
+      "deps_misses": 1,
+      "cold_calls": 1,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "step": [
+     {
+      "calls": 26,
+      "billed_s": 31.19263482700626,
+      "e2e_s": 116.88214805400197,
+      "waits_s": 85.68200000000002,
+      "load_s": 2.7358499999999997,
+      "save_s": 2.4940299999999995,
+      "tools_s": 23.69735,
+      "saves": 12,
+      "loads": 26,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "step-cold": [
+     {
+      "calls": 26,
+      "billed_s": 90.51956387603423,
+      "e2e_s": 176.2088282119904,
+      "waits_s": 85.68200000000002,
+      "load_s": 61.35469000000001,
+      "save_s": 2.75289,
+      "tools_s": 23.66298999999999,
+      "saves": 12,
+      "loads": 51,
+      "deps_misses": 25,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ]
+   }
+  },
+  "click-8.1.7-hard-claude-code-mcp-20261208-223203-r01": {
+   "llm_turns": 34,
+   "tool_calls": 37,
+   "replies_with_tools": 31,
+   "median_wait_s": 2.4210000000000003,
+   "harness": "claude-code 2.1.339 (Claude Code) (mcp -> 720.code-exec)",
+   "breakeven_wait_per_turn_s": 0.26456757873486725,
+   "modes": {
+    "session": {
+     "calls": 1,
+     "billed_s": 133.72282675200194,
+     "e2e_s": 133.72282675200194,
+     "waits_s": 119.58200000000004,
+     "load_s": 0.35923,
+     "save_s": 0.0,
+     "tools_s": 13.68327,
+     "saves": 0,
+     "loads": 1,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.0011149591183137954
+    },
+    "reply": {
+     "calls": 31,
+     "billed_s": 21.575254601004417,
+     "e2e_s": 141.16564858300808,
+     "waits_s": 119.58200000000004,
+     "load_s": 3.4090399999999996,
+     "save_s": 0.63462,
+     "tools_s": 14.735660000000001,
+     "saves": 3,
+     "loads": 31,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.00021339414792928018
+    },
+    "step": {
+     "calls": 37,
+     "billed_s": 23.136124428987387,
+     "e2e_s": 142.7270408480017,
+     "waits_s": 119.58200000000004,
+     "load_s": 4.253410000000001,
+     "save_s": 0.66509,
+     "tools_s": 14.906879999999994,
+     "saves": 3,
+     "loads": 37,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.00023000142251030205
+    },
+    "step-cold": {
+     "calls": 37,
+     "billed_s": 110.18068245907489,
+     "e2e_s": 229.7717724669983,
+     "waits_s": 119.58200000000004,
+     "load_s": 90.50791,
+     "save_s": 0.68176,
+     "tools_s": 15.19498,
+     "saves": 3,
+     "loads": 72,
+     "deps_misses": 35,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.0009693741901703318
+    }
+   },
+   "runs": {
+    "session": [
+     {
+      "calls": 1,
+      "billed_s": 133.72282675200194,
+      "e2e_s": 133.72282675200194,
+      "waits_s": 119.58200000000004,
+      "load_s": 0.35923,
+      "save_s": 0.0,
+      "tools_s": 13.68327,
+      "saves": 0,
+      "loads": 1,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "reply": [
+     {
+      "calls": 31,
+      "billed_s": 21.575254601004417,
+      "e2e_s": 141.16564858300808,
+      "waits_s": 119.58200000000004,
+      "load_s": 3.4090399999999996,
+      "save_s": 0.63462,
+      "tools_s": 14.735660000000001,
+      "saves": 3,
+      "loads": 31,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "step": [
+     {
+      "calls": 37,
+      "billed_s": 23.136124428987387,
+      "e2e_s": 142.7270408480017,
+      "waits_s": 119.58200000000004,
+      "load_s": 4.253410000000001,
+      "save_s": 0.66509,
+      "tools_s": 14.906879999999994,
+      "saves": 3,
+      "loads": 37,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "step-cold": [
+     {
+      "calls": 37,
+      "billed_s": 110.18068245907489,
+      "e2e_s": 229.7717724669983,
+      "waits_s": 119.58200000000004,
+      "load_s": 90.50791,
+      "save_s": 0.68176,
+      "tools_s": 15.19498,
+      "saves": 3,
+      "loads": 72,
+      "deps_misses": 35,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ]
+   }
+  },
+  "click-8.1.7-hard-rec-20261208-214410-r01": {
+   "llm_turns": 34,
+   "tool_calls": 40,
+   "replies_with_tools": 33,
+   "median_wait_s": 6.891,
+   "harness": "minimal-loop",
+   "breakeven_wait_per_turn_s": 0.2400874808556503,
+   "modes": {
+    "session": {
+     "calls": 1,
+     "billed_s": 352.19625070700744,
+     "e2e_s": 352.19625070700744,
+     "waits_s": 331.5810000000001,
+     "load_s": 0.36716,
+     "save_s": 0.0,
+     "tools_s": 20.140870000000003,
+     "saves": 0,
+     "loads": 1,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.0029355746258292407
+    },
+    "reply": {
+     "calls": 33,
+     "billed_s": 28.137838090013247,
+     "e2e_s": 359.72917774499626,
+     "waits_s": 331.5810000000001,
+     "load_s": 3.7035299999999993,
+     "save_s": 1.91792,
+     "tools_s": 19.482540000000004,
+     "saves": 5,
+     "loads": 33,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.00027928245304741187
+    },
+    "step": {
+     "calls": 40,
+     "billed_s": 28.778225056099473,
+     "e2e_s": 360.37013530700176,
+     "waits_s": 331.5810000000001,
+     "load_s": 4.441340000000001,
+     "save_s": 1.11072,
+     "tools_s": 19.652789999999996,
+     "saves": 5,
+     "loads": 40,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.0002888190217712466
+    },
+    "step-cold": {
+     "calls": 40,
+     "billed_s": 121.24931779605686,
+     "e2e_s": 452.84158153501164,
+     "waits_s": 331.5810000000001,
+     "load_s": 96.25061000000001,
+     "save_s": 1.1905000000000001,
+     "tools_s": 19.67026,
+     "saves": 5,
+     "loads": 78,
+     "deps_misses": 38,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.0010746130024557707
+    }
+   },
+   "runs": {
+    "session": [
+     {
+      "calls": 1,
+      "billed_s": 352.19625070700744,
+      "e2e_s": 352.19625070700744,
+      "waits_s": 331.5810000000001,
+      "load_s": 0.36716,
+      "save_s": 0.0,
+      "tools_s": 20.140870000000003,
+      "saves": 0,
+      "loads": 1,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "reply": [
+     {
+      "calls": 33,
+      "billed_s": 28.137838090013247,
+      "e2e_s": 359.72917774499626,
+      "waits_s": 331.5810000000001,
+      "load_s": 3.7035299999999993,
+      "save_s": 1.91792,
+      "tools_s": 19.482540000000004,
+      "saves": 5,
+      "loads": 33,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "step": [
+     {
+      "calls": 40,
+      "billed_s": 28.778225056099473,
+      "e2e_s": 360.37013530700176,
+      "waits_s": 331.5810000000001,
+      "load_s": 4.441340000000001,
+      "save_s": 1.11072,
+      "tools_s": 19.652789999999996,
+      "saves": 5,
+      "loads": 40,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "step-cold": [
+     {
+      "calls": 40,
+      "billed_s": 121.24931779605686,
+      "e2e_s": 452.84158153501164,
+      "waits_s": 331.5810000000001,
+      "load_s": 96.25061000000001,
+      "save_s": 1.1905000000000001,
+      "tools_s": 19.67026,
+      "saves": 5,
+      "loads": 78,
+      "deps_misses": 38,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ]
+   }
+  },
+  "click-8.1.7-hard-rec-20261208-214410-r02": {
+   "llm_turns": 28,
+   "tool_calls": 37,
+   "replies_with_tools": 27,
+   "median_wait_s": 7.5165,
+   "harness": "minimal-loop",
+   "breakeven_wait_per_turn_s": 0.2815933246430567,
+   "modes": {
+    "session": {
+     "calls": 1,
+     "billed_s": 380.05425742599834,
+     "e2e_s": 380.05425742599834,
+     "waits_s": 365.168,
+     "load_s": 0.4327,
+     "save_s": 0.0,
+     "tools_s": 14.36111,
+     "saves": 0,
+     "loads": 1,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.003167725146120943
+    },
+    "reply": {
+     "calls": 27,
+     "billed_s": 20.640193095998256,
+     "e2e_s": 385.81616610000134,
+     "waits_s": 365.168,
+     "load_s": 3.1620299999999997,
+     "save_s": 0.66874,
+     "tools_s": 14.183480000000001,
+     "saves": 3,
+     "loads": 27,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.00020320195313653708
+    },
+    "step": {
+     "calls": 37,
+     "billed_s": 22.770870516003924,
+     "e2e_s": 387.9479783219977,
+     "waits_s": 365.168,
+     "load_s": 4.1312299999999995,
+     "save_s": 0.64213,
+     "tools_s": 14.444179999999996,
+     "saves": 3,
+     "loads": 37,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.0002269576338145413
+    },
+    "step-cold": {
+     "calls": 37,
+     "billed_s": 110.12794665301044,
+     "e2e_s": 475.3050368870136,
+     "waits_s": 365.168,
+     "load_s": 90.55907000000005,
+     "save_s": 0.71526,
+     "tools_s": 14.865450000000001,
+     "saves": 3,
+     "loads": 72,
+     "deps_misses": 35,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": 0.0009689347242408646
+    }
+   },
+   "runs": {
+    "session": [
+     {
+      "calls": 1,
+      "billed_s": 380.05425742599834,
+      "e2e_s": 380.05425742599834,
+      "waits_s": 365.168,
+      "load_s": 0.4327,
+      "save_s": 0.0,
+      "tools_s": 14.36111,
+      "saves": 0,
+      "loads": 1,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "reply": [
+     {
+      "calls": 27,
+      "billed_s": 20.640193095998256,
+      "e2e_s": 385.81616610000134,
+      "waits_s": 365.168,
+      "load_s": 3.1620299999999997,
+      "save_s": 0.66874,
+      "tools_s": 14.183480000000001,
+      "saves": 3,
+      "loads": 27,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "step": [
+     {
+      "calls": 37,
+      "billed_s": 22.770870516003924,
+      "e2e_s": 387.9479783219977,
+      "waits_s": 365.168,
+      "load_s": 4.1312299999999995,
+      "save_s": 0.64213,
+      "tools_s": 14.444179999999996,
+      "saves": 3,
+      "loads": 37,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "step-cold": [
+     {
+      "calls": 37,
+      "billed_s": 110.12794665301044,
+      "e2e_s": 475.3050368870136,
+      "waits_s": 365.168,
+      "load_s": 90.55907000000005,
+      "save_s": 0.71526,
+      "tools_s": 14.865450000000001,
+      "saves": 3,
+      "loads": 72,
+      "deps_misses": 35,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ]
+   }
+  },
+  "click-8.1.7-hard-rec-20261208-214410-r03": {
+   "llm_turns": 40,
+   "tool_calls": 45,
+   "replies_with_tools": 40,
+   "median_wait_s": 5.202500000000001,
+   "harness": "minimal-loop",
+   "breakeven_wait_per_turn_s": 0.24892763247735275,
+   "modes": {
+    "session": {
+     "calls": 1,
+     "billed_s": 312.54160662500095,
+     "e2e_s": 312.54160662500095,
+     "waits_s": 301.656,
+     "load_s": 0.37405,
+     "save_s": 0.0,
+     "tools_s": 10.414069999999999,
+     "saves": 0,
+     "loads": 1,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": false,
+     "cost_usd": 0.0026051185975684518
+    },
+    "reply": {
+     "calls": 40,
+     "billed_s": 20.19610001599358,
+     "e2e_s": 321.86225941599696,
+     "waits_s": 301.656,
+     "load_s": 4.46376,
+     "save_s": 1.07762,
+     "tools_s": 10.913949999999998,
+     "saves": 5,
+     "loads": 40,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": false,
+     "cost_usd": 0.00021730117006828014
+    },
+    "step": {
+     "calls": 45,
+     "billed_s": 20.842711924095056,
+     "e2e_s": 322.50981684699946,
+     "waits_s": 301.656,
+     "load_s": 4.976,
+     "save_s": 1.07359,
+     "tools_s": 10.584030000000004,
+     "saves": 5,
+     "loads": 45,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": false,
+     "cost_usd": 0.00022568961341265756
+    },
+    "step-cold": {
+     "calls": 45,
+     "billed_s": 119.92746405000798,
+     "e2e_s": 421.5956465939962,
+     "waits_s": 301.656,
+     "load_s": 103.55702999999995,
+     "save_s": 1.14916,
+     "tools_s": 10.409529999999998,
+     "saves": 5,
+     "loads": 88,
+     "deps_misses": 43,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": false,
+     "cost_usd": 0.001068597532541134
+    }
+   },
+   "runs": {
+    "session": [
+     {
+      "calls": 1,
+      "billed_s": 312.54160662500095,
+      "e2e_s": 312.54160662500095,
+      "waits_s": 301.656,
+      "load_s": 0.37405,
+      "save_s": 0.0,
+      "tools_s": 10.414069999999999,
+      "saves": 0,
+      "loads": 1,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": false
+     }
+    ],
+    "reply": [
+     {
+      "calls": 40,
+      "billed_s": 20.19610001599358,
+      "e2e_s": 321.86225941599696,
+      "waits_s": 301.656,
+      "load_s": 4.46376,
+      "save_s": 1.07762,
+      "tools_s": 10.913949999999998,
+      "saves": 5,
+      "loads": 40,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": false
+     }
+    ],
+    "step": [
+     {
+      "calls": 45,
+      "billed_s": 20.842711924095056,
+      "e2e_s": 322.50981684699946,
+      "waits_s": 301.656,
+      "load_s": 4.976,
+      "save_s": 1.07359,
+      "tools_s": 10.584030000000004,
+      "saves": 5,
+      "loads": 45,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": false
+     }
+    ],
+    "step-cold": [
+     {
+      "calls": 45,
+      "billed_s": 119.92746405000798,
+      "e2e_s": 421.5956465939962,
+      "waits_s": 301.656,
+      "load_s": 103.55702999999995,
+      "save_s": 1.14916,
+      "tools_s": 10.409529999999998,
+      "saves": 5,
+      "loads": 88,
+      "deps_misses": 43,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": false
+     }
+    ]
+   }
+  }
+ }
+}

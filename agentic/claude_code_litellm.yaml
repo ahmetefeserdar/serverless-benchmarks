@@ -1,0 +1,25 @@
+# LiteLLM proxy for recording Claude Code with Muse (agentic/record_claude_code.py).
+# Claude Code speaks the Anthropic Messages API; the proxy translates it to Muse's
+# OpenAI-compatible API. Keys come from the environment, never from this file:
+#   LLM_BASE_URL       Muse endpoint (https://api.meta.ai/v1)
+#   LLM_API_KEY        Muse key
+#   LITELLM_MASTER_KEY a local key you choose; Claude Code sends it as ANTHROPIC_AUTH_TOKEN
+model_list:
+  - model_name: muse
+    litellm_params:
+      model: openai/muse-spark-1.3-contributor
+      api_base: os.environ/LLM_BASE_URL
+      api_key: os.environ/LLM_API_KEY
+  # Claude Code also asks for its own model names (e.g. for short background requests):
+  # route every other name to Muse too, so no request leaves for another model.
+  - model_name: "*"
+    litellm_params:
+      model: openai/muse-spark-1.3-contributor
+      api_base: os.environ/LLM_BASE_URL
+      api_key: os.environ/LLM_API_KEY
+
+litellm_settings:
+  drop_params: true   # Anthropic-only parameters Muse does not know are dropped
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
