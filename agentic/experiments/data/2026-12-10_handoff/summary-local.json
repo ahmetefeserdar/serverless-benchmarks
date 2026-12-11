@@ -1,0 +1,4816 @@
+{
+ "platform": "local",
+ "memory_mb": null,
+ "sizes": [
+  10240,
+  102400,
+  307200,
+  1048576,
+  3145728,
+  10485760,
+  20971520
+ ],
+ "repeat": 10,
+ "rows": [
+  {
+   "mode": "inline",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.006352124968543649,
+    "request_bytes": 176,
+    "response_bytes": 10618,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.000655,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0037906670477241278,
+    "request_bytes": 10560,
+    "response_bytes": 429,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.000261,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.010142792016267776,
+   "work_s": 0.0009159999999999999,
+   "storage_s": 0.0,
+   "handoff_s": 0.009226792016267776,
+   "any_cold": false,
+   "rep": 0,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.011615209048613906,
+    "request_bytes": 177,
+    "response_bytes": 474,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.000691,
+    "upload_s": 0.006612,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.01035091606900096,
+    "request_bytes": 407,
+    "response_bytes": 438,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.1920928955078125e-05,
+    "compute_s": 0.000361,
+    "upload_s": 0.0,
+    "download_s": 0.005125
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.021966125117614865,
+   "work_s": 0.001052,
+   "storage_s": 0.011737000000000001,
+   "handoff_s": 0.020914125117614864,
+   "any_cold": false,
+   "rep": 0,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.01516912505030632,
+    "request_bytes": 177,
+    "response_bytes": 102781,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0967254638671875e-05,
+    "compute_s": 0.006524,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.005639875074848533,
+    "request_bytes": 102722,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 0,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.0366218329872936,
+    "request_bytes": 178,
+    "response_bytes": 478,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.006014,
+    "upload_s": 0.026919,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.05155804194509983,
+    "request_bytes": 408,
+    "response_bytes": 449,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.004303,
+    "upload_s": 0.0,
+    "download_s": 0.043413
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.08817987493239343,
+   "work_s": 0.010317,
+   "storage_s": 0.070332,
+   "handoff_s": 0.07786287493239344,
+   "any_cold": false,
+   "rep": 0,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.026039958000183105,
+    "request_bytes": 177,
+    "response_bytes": 307582,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.020544,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004549791105091572,
+    "request_bytes": 307522,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 0,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.05283937486819923,
+    "request_bytes": 178,
+    "response_bytes": 479,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.014176,
+    "upload_s": 0.034483,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.02212958293966949,
+    "request_bytes": 408,
+    "response_bytes": 454,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.010357,
+    "upload_s": 0.0,
+    "download_s": 0.007888
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.07496895780786872,
+   "work_s": 0.024533,
+   "storage_s": 0.042371,
+   "handoff_s": 0.05043595780786872,
+   "any_cold": false,
+   "rep": 0,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.05843854206614196,
+    "request_bytes": 178,
+    "response_bytes": 1048959,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.198883056640625e-06,
+    "compute_s": 0.04918,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004479333059862256,
+    "request_bytes": 1048899,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 0,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.09498829091899097,
+    "request_bytes": 179,
+    "response_bytes": 481,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.0067901611328125e-06,
+    "compute_s": 0.045875,
+    "upload_s": 0.04595,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.05956041696481407,
+    "request_bytes": 409,
+    "response_bytes": 463,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.040474,
+    "upload_s": 0.0,
+    "download_s": 0.014967
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.15454870788380504,
+   "work_s": 0.08634900000000001,
+   "storage_s": 0.060917,
+   "handoff_s": 0.06819970788380503,
+   "any_cold": false,
+   "rep": 0,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.2481439581606537,
+    "request_bytes": 178,
+    "response_bytes": 3146112,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.21767,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.006412208080291748,
+    "request_bytes": 3146051,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 0,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.3031072090379894,
+    "request_bytes": 179,
+    "response_bytes": 483,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.157303,
+    "upload_s": 0.14048,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.3437382918782532,
+    "request_bytes": 409,
+    "response_bytes": 465,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.184742,
+    "upload_s": 0.0,
+    "download_s": 0.152311
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.6468455009162426,
+   "work_s": 0.342045,
+   "storage_s": 0.292791,
+   "handoff_s": 0.3048005009162426,
+   "any_cold": false,
+   "rep": 0,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.5270971250720322,
+    "request_bytes": 179,
+    "response_bytes": 10486145,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.478602,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0065095832105726,
+    "request_bytes": 10486084,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 0,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.7945760830771178,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 2.8848648071289062e-05,
+    "compute_s": 0.462897,
+    "upload_s": 0.323622,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.8904005831573159,
+    "request_bytes": 410,
+    "response_bytes": 473,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.821487426757812e-06,
+    "compute_s": 0.607766,
+    "upload_s": 0.0,
+    "download_s": 0.272146
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 1.6849766662344337,
+   "work_s": 1.0706630000000001,
+   "storage_s": 0.5957680000000001,
+   "handoff_s": 0.6143136662344335,
+   "any_cold": false,
+   "rep": 0,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.0776113749016076,
+    "request_bytes": 179,
+    "response_bytes": 20971905,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.1975250244140625e-05,
+    "compute_s": 0.972596,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.006020582979544997,
+    "request_bytes": 20971844,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 0,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.8211596249602735,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.988162,
+    "upload_s": 0.820682,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 2.304102333029732,
+    "request_bytes": 410,
+    "response_bytes": 471,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 4.506111145019531e-05,
+    "compute_s": 1.841011,
+    "upload_s": 0.0,
+    "download_s": 0.450949
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 4.125261957990006,
+   "work_s": 2.829173,
+   "storage_s": 1.271631,
+   "handoff_s": 1.2960889579900057,
+   "any_cold": false,
+   "rep": 0,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.08866283297538757,
+    "request_bytes": 177,
+    "response_bytes": 476,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.604194641113281e-05,
+    "compute_s": 0.001235,
+    "upload_s": 0.077996,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.008239584043622017,
+    "request_bytes": 407,
+    "response_bytes": 438,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.000281,
+    "upload_s": 0.0,
+    "download_s": 0.003631
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.09690241701900959,
+   "work_s": 0.001516,
+   "storage_s": 0.08162699999999999,
+   "handoff_s": 0.09538641701900959,
+   "any_cold": false,
+   "rep": 1,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.004538165871053934,
+    "request_bytes": 176,
+    "response_bytes": 10619,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.000493,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0035407079849392176,
+    "request_bytes": 10561,
+    "response_bytes": 429,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.198883056640625e-06,
+    "compute_s": 0.000262,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.008078873855993152,
+   "work_s": 0.000755,
+   "storage_s": 0.0,
+   "handoff_s": 0.007323873855993151,
+   "any_cold": false,
+   "rep": 1,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.02985195885412395,
+    "request_bytes": 178,
+    "response_bytes": 479,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.3828277587890625e-05,
+    "compute_s": 0.013082,
+    "upload_s": 0.011858,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.012322665890678763,
+    "request_bytes": 408,
+    "response_bytes": 451,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.5974044799804688e-05,
+    "compute_s": 0.003423,
+    "upload_s": 0.0,
+    "download_s": 0.00428
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.04217462474480271,
+   "work_s": 0.016505,
+   "storage_s": 0.016138,
+   "handoff_s": 0.025669624744802715,
+   "any_cold": false,
+   "rep": 1,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.008841583039611578,
+    "request_bytes": 177,
+    "response_bytes": 102781,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.004509,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004822958027943969,
+    "request_bytes": 102722,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 1,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.029993040952831507,
+    "request_bytes": 178,
+    "response_bytes": 479,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.821487426757812e-06,
+    "compute_s": 0.014117,
+    "upload_s": 0.012314,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.01697449991479516,
+    "request_bytes": 408,
+    "response_bytes": 453,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0967254638671875e-05,
+    "compute_s": 0.008481,
+    "upload_s": 0.0,
+    "download_s": 0.004853
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.04696754086762667,
+   "work_s": 0.022598,
+   "storage_s": 0.017167,
+   "handoff_s": 0.024369540867626667,
+   "any_cold": false,
+   "rep": 1,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.017913084011524916,
+    "request_bytes": 177,
+    "response_bytes": 307582,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.013466,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.00399216590449214,
+    "request_bytes": 307522,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 1,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.07167700002901256,
+    "request_bytes": 179,
+    "response_bytes": 481,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.049643,
+    "upload_s": 0.018673,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.03794045909307897,
+    "request_bytes": 409,
+    "response_bytes": 456,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.027709,
+    "upload_s": 0.0,
+    "download_s": 0.006808
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.10961745912209153,
+   "work_s": 0.077352,
+   "storage_s": 0.025480999999999997,
+   "handoff_s": 0.03226545912209153,
+   "any_cold": false,
+   "rep": 1,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.056578417075797915,
+    "request_bytes": 178,
+    "response_bytes": 1048959,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.049116,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.005113290855661035,
+    "request_bytes": 1048899,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 1,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.2017627500463277,
+    "request_bytes": 179,
+    "response_bytes": 482,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.140552,
+    "upload_s": 0.057606,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.15151016600430012,
+    "request_bytes": 409,
+    "response_bytes": 461,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 4.696846008300781e-05,
+    "compute_s": 0.130582,
+    "upload_s": 0.0,
+    "download_s": 0.016439
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.3532729160506278,
+   "work_s": 0.271134,
+   "storage_s": 0.074045,
+   "handoff_s": 0.08213891605062784,
+   "any_cold": false,
+   "rep": 1,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.1570990001782775,
+    "request_bytes": 178,
+    "response_bytes": 3146112,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.140474,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.008247958030551672,
+    "request_bytes": 3146051,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 1,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.8632127498276532,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.517608,
+    "upload_s": 0.331257,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.7803734161425382,
+    "request_bytes": 410,
+    "response_bytes": 471,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 2.8133392333984375e-05,
+    "compute_s": 0.487624,
+    "upload_s": 0.0,
+    "download_s": 0.284343
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 1.6435861659701914,
+   "work_s": 1.005232,
+   "storage_s": 0.6156,
+   "handoff_s": 0.6383541659701915,
+   "any_cold": false,
+   "rep": 1,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.5187304590363055,
+    "request_bytes": 179,
+    "response_bytes": 10486145,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.9073486328125e-05,
+    "compute_s": 0.476026,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.006509334081783891,
+    "request_bytes": 10486084,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 1,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.2869545000139624,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.821487426757812e-06,
+    "compute_s": 0.931823,
+    "upload_s": 0.338594,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 1.2629630831070244,
+    "request_bytes": 410,
+    "response_bytes": 474,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 3.314018249511719e-05,
+    "compute_s": 1.005468,
+    "upload_s": 0.0,
+    "download_s": 0.247501
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 2.549917583120987,
+   "work_s": 1.937291,
+   "storage_s": 0.586095,
+   "handoff_s": 0.6126265831209867,
+   "any_cold": false,
+   "rep": 1,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.1880478330422193,
+    "request_bytes": 179,
+    "response_bytes": 20971906,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.412101745605469e-05,
+    "compute_s": 1.092202,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.007603916106745601,
+    "request_bytes": 20971844,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 1,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.005136291962116957,
+    "request_bytes": 176,
+    "response_bytes": 10619,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0967254638671875e-05,
+    "compute_s": 0.000517,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0038802081253379583,
+    "request_bytes": 10561,
+    "response_bytes": 439,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.000329,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.009016500087454915,
+   "work_s": 0.000846,
+   "storage_s": 0.0,
+   "handoff_s": 0.008170500087454916,
+   "any_cold": false,
+   "rep": 2,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.028735833941027522,
+    "request_bytes": 177,
+    "response_bytes": 475,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.1920928955078125e-05,
+    "compute_s": 0.000525,
+    "upload_s": 0.024821,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.009234750177711248,
+    "request_bytes": 407,
+    "response_bytes": 448,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.4066696166992188e-05,
+    "compute_s": 0.000271,
+    "upload_s": 0.0,
+    "download_s": 0.004131
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.03797058411873877,
+   "work_s": 0.0007959999999999999,
+   "storage_s": 0.028952,
+   "handoff_s": 0.03717458411873877,
+   "any_cold": false,
+   "rep": 2,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.012137332931160927,
+    "request_bytes": 177,
+    "response_bytes": 102781,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.4066696166992188e-05,
+    "compute_s": 0.004687,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.005399500019848347,
+    "request_bytes": 102722,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 2,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.018584667006507516,
+    "request_bytes": 178,
+    "response_bytes": 478,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.004688,
+    "upload_s": 0.010198,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.032592917094007134,
+    "request_bytes": 408,
+    "response_bytes": 455,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.002518,
+    "upload_s": 0.0,
+    "download_s": 0.026709
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.05117758410051465,
+   "work_s": 0.007206000000000001,
+   "storage_s": 0.036907,
+   "handoff_s": 0.043971584100514646,
+   "any_cold": false,
+   "rep": 2,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.018275959184393287,
+    "request_bytes": 177,
+    "response_bytes": 307582,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.01374,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.003914083121344447,
+    "request_bytes": 307522,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 2,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.03379983315244317,
+    "request_bytes": 178,
+    "response_bytes": 479,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.821487426757812e-06,
+    "compute_s": 0.014583,
+    "upload_s": 0.012805,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.016740375198423862,
+    "request_bytes": 408,
+    "response_bytes": 454,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.008364,
+    "upload_s": 0.0,
+    "download_s": 0.005184
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.05054020835086703,
+   "work_s": 0.022947000000000002,
+   "storage_s": 0.017989,
+   "handoff_s": 0.02759320835086703,
+   "any_cold": false,
+   "rep": 2,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.05335150007158518,
+    "request_bytes": 178,
+    "response_bytes": 1048959,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.046253,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0039918331895023584,
+    "request_bytes": 1048899,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 2,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.10725345788523555,
+    "request_bytes": 179,
+    "response_bytes": 481,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.0067901611328125e-06,
+    "compute_s": 0.045138,
+    "upload_s": 0.058489,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.05907062510959804,
+    "request_bytes": 409,
+    "response_bytes": 469,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.2159347534179688e-05,
+    "compute_s": 0.043649,
+    "upload_s": 0.0,
+    "download_s": 0.01054
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.1663240829948336,
+   "work_s": 0.088787,
+   "storage_s": 0.06902900000000001,
+   "handoff_s": 0.07753708299483358,
+   "any_cold": false,
+   "rep": 2,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.15235820785164833,
+    "request_bytes": 178,
+    "response_bytes": 3146112,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.137624,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0050953340250998735,
+    "request_bytes": 3146051,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 2,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.1820580419152975,
+    "request_bytes": 179,
+    "response_bytes": 482,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.135225,
+    "upload_s": 0.043032,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.11995275015942752,
+    "request_bytes": 409,
+    "response_bytes": 462,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.101935,
+    "upload_s": 0.0,
+    "download_s": 0.014403
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.30201079207472503,
+   "work_s": 0.23716,
+   "storage_s": 0.057435,
+   "handoff_s": 0.06485079207472502,
+   "any_cold": false,
+   "rep": 2,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.4963941250462085,
+    "request_bytes": 179,
+    "response_bytes": 10486145,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.454095,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.00895545887760818,
+    "request_bytes": 10486084,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 2,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.5990476249717176,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.45876,
+    "upload_s": 0.135946,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.5138332080096006,
+    "request_bytes": 410,
+    "response_bytes": 473,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.390832,
+    "upload_s": 0.0,
+    "download_s": 0.11654
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 1.1128808329813182,
+   "work_s": 0.849592,
+   "storage_s": 0.252486,
+   "handoff_s": 0.2632888329813182,
+   "any_cold": false,
+   "rep": 2,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.190654749982059,
+    "request_bytes": 179,
+    "response_bytes": 20971906,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 1.106353,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.008073874982073903,
+    "request_bytes": 20971844,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 2,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.4195610419847071,
+    "request_bytes": 180,
+    "response_bytes": 486,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 1.078186,
+    "upload_s": 0.325414,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 1.3645004169084132,
+    "request_bytes": 410,
+    "response_bytes": 479,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 2.8848648071289062e-05,
+    "compute_s": 1.184237,
+    "upload_s": 0.0,
+    "download_s": 0.174018
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 2.7840614588931203,
+   "work_s": 2.262423,
+   "storage_s": 0.499432,
+   "handoff_s": 0.5216384588931202,
+   "any_cold": false,
+   "rep": 2,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.027514833956956863,
+    "request_bytes": 177,
+    "response_bytes": 476,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 3.409385681152344e-05,
+    "compute_s": 0.001082,
+    "upload_s": 0.020342,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.021061541978269815,
+    "request_bytes": 407,
+    "response_bytes": 441,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.4066696166992188e-05,
+    "compute_s": 0.000383,
+    "upload_s": 0.0,
+    "download_s": 0.01025
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.04857637593522668,
+   "work_s": 0.0014650000000000002,
+   "storage_s": 0.030592,
+   "handoff_s": 0.04711137593522668,
+   "any_cold": false,
+   "rep": 3,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.0045044999569654465,
+    "request_bytes": 176,
+    "response_bytes": 10619,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.000521,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0038010829593986273,
+    "request_bytes": 10561,
+    "response_bytes": 431,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.000293,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.008305582916364074,
+   "work_s": 0.000814,
+   "storage_s": 0.0,
+   "handoff_s": 0.007491582916364073,
+   "any_cold": false,
+   "rep": 3,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.019371042028069496,
+    "request_bytes": 178,
+    "response_bytes": 478,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.004788,
+    "upload_s": 0.010419,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.010622166795656085,
+    "request_bytes": 408,
+    "response_bytes": 451,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0967254638671875e-05,
+    "compute_s": 0.002704,
+    "upload_s": 0.0,
+    "download_s": 0.003114
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.02999320882372558,
+   "work_s": 0.0074919999999999995,
+   "storage_s": 0.013533,
+   "handoff_s": 0.022501208823725583,
+   "any_cold": false,
+   "rep": 3,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.008301999885588884,
+    "request_bytes": 177,
+    "response_bytes": 102781,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.004493,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0040716249495744705,
+    "request_bytes": 102722,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 3,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.02916520810686052,
+    "request_bytes": 178,
+    "response_bytes": 479,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.014019,
+    "upload_s": 0.012101,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.015596542041748762,
+    "request_bytes": 408,
+    "response_bytes": 447,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.00805,
+    "upload_s": 0.0,
+    "download_s": 0.003763
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.04476175014860928,
+   "work_s": 0.022069,
+   "storage_s": 0.015864,
+   "handoff_s": 0.022692750148609282,
+   "any_cold": false,
+   "rep": 3,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.01907549984753132,
+    "request_bytes": 177,
+    "response_bytes": 307582,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.198883056640625e-06,
+    "compute_s": 0.013908,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.005740708904340863,
+    "request_bytes": 307522,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 3,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.07329487497918308,
+    "request_bytes": 179,
+    "response_bytes": 481,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.046404,
+    "upload_s": 0.023069,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.052888291887938976,
+    "request_bytes": 409,
+    "response_bytes": 457,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.033145,
+    "upload_s": 0.0,
+    "download_s": 0.014312
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.12618316686712205,
+   "work_s": 0.07954900000000001,
+   "storage_s": 0.037381,
+   "handoff_s": 0.046634166867122046,
+   "any_cold": false,
+   "rep": 3,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.0516490840818733,
+    "request_bytes": 178,
+    "response_bytes": 1048959,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.0445,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.00398233300074935,
+    "request_bytes": 1048899,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 3,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.2482054999563843,
+    "request_bytes": 179,
+    "response_bytes": 482,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.0067901611328125e-06,
+    "compute_s": 0.15077,
+    "upload_s": 0.094293,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.17684812494553626,
+    "request_bytes": 409,
+    "response_bytes": 465,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.157761,
+    "upload_s": 0.0,
+    "download_s": 0.014743
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.42505362490192056,
+   "work_s": 0.308531,
+   "storage_s": 0.109036,
+   "handoff_s": 0.11652262490192056,
+   "any_cold": false,
+   "rep": 3,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.1534690409898758,
+    "request_bytes": 178,
+    "response_bytes": 3146112,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.198883056640625e-06,
+    "compute_s": 0.13862,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.00477487500756979,
+    "request_bytes": 3146051,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 3,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.6491822910029441,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.479689,
+    "upload_s": 0.16575,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.441397791961208,
+    "request_bytes": 410,
+    "response_bytes": 472,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.6927719116210938e-05,
+    "compute_s": 0.386229,
+    "upload_s": 0.0,
+    "download_s": 0.049851
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 1.090580082964152,
+   "work_s": 0.865918,
+   "storage_s": 0.21560100000000001,
+   "handoff_s": 0.22466208296415213,
+   "any_cold": false,
+   "rep": 3,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.5581390000879765,
+    "request_bytes": 179,
+    "response_bytes": 10486144,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 3.0994415283203125e-05,
+    "compute_s": 0.497309,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.006065125111490488,
+    "request_bytes": 10486083,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 3,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.3407246249262244,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.947787,
+    "upload_s": 0.379425,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 1.455292291007936,
+    "request_bytes": 410,
+    "response_bytes": 477,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 3.2901763916015625e-05,
+    "compute_s": 1.322294,
+    "upload_s": 0.0,
+    "download_s": 0.105252
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 2.7960169159341604,
+   "work_s": 2.2700810000000002,
+   "storage_s": 0.484677,
+   "handoff_s": 0.5259359159341601,
+   "any_cold": false,
+   "rep": 3,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.1722259169910103,
+    "request_bytes": 179,
+    "response_bytes": 20971906,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 0.0002040863037109375,
+    "compute_s": 1.051722,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0069946248549968,
+    "request_bytes": 20971844,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 3,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.005412249825894833,
+    "request_bytes": 176,
+    "response_bytes": 10619,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.000544,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0036376668140292168,
+    "request_bytes": 10561,
+    "response_bytes": 439,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.000323,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.00904991663992405,
+   "work_s": 0.0008669999999999999,
+   "storage_s": 0.0,
+   "handoff_s": 0.00818291663992405,
+   "any_cold": false,
+   "rep": 4,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.028797041857615113,
+    "request_bytes": 177,
+    "response_bytes": 475,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.821487426757812e-06,
+    "compute_s": 0.000522,
+    "upload_s": 0.024242,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.008585999952629209,
+    "request_bytes": 407,
+    "response_bytes": 448,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.000328,
+    "upload_s": 0.0,
+    "download_s": 0.004449
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.03738304181024432,
+   "work_s": 0.0008500000000000001,
+   "storage_s": 0.028691,
+   "handoff_s": 0.03653304181024432,
+   "any_cold": false,
+   "rep": 4,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.008462874917313457,
+    "request_bytes": 177,
+    "response_bytes": 102781,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.004695,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.013896958902478218,
+    "request_bytes": 102722,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 4,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.017142832977697253,
+    "request_bytes": 178,
+    "response_bytes": 477,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.004943,
+    "upload_s": 0.008679,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.01008574990555644,
+    "request_bytes": 408,
+    "response_bytes": 456,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.7881393432617188e-05,
+    "compute_s": 0.002571,
+    "upload_s": 0.0,
+    "download_s": 0.003452
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.027228582883253694,
+   "work_s": 0.007514,
+   "storage_s": 0.012131,
+   "handoff_s": 0.019714582883253694,
+   "any_cold": false,
+   "rep": 4,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.019261499866843224,
+    "request_bytes": 177,
+    "response_bytes": 307581,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.014559,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0039056669920682907,
+    "request_bytes": 307521,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 4,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.02897975011728704,
+    "request_bytes": 178,
+    "response_bytes": 479,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.013717,
+    "upload_s": 0.011869,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.01669529196806252,
+    "request_bytes": 408,
+    "response_bytes": 449,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.008713,
+    "upload_s": 0.0,
+    "download_s": 0.004357
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.04567504208534956,
+   "work_s": 0.02243,
+   "storage_s": 0.016225999999999997,
+   "handoff_s": 0.02324504208534956,
+   "any_cold": false,
+   "rep": 4,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.0537967081181705,
+    "request_bytes": 178,
+    "response_bytes": 1048959,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.046436,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.00420583295635879,
+    "request_bytes": 1048899,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 4,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.11515374993905425,
+    "request_bytes": 179,
+    "response_bytes": 481,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.049482,
+    "upload_s": 0.061204,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.07136070798151195,
+    "request_bytes": 409,
+    "response_bytes": 458,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.5974044799804688e-05,
+    "compute_s": 0.041961,
+    "upload_s": 0.0,
+    "download_s": 0.023204
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.1865144579205662,
+   "work_s": 0.091443,
+   "storage_s": 0.084408,
+   "handoff_s": 0.0950714579205662,
+   "any_cold": false,
+   "rep": 4,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.1705247089266777,
+    "request_bytes": 178,
+    "response_bytes": 3146112,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 2.9802322387695312e-05,
+    "compute_s": 0.153868,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.006937624886631966,
+    "request_bytes": 3146051,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 4,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.1953748338855803,
+    "request_bytes": 179,
+    "response_bytes": 482,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.141039,
+    "upload_s": 0.050503,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.18131445907056332,
+    "request_bytes": 409,
+    "response_bytes": 456,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.147612,
+    "upload_s": 0.0,
+    "download_s": 0.029455
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.3766892929561436,
+   "work_s": 0.288651,
+   "storage_s": 0.079958,
+   "handoff_s": 0.08803829295614363,
+   "any_cold": false,
+   "rep": 4,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.5349267502315342,
+    "request_bytes": 179,
+    "response_bytes": 10486145,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.4781951904296875e-05,
+    "compute_s": 0.488557,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.005116249900311232,
+    "request_bytes": 10486084,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 4,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.6713030419778079,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.465403,
+    "upload_s": 0.200356,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.48326162504963577,
+    "request_bytes": 410,
+    "response_bytes": 466,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 2.5987625122070312e-05,
+    "compute_s": 0.434367,
+    "upload_s": 0.0,
+    "download_s": 0.04253
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 1.1545646670274436,
+   "work_s": 0.89977,
+   "storage_s": 0.242886,
+   "handoff_s": 0.2547946670274437,
+   "any_cold": false,
+   "rep": 4,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.1419421250466257,
+    "request_bytes": 179,
+    "response_bytes": 20971905,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.811981201171875e-05,
+    "compute_s": 1.021701,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.008961332961916924,
+    "request_bytes": 20971843,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 4,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.3700257081072778,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.914056,
+    "upload_s": 0.438654,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 1.2846559160389006,
+    "request_bytes": 410,
+    "response_bytes": 474,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 1.183933,
+    "upload_s": 0.0,
+    "download_s": 0.09062
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 2.6546816241461784,
+   "work_s": 2.097989,
+   "storage_s": 0.529274,
+   "handoff_s": 0.5566926241461783,
+   "any_cold": false,
+   "rep": 4,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.0530540409963578,
+    "request_bytes": 177,
+    "response_bytes": 475,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.296966552734375e-05,
+    "compute_s": 0.000827,
+    "upload_s": 0.039865,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.030398583970963955,
+    "request_bytes": 407,
+    "response_bytes": 445,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.6927719116210938e-05,
+    "compute_s": 0.00034,
+    "upload_s": 0.0,
+    "download_s": 0.019466
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.08345262496732175,
+   "work_s": 0.001167,
+   "storage_s": 0.059330999999999995,
+   "handoff_s": 0.08228562496732175,
+   "any_cold": false,
+   "rep": 5,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.00420954218134284,
+    "request_bytes": 176,
+    "response_bytes": 10619,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.0005,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0026388331316411495,
+    "request_bytes": 10561,
+    "response_bytes": 435,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.0067901611328125e-06,
+    "compute_s": 0.000266,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.00684837531298399,
+   "work_s": 0.000766,
+   "storage_s": 0.0,
+   "handoff_s": 0.0060823753129839895,
+   "any_cold": false,
+   "rep": 5,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.015489292098209262,
+    "request_bytes": 178,
+    "response_bytes": 477,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.004734,
+    "upload_s": 0.007795,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.009238000027835369,
+    "request_bytes": 408,
+    "response_bytes": 447,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.002376,
+    "upload_s": 0.0,
+    "download_s": 0.003269
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.02472729212604463,
+   "work_s": 0.00711,
+   "storage_s": 0.011064000000000001,
+   "handoff_s": 0.017617292126044633,
+   "any_cold": false,
+   "rep": 5,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.008352208882570267,
+    "request_bytes": 177,
+    "response_bytes": 102781,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.004574,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004126459127292037,
+    "request_bytes": 102722,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 5,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.02878458285704255,
+    "request_bytes": 178,
+    "response_bytes": 479,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.014007,
+    "upload_s": 0.012415,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.01789433299563825,
+    "request_bytes": 408,
+    "response_bytes": 456,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.2874603271484375e-05,
+    "compute_s": 0.00799,
+    "upload_s": 0.0,
+    "download_s": 0.00548
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.0466789158526808,
+   "work_s": 0.021997000000000003,
+   "storage_s": 0.017895,
+   "handoff_s": 0.0246819158526808,
+   "any_cold": false,
+   "rep": 5,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.02705766703002155,
+    "request_bytes": 177,
+    "response_bytes": 307582,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.021625,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004992750007659197,
+    "request_bytes": 307522,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 5,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.07503358297981322,
+    "request_bytes": 179,
+    "response_bytes": 481,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 2.47955322265625e-05,
+    "compute_s": 0.048604,
+    "upload_s": 0.022509,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.045792374992743134,
+    "request_bytes": 409,
+    "response_bytes": 457,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.034434,
+    "upload_s": 0.0,
+    "download_s": 0.007529
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.12082595797255635,
+   "work_s": 0.083038,
+   "storage_s": 0.030038000000000002,
+   "handoff_s": 0.03778795797255635,
+   "any_cold": false,
+   "rep": 5,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.0528416249435395,
+    "request_bytes": 178,
+    "response_bytes": 1048959,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.045657,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004415916046127677,
+    "request_bytes": 1048899,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 5,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.23088079108856618,
+    "request_bytes": 179,
+    "response_bytes": 482,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.1357,
+    "upload_s": 0.091496,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.143499624915421,
+    "request_bytes": 409,
+    "response_bytes": 462,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.821487426757812e-06,
+    "compute_s": 0.123976,
+    "upload_s": 0.0,
+    "download_s": 0.015329
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.3743804160039872,
+   "work_s": 0.259676,
+   "storage_s": 0.10682499999999999,
+   "handoff_s": 0.11470441600398718,
+   "any_cold": false,
+   "rep": 5,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.14801350003108382,
+    "request_bytes": 178,
+    "response_bytes": 3146112,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.133462,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004376208875328302,
+    "request_bytes": 3146051,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 5,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.6193538748193532,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 2.5987625122070312e-05,
+    "compute_s": 0.478884,
+    "upload_s": 0.132798,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.43120495812036097,
+    "request_bytes": 410,
+    "response_bytes": 475,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.381042,
+    "upload_s": 0.0,
+    "download_s": 0.045273
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 1.0505588329397142,
+   "work_s": 0.859926,
+   "storage_s": 0.178071,
+   "handoff_s": 0.19063283293971423,
+   "any_cold": false,
+   "rep": 5,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.5024425000883639,
+    "request_bytes": 179,
+    "response_bytes": 10486145,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 2.5987625122070312e-05,
+    "compute_s": 0.461442,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.006486333906650543,
+    "request_bytes": 10486084,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 5,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.245896958047524,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.928157,
+    "upload_s": 0.305011,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 1.0183202498592436,
+    "request_bytes": 410,
+    "response_bytes": 473,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.1920928955078125e-05,
+    "compute_s": 0.900586,
+    "upload_s": 0.0,
+    "download_s": 0.109193
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 2.2642172079067677,
+   "work_s": 1.828743,
+   "storage_s": 0.41420399999999996,
+   "handoff_s": 0.4354742079067677,
+   "any_cold": false,
+   "rep": 5,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.1837180841248482,
+    "request_bytes": 179,
+    "response_bytes": 20971906,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.29425048828125e-05,
+    "compute_s": 1.01644,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.007076584035530686,
+    "request_bytes": 20971844,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 5,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.004899708088487387,
+    "request_bytes": 176,
+    "response_bytes": 10619,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.000542,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0039675000589340925,
+    "request_bytes": 10561,
+    "response_bytes": 432,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.000415,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.00886720814742148,
+   "work_s": 0.000957,
+   "storage_s": 0.0,
+   "handoff_s": 0.00791020814742148,
+   "any_cold": false,
+   "rep": 6,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.021205415949225426,
+    "request_bytes": 177,
+    "response_bytes": 475,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.000519,
+    "upload_s": 0.016756,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.009078917093575,
+    "request_bytes": 407,
+    "response_bytes": 441,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.000286,
+    "upload_s": 0.0,
+    "download_s": 0.004131
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.030284333042800426,
+   "work_s": 0.000805,
+   "storage_s": 0.020887,
+   "handoff_s": 0.029479333042800426,
+   "any_cold": false,
+   "rep": 6,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.013182332972064614,
+    "request_bytes": 177,
+    "response_bytes": 102781,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0967254638671875e-05,
+    "compute_s": 0.004619,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0054767499677836895,
+    "request_bytes": 102722,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 6,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.018440750194713473,
+    "request_bytes": 178,
+    "response_bytes": 477,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.00452,
+    "upload_s": 0.009549,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.008867792086675763,
+    "request_bytes": 408,
+    "response_bytes": 453,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.00262,
+    "upload_s": 0.0,
+    "download_s": 0.002758
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.027308542281389236,
+   "work_s": 0.00714,
+   "storage_s": 0.012307,
+   "handoff_s": 0.020168542281389236,
+   "any_cold": false,
+   "rep": 6,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.01839462504722178,
+    "request_bytes": 177,
+    "response_bytes": 307582,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.2874603271484375e-05,
+    "compute_s": 0.013608,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.00399845908395946,
+    "request_bytes": 307522,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 6,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.036729250103235245,
+    "request_bytes": 178,
+    "response_bytes": 479,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 3.218650817871094e-05,
+    "compute_s": 0.017409,
+    "upload_s": 0.013221,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.01717366580851376,
+    "request_bytes": 408,
+    "response_bytes": 447,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.008843,
+    "upload_s": 0.0,
+    "download_s": 0.004646
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.053902915911749005,
+   "work_s": 0.026252,
+   "storage_s": 0.017867,
+   "handoff_s": 0.027650915911749004,
+   "any_cold": false,
+   "rep": 6,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.052874332992359996,
+    "request_bytes": 178,
+    "response_bytes": 1048959,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.045895,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.003785375040024519,
+    "request_bytes": 1048899,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 6,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.07370770908892155,
+    "request_bytes": 179,
+    "response_bytes": 481,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.050732,
+    "upload_s": 0.019439,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.046836707973852754,
+    "request_bytes": 409,
+    "response_bytes": 465,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.034913,
+    "upload_s": 0.0,
+    "download_s": 0.008448
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.1205444170627743,
+   "work_s": 0.085645,
+   "storage_s": 0.027887000000000002,
+   "handoff_s": 0.0348994170627743,
+   "any_cold": false,
+   "rep": 6,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.15389266703277826,
+    "request_bytes": 178,
+    "response_bytes": 3146112,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.3828277587890625e-05,
+    "compute_s": 0.137853,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.00522337481379509,
+    "request_bytes": 3146051,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 6,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.18458424997515976,
+    "request_bytes": 179,
+    "response_bytes": 482,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.136345,
+    "upload_s": 0.04483,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.11892383312806487,
+    "request_bytes": 409,
+    "response_bytes": 459,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.101282,
+    "upload_s": 0.0,
+    "download_s": 0.013967
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.30350808310322464,
+   "work_s": 0.23762699999999998,
+   "storage_s": 0.058797,
+   "handoff_s": 0.06588108310322466,
+   "any_cold": false,
+   "rep": 6,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.7110372909810394,
+    "request_bytes": 179,
+    "response_bytes": 10486145,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.460079,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.007812208030372858,
+    "request_bytes": 10486084,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 6,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.6926396251656115,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.479733,
+    "upload_s": 0.208458,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.5377401248551905,
+    "request_bytes": 410,
+    "response_bytes": 467,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 2.9087066650390625e-05,
+    "compute_s": 0.440168,
+    "upload_s": 0.0,
+    "download_s": 0.082065
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 1.230379750020802,
+   "work_s": 0.9199010000000001,
+   "storage_s": 0.290523,
+   "handoff_s": 0.31047875002080194,
+   "any_cold": false,
+   "rep": 6,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.1161015001125634,
+    "request_bytes": 179,
+    "response_bytes": 20971906,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 1.033933,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.006812290986999869,
+    "request_bytes": 20971844,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 6,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.3747044580522925,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.994905,
+    "upload_s": 0.366234,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 1.107833957998082,
+    "request_bytes": 410,
+    "response_bytes": 470,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 3.600120544433594e-05,
+    "compute_s": 0.97187,
+    "upload_s": 0.0,
+    "download_s": 0.125048
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 2.4825384160503745,
+   "work_s": 1.9667750000000002,
+   "storage_s": 0.491282,
+   "handoff_s": 0.5157634160503743,
+   "any_cold": false,
+   "rep": 6,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.028232957934960723,
+    "request_bytes": 177,
+    "response_bytes": 475,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.2874603271484375e-05,
+    "compute_s": 0.000756,
+    "upload_s": 0.022473,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.020366250071674585,
+    "request_bytes": 407,
+    "response_bytes": 443,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.000438,
+    "upload_s": 0.0,
+    "download_s": 0.013454
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.04859920800663531,
+   "work_s": 0.0011940000000000002,
+   "storage_s": 0.035927,
+   "handoff_s": 0.04740520800663531,
+   "any_cold": false,
+   "rep": 7,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.00828112498857081,
+    "request_bytes": 176,
+    "response_bytes": 10619,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 3.0994415283203125e-05,
+    "compute_s": 0.001345,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004035332938656211,
+    "request_bytes": 10560,
+    "response_bytes": 433,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.000306,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.01231645792722702,
+   "work_s": 0.0016510000000000001,
+   "storage_s": 0.0,
+   "handoff_s": 0.01066545792722702,
+   "any_cold": false,
+   "rep": 7,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.016503625083714724,
+    "request_bytes": 178,
+    "response_bytes": 477,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.004575,
+    "upload_s": 0.008354,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.009128167061135173,
+    "request_bytes": 408,
+    "response_bytes": 452,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.00243,
+    "upload_s": 0.0,
+    "download_s": 0.003437
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.025631792144849896,
+   "work_s": 0.007005,
+   "storage_s": 0.011791,
+   "handoff_s": 0.018626792144849896,
+   "any_cold": false,
+   "rep": 7,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.008457791991531849,
+    "request_bytes": 177,
+    "response_bytes": 102781,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.1920928955078125e-05,
+    "compute_s": 0.0045,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004576042061671615,
+    "request_bytes": 102722,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 7,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.03641191590577364,
+    "request_bytes": 178,
+    "response_bytes": 479,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.013705,
+    "upload_s": 0.019022,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.017767749959602952,
+    "request_bytes": 408,
+    "response_bytes": 449,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.00956,
+    "upload_s": 0.0,
+    "download_s": 0.004496
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.05417966586537659,
+   "work_s": 0.023265,
+   "storage_s": 0.023518,
+   "handoff_s": 0.03091466586537659,
+   "any_cold": false,
+   "rep": 7,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.01771366596221924,
+    "request_bytes": 177,
+    "response_bytes": 307582,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.01316,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.013634625123813748,
+    "request_bytes": 307522,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 7,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.08698154194280505,
+    "request_bytes": 179,
+    "response_bytes": 481,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.048163,
+    "upload_s": 0.035061,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.04948779195547104,
+    "request_bytes": 409,
+    "response_bytes": 455,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.036655,
+    "upload_s": 0.0,
+    "download_s": 0.008966
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.1364693338982761,
+   "work_s": 0.084818,
+   "storage_s": 0.044027000000000004,
+   "handoff_s": 0.051651333898276086,
+   "any_cold": false,
+   "rep": 7,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.05227870820090175,
+    "request_bytes": 178,
+    "response_bytes": 1048959,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.045277,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004499792121350765,
+    "request_bytes": 1048899,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 7,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.22559370915405452,
+    "request_bytes": 179,
+    "response_bytes": 482,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.136325,
+    "upload_s": 0.078727,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.14099870901554823,
+    "request_bytes": 409,
+    "response_bytes": 462,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.120632,
+    "upload_s": 0.0,
+    "download_s": 0.016519
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.36659241816960275,
+   "work_s": 0.256957,
+   "storage_s": 0.095246,
+   "handoff_s": 0.10963541816960276,
+   "any_cold": false,
+   "rep": 7,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.1713458748999983,
+    "request_bytes": 178,
+    "response_bytes": 3146111,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.5974044799804688e-05,
+    "compute_s": 0.155745,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004509874852374196,
+    "request_bytes": 3146050,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 7,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.7224119158927351,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.501875,
+    "upload_s": 0.215362,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.5231892499141395,
+    "request_bytes": 410,
+    "response_bytes": 471,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 2.9087066650390625e-05,
+    "compute_s": 0.411374,
+    "upload_s": 0.0,
+    "download_s": 0.105428
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 1.2456011658068746,
+   "work_s": 0.913249,
+   "storage_s": 0.32079,
+   "handoff_s": 0.33235216580687466,
+   "any_cold": false,
+   "rep": 7,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.5069568341132253,
+    "request_bytes": 179,
+    "response_bytes": 10486145,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.5974044799804688e-05,
+    "compute_s": 0.46663,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0050000830087810755,
+    "request_bytes": 10486084,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 7,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.2865442500915378,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.903713,
+    "upload_s": 0.369086,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 1.0498717080336064,
+    "request_bytes": 410,
+    "response_bytes": 471,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 3.695487976074219e-05,
+    "compute_s": 0.945066,
+    "upload_s": 0.0,
+    "download_s": 0.097347
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 2.3364159581251442,
+   "work_s": 1.848779,
+   "storage_s": 0.46643300000000004,
+   "handoff_s": 0.4876369581251443,
+   "any_cold": false,
+   "rep": 7,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.069863707991317,
+    "request_bytes": 179,
+    "response_bytes": 20971904,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.960191,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.007666457910090685,
+    "request_bytes": 20971843,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 7,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.004996792180463672,
+    "request_bytes": 176,
+    "response_bytes": 10619,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.821487426757812e-06,
+    "compute_s": 0.000584,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0038226658944040537,
+    "request_bytes": 10561,
+    "response_bytes": 430,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.000326,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.008819458074867725,
+   "work_s": 0.00091,
+   "storage_s": 0.0,
+   "handoff_s": 0.007909458074867726,
+   "any_cold": false,
+   "rep": 8,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.033384084003046155,
+    "request_bytes": 177,
+    "response_bytes": 475,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.000493,
+    "upload_s": 0.022681,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.006967332912608981,
+    "request_bytes": 407,
+    "response_bytes": 439,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.000282,
+    "upload_s": 0.0,
+    "download_s": 0.003325
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.040351416915655136,
+   "work_s": 0.000775,
+   "storage_s": 0.026006,
+   "handoff_s": 0.03957641691565514,
+   "any_cold": false,
+   "rep": 8,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.008997790981084108,
+    "request_bytes": 177,
+    "response_bytes": 102780,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.00481,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004046167014166713,
+    "request_bytes": 102721,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 8,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.016109707998111844,
+    "request_bytes": 178,
+    "response_bytes": 477,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.004501,
+    "upload_s": 0.008034,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.009617500007152557,
+    "request_bytes": 408,
+    "response_bytes": 455,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.3113021850585938e-05,
+    "compute_s": 0.002669,
+    "upload_s": 0.0,
+    "download_s": 0.003247
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.0257272080052644,
+   "work_s": 0.007169999999999999,
+   "storage_s": 0.011281,
+   "handoff_s": 0.018557208005264402,
+   "any_cold": false,
+   "rep": 8,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.018140540923923254,
+    "request_bytes": 177,
+    "response_bytes": 307582,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.013523,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.003923207987099886,
+    "request_bytes": 307522,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 8,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.030568209011107683,
+    "request_bytes": 178,
+    "response_bytes": 479,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.013288,
+    "upload_s": 0.013651,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.017759124981239438,
+    "request_bytes": 408,
+    "response_bytes": 452,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.009402,
+    "upload_s": 0.0,
+    "download_s": 0.005151
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.04832733399234712,
+   "work_s": 0.022690000000000002,
+   "storage_s": 0.018802,
+   "handoff_s": 0.02563733399234712,
+   "any_cold": false,
+   "rep": 8,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.05427041696384549,
+    "request_bytes": 178,
+    "response_bytes": 1048958,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.045922,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004318832885473967,
+    "request_bytes": 1048898,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 8,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.07410412514582276,
+    "request_bytes": 179,
+    "response_bytes": 481,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.046225,
+    "upload_s": 0.024524,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.04373620799742639,
+    "request_bytes": 409,
+    "response_bytes": 458,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.031269,
+    "upload_s": 0.0,
+    "download_s": 0.008297
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.11784033314324915,
+   "work_s": 0.07749400000000001,
+   "storage_s": 0.032821,
+   "handoff_s": 0.04034633314324915,
+   "any_cold": false,
+   "rep": 8,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.15860383305698633,
+    "request_bytes": 178,
+    "response_bytes": 3146112,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.140264,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004515791079029441,
+    "request_bytes": 3146051,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 8,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.1949841668829322,
+    "request_bytes": 179,
+    "response_bytes": 482,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.821487426757812e-06,
+    "compute_s": 0.135487,
+    "upload_s": 0.055894,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.11961583304218948,
+    "request_bytes": 409,
+    "response_bytes": 462,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.097627,
+    "upload_s": 0.0,
+    "download_s": 0.018274
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.31459999992512167,
+   "work_s": 0.233114,
+   "storage_s": 0.074168,
+   "handoff_s": 0.08148599992512168,
+   "any_cold": false,
+   "rep": 8,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.507762375054881,
+    "request_bytes": 179,
+    "response_bytes": 10486145,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 6.9141387939453125e-06,
+    "compute_s": 0.465861,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004488250007852912,
+    "request_bytes": 10486084,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 8,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.6798620829358697,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.440688,
+    "upload_s": 0.235146,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.4520976669155061,
+    "request_bytes": 410,
+    "response_bytes": 465,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.3828277587890625e-05,
+    "compute_s": 0.386933,
+    "upload_s": 0.0,
+    "download_s": 0.061063
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 1.1319597498513758,
+   "work_s": 0.827621,
+   "storage_s": 0.296209,
+   "handoff_s": 0.30433874985137577,
+   "any_cold": false,
+   "rep": 8,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.0143594169057906,
+    "request_bytes": 179,
+    "response_bytes": 20971905,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 4.100799560546875e-05,
+    "compute_s": 0.929367,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.006185249891132116,
+    "request_bytes": 20971844,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 8,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.4896190001163632,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.933215,
+    "upload_s": 0.531245,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 1.1845301249995828,
+    "request_bytes": 410,
+    "response_bytes": 467,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.793571472167969e-05,
+    "compute_s": 1.010678,
+    "upload_s": 0.0,
+    "download_s": 0.151843
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 2.674149125115946,
+   "work_s": 1.943893,
+   "storage_s": 0.6830879999999999,
+   "handoff_s": 0.7302561251159458,
+   "any_cold": false,
+   "rep": 8,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.029323708033189178,
+    "request_bytes": 177,
+    "response_bytes": 476,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.200241088867188e-05,
+    "compute_s": 0.00103,
+    "upload_s": 0.018507,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.011066750157624483,
+    "request_bytes": 407,
+    "response_bytes": 438,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.000593,
+    "upload_s": 0.0,
+    "download_s": 0.00527
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.04039045819081366,
+   "work_s": 0.001623,
+   "storage_s": 0.023777,
+   "handoff_s": 0.03876745819081366,
+   "any_cold": false,
+   "rep": 9,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10240,
+   "produce": {
+    "wall_s": 0.006387500092387199,
+    "request_bytes": 176,
+    "response_bytes": 10619,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.00054,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0044295829720795155,
+    "request_bytes": 10561,
+    "response_bytes": 429,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.000365,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.010817083064466715,
+   "work_s": 0.000905,
+   "storage_s": 0.0,
+   "handoff_s": 0.009912083064466715,
+   "any_cold": false,
+   "rep": 9,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.017632625065743923,
+    "request_bytes": 178,
+    "response_bytes": 477,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.3828277587890625e-05,
+    "compute_s": 0.005485,
+    "upload_s": 0.007785,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.011251084040850401,
+    "request_bytes": 408,
+    "response_bytes": 451,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.0013580322265625e-05,
+    "compute_s": 0.00268,
+    "upload_s": 0.0,
+    "download_s": 0.004247
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.028883709106594324,
+   "work_s": 0.008165,
+   "storage_s": 0.012032000000000001,
+   "handoff_s": 0.020718709106594325,
+   "any_cold": false,
+   "rep": 9,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 102400,
+   "produce": {
+    "wall_s": 0.008484624791890383,
+    "request_bytes": 177,
+    "response_bytes": 102781,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.004506,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004315166035667062,
+    "request_bytes": 102722,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 9,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.03006533393636346,
+    "request_bytes": 178,
+    "response_bytes": 479,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.013922,
+    "upload_s": 0.01284,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.025932166958227754,
+    "request_bytes": 408,
+    "response_bytes": 453,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.011398,
+    "upload_s": 0.0,
+    "download_s": 0.011129
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.05599750089459121,
+   "work_s": 0.025320000000000002,
+   "storage_s": 0.023969,
+   "handoff_s": 0.03067750089459121,
+   "any_cold": false,
+   "rep": 9,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 307200,
+   "produce": {
+    "wall_s": 0.018134583020582795,
+    "request_bytes": 177,
+    "response_bytes": 307582,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.013382,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.0038808339741081,
+    "request_bytes": 307522,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 9,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.08740454213693738,
+    "request_bytes": 179,
+    "response_bytes": 481,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.04569,
+    "upload_s": 0.03795,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.04342237510718405,
+    "request_bytes": 409,
+    "response_bytes": 457,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.032374,
+    "upload_s": 0.0,
+    "download_s": 0.006826
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.13082691724412143,
+   "work_s": 0.078064,
+   "storage_s": 0.044775999999999996,
+   "handoff_s": 0.05276291724412144,
+   "any_cold": false,
+   "rep": 9,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 1048576,
+   "produce": {
+    "wall_s": 0.052318291971459985,
+    "request_bytes": 178,
+    "response_bytes": 1048958,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.04497,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.004049541894346476,
+    "request_bytes": 1048898,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 9,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.19600737490691245,
+    "request_bytes": 179,
+    "response_bytes": 482,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.152557373046875e-06,
+    "compute_s": 0.138505,
+    "upload_s": 0.05401,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.1561789580155164,
+    "request_bytes": 409,
+    "response_bytes": 463,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.135016,
+    "upload_s": 0.0,
+    "download_s": 0.017505
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 0.35218633292242885,
+   "work_s": 0.273521,
+   "storage_s": 0.071515,
+   "handoff_s": 0.07866533292242883,
+   "any_cold": false,
+   "rep": 9,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 3145728,
+   "produce": {
+    "wall_s": 0.1479092501103878,
+    "request_bytes": 178,
+    "response_bytes": 3146112,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 5.9604644775390625e-06,
+    "compute_s": 0.133592,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.006293124984949827,
+    "request_bytes": 3146051,
+    "response_bytes": 0,
+    "error": "HTTP 413"
+   },
+   "ok": false,
+   "error": "consume: HTTP 413",
+   "rep": 9,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.6245279579889029,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 1.2159347534179688e-05,
+    "compute_s": 0.465796,
+    "upload_s": 0.153515,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.39650354092009366,
+    "request_bytes": 410,
+    "response_bytes": 473,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 8.106231689453125e-06,
+    "compute_s": 0.3492,
+    "upload_s": 0.0,
+    "download_s": 0.04269
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 1.0210314989089966,
+   "work_s": 0.814996,
+   "storage_s": 0.19620500000000002,
+   "handoff_s": 0.20603549890899653,
+   "any_cold": false,
+   "rep": 9,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 10485760,
+   "produce": {
+    "wall_s": 0.4966866250615567,
+    "request_bytes": 179,
+    "response_bytes": 10486145,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 7.867813110351562e-06,
+    "compute_s": 0.455361,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.005204375134781003,
+    "request_bytes": 10486084,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 9,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "storage",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.5078333329875022,
+    "request_bytes": 180,
+    "response_bytes": 485,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 9.059906005859375e-06,
+    "compute_s": 0.942883,
+    "upload_s": 0.545979,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 1.3094309580046684,
+    "request_bytes": 410,
+    "response_bytes": 477,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 3.695487976074219e-05,
+    "compute_s": 1.14182,
+    "upload_s": 0.0,
+    "download_s": 0.155012
+   },
+   "ok": true,
+   "error": null,
+   "billed_s": 2.8172642909921706,
+   "work_s": 2.084703,
+   "storage_s": 0.700991,
+   "handoff_s": 0.7325612909921704,
+   "any_cold": false,
+   "rep": 9,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  },
+  {
+   "mode": "inline",
+   "size_bytes": 20971520,
+   "produce": {
+    "wall_s": 1.1377592920325696,
+    "request_bytes": 179,
+    "response_bytes": 20971906,
+    "error": null,
+    "is_cold": false,
+    "container_id": null,
+    "server_s": 4.982948303222656e-05,
+    "compute_s": 1.048486,
+    "upload_s": 0.0,
+    "download_s": 0.0
+   },
+   "consume": {
+    "wall_s": 0.015492792008444667,
+    "request_bytes": 20971844,
+    "response_bytes": 0,
+    "error": "rejected: request too large (connection closed)"
+   },
+   "ok": false,
+   "error": "consume: rejected: request too large (connection closed)",
+   "rep": 9,
+   "power": {
+    "pmset": "Now drawing from 'Battery Power'"
+   }
+  }
+ ]
+}

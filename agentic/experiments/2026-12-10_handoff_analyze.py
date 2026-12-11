@@ -27,8 +27,8 @@ MB = 1048576
 REAL_STATES = [(0.19, "tomli repo"), (0.36, "click repo"), (11.0, "with tool wheels")]
 # Range of real model turns (Muse, E1 and code-exec recordings)
 TURN_MIN_S, TURN_MAX_S = 1.0, 7.0
-# GCP prices used in the code-exec results (512 MB): GB-s, per call, object PUT/GET
-PRICE = {"gb_s": 1.66667e-05, "call": 2e-07, "put": 5e-06, "get": 4e-07}
+# Main metric is billed time (team agreement 2026-12-10). Dollars are added later, with each
+# platform's own prices, once the shared analysis exists.
 
 
 def load(source):
@@ -61,7 +61,6 @@ def size_label(b):
 
 def summarize(run):
     rows = run["rows"]
-    memory_gb = (run.get("memory_mb") or 512) / 1024
     table = {}
     for size in run["sizes"]:
         for mode in MODES:
@@ -76,8 +75,6 @@ def summarize(run):
                     vals = [r[key] for r in warm]
                     cell[key] = statistics.median(vals)
                     cell[key + "_range"] = [min(vals), max(vals)]
-                ops = (PRICE["put"] + PRICE["get"]) if mode == "storage" else 0.0
-                cell["cost_usd"] = cell["billed_s"] * memory_gb * PRICE["gb_s"] + 2 * PRICE["call"] + ops
             table[(size, mode)] = cell
     fits = {}
     for mode in MODES:
