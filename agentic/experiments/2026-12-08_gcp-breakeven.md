@@ -110,3 +110,10 @@ Ahmet's 17 recorded sessions (`2026-12-08_code-exec-recordings-and-modes.md`, sa
 0.28 s per turn locally and 0.17–0.61 s on GCP. Our synthetic session is more tool-heavy (7 tool calls
 for 3 turns), so its GCP break-even per turn is somewhat higher. Real Muse turns take 1–7 s, above every
 break-even except possibly the churn regime with fast turns.
+
+**Cross-check with the shared script (2026-12-11).** Ahmet's `agentic/compare_invocation_modes.py`
+(team definitions) on `traces/code-fix-add.e1-waits.json`, locally, scale 1: session 17.04 s, step
+2.13 s billed, break-even 0.05 s per turn (3 counted turns), no-reuse 5.22 s. Our re-analysis of E3:
+17.10 s, 2.25 s, 0.07 s per turn. The two pipelines agree within 6%. Output:
+`data/2026-12-10_reanalysis/xcheck-shared-script-local.json`. Both measure billed time on the client,
+including the network round trip of each call (~50 ms from our laptop, ~80 ms from Ahmet's).

@@ -1,0 +1,200 @@
+{
+ "input": {
+  "bucket": {
+   "bucket": "sebs-benchmarks-local-65dc98bf",
+   "input": "720.code-exec-0-input",
+   "output": "720.code-exec-0-output"
+  },
+  "deselect": [
+   "tests/test_termui.py::test_fast_edit"
+  ],
+  "llm_scale": 1.0,
+  "repo": "click-8.1.7",
+  "size": "large",
+  "src": "src",
+  "task": "easy",
+  "workspace": "workspace-large.tar.gz"
+ },
+ "repeats": 1,
+ "sleep_waits": false,
+ "platform": "local",
+ "wait_scale": 1.0,
+ "function": {
+  "benchmark": "720.code-exec",
+  "config": {
+   "architecture": "x64",
+   "memory": 512,
+   "runtime": {
+    "language": "python",
+    "language-variant": "default",
+    "version": "3.11"
+   },
+   "timeout": 120
+  },
+  "hash": "ec9c18418b93aaedd9355e2f56f65404",
+  "instance_id": "e8df754a4558b311686b99ceaabae60d3ebe0966fbb6e576cae06df219e72d47",
+  "name": "sebs-local-65dc98bf-720.code-exec-python-3.11",
+  "port": 9000,
+  "triggers": []
+ },
+ "prices": null,
+ "definitions": "2026-12-10 (see module docstring)",
+ "traces": {
+  "code-fix-add.e1-waits": {
+   "llm_turns": 4,
+   "tool_calls": 7,
+   "replies_with_tools": 3,
+   "median_wait_s": 4.415,
+   "billed_waits_s": 15.06,
+   "billed_waits_n": 3,
+   "harness": "synthetic",
+   "breakeven_wait_per_turn_s": 0.0522606399996827,
+   "breakeven_wait_per_session_s": 0.1567819199990481,
+   "modes": {
+    "session": {
+     "calls": 1,
+     "own_s": 1.9774347439961275,
+     "billed_s": 17.03743474399613,
+     "e2e_s": 19.05743474399613,
+     "waits_s": 17.080000000000002,
+     "load_s": 0.043160000000000004,
+     "save_s": 0.0,
+     "tools_s": 1.92574,
+     "saves": 0,
+     "loads": 1,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": null
+    },
+    "reply": {
+     "calls": 3,
+     "own_s": 2.1573356199951377,
+     "billed_s": 2.1573356199951377,
+     "e2e_s": 19.237542874992943,
+     "waits_s": 17.080000000000002,
+     "load_s": 0.10391,
+     "save_s": 0.060829999999999995,
+     "tools_s": 1.9724300000000001,
+     "saves": 2,
+     "loads": 3,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": null
+    },
+    "step": {
+     "calls": 7,
+     "own_s": 2.1342166639951756,
+     "billed_s": 2.1342166639951756,
+     "e2e_s": 19.214603036000046,
+     "waits_s": 17.080000000000002,
+     "load_s": 0.12442,
+     "save_s": 0.0466,
+     "tools_s": 1.93176,
+     "saves": 2,
+     "loads": 7,
+     "deps_misses": 0,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": null
+    },
+    "no-reuse": {
+     "calls": 7,
+     "own_s": 5.222913933015661,
+     "billed_s": 5.222913933015661,
+     "e2e_s": 22.30337726999831,
+     "waits_s": 17.080000000000002,
+     "load_s": 3.1749899999999993,
+     "save_s": 0.04572,
+     "tools_s": 1.93465,
+     "saves": 2,
+     "loads": 13,
+     "deps_misses": 6,
+     "cold_calls": 0,
+     "matches": true,
+     "tests_pass_at_end": true,
+     "cost_usd": null
+    }
+   },
+   "runs": {
+    "session": [
+     {
+      "calls": 1,
+      "own_s": 1.9774347439961275,
+      "billed_s": 17.03743474399613,
+      "e2e_s": 19.05743474399613,
+      "waits_s": 17.080000000000002,
+      "load_s": 0.043160000000000004,
+      "save_s": 0.0,
+      "tools_s": 1.92574,
+      "saves": 0,
+      "loads": 1,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "reply": [
+     {
+      "calls": 3,
+      "own_s": 2.1573356199951377,
+      "billed_s": 2.1573356199951377,
+      "e2e_s": 19.237542874992943,
+      "waits_s": 17.080000000000002,
+      "load_s": 0.10391,
+      "save_s": 0.060829999999999995,
+      "tools_s": 1.9724300000000001,
+      "saves": 2,
+      "loads": 3,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "step": [
+     {
+      "calls": 7,
+      "own_s": 2.1342166639951756,
+      "billed_s": 2.1342166639951756,
+      "e2e_s": 19.214603036000046,
+      "waits_s": 17.080000000000002,
+      "load_s": 0.12442,
+      "save_s": 0.0466,
+      "tools_s": 1.93176,
+      "saves": 2,
+      "loads": 7,
+      "deps_misses": 0,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ],
+    "no-reuse": [
+     {
+      "calls": 7,
+      "own_s": 5.222913933015661,
+      "billed_s": 5.222913933015661,
+      "e2e_s": 22.30337726999831,
+      "waits_s": 17.080000000000002,
+      "load_s": 3.1749899999999993,
+      "save_s": 0.04572,
+      "tools_s": 1.93465,
+      "saves": 2,
+      "loads": 13,
+      "deps_misses": 6,
+      "cold_calls": 0,
+      "matches": true,
+      "tests_pass_at_end": true
+     }
+    ]
+   },
+   "trace_file": "agentic/traces/code-fix-add.e1-waits.json"
+  }
+ }
+}
