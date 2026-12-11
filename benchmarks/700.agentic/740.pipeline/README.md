@@ -57,3 +57,33 @@ proposed answer to the open question in `agentic/TRACE_FORMAT.md`.
   cold start, and parallel calls queue up in one server process (this shows as
   `overhead`). Deploying the steps as separate functions comes with the cloud
   runs.
+- GCP Cloud Functions gen2 accept up to 32 MB per request and per
+  (non-streaming) response, so `inline` works there up to that size. The GCP
+  storage wrapper returns a `memoryview` from `download_stream`; `consume`
+  converts it to `bytes`.
+- In `inline` mode on a cloud platform the data travels through the client
+  that drives the agent (e.g. a laptop), so its network connection is part of
+  the measured hand-off.
+
+## Experiment E7: cost of moving state between calls
+
+`agentic/experiments/2026-12-10_handoff.md` measures hand-off time against
+state size (10 KB – 20 MB), `inline` vs `storage`, locally and on GCP. It asks
+at which state size one-invocation-per-step stops being cheaper than one long
+invocation (hand-off per step vs. model wait per turn).
+
+```bash
+# local: start the function first (see above), then
+python3 agentic/experiments/2026-12-10_handoff.py --platform local --endpoints out_740.pipeline.json
+# GCP: deploys 740.pipeline (512 MB) with `sebs benchmark deploy`, then sweeps
+GOOGLE_APPLICATION_CREDENTIALS=<key.json> python3 agentic/experiments/2026-12-10_handoff.py --platform gcp
+# or through Ahmet's run-sebs-gcp.sh (kept outside the repo), which always deletes the function:
+VENV=venv MEMORY=512 SEBS_REPO=~/serverless-benchmarks \
+  DRIVER=agentic/experiments/2026-12-10_handoff.py bash run-sebs-gcp.sh 740.pipeline test 10
+# tables for the experiment file, fitted lines, figure
+python3 agentic/experiments/2026-12-10_handoff_analyze.py
+```
+
+Raw outputs go to the git-ignored `agentic/experiments/private/`; the analysis
+writes a copy without function addresses plus `results.json` and
+`handoff.png` to `agentic/experiments/data/2026-12-10_handoff/`.

@@ -86,7 +86,8 @@ def consume(event):
     for item in inputs:
         if item["mode"] == "storage":
             begin = datetime.datetime.now()
-            data = client.download_stream(item["bucket"], item["key"])
+            # bytes(): the GCP wrapper returns a memoryview, which has no .decode()
+            data = bytes(client.download_stream(item["bucket"], item["key"]))
             end = datetime.datetime.now()
             download_time += micros(begin, end)
             download_size += len(data)
