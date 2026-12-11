@@ -20,6 +20,8 @@ the entry that replaces it.
 | D11 | 2026-12-05 | Cloud runs on GCP Cloud Functions gen2, europe-west1 | active |
 | D12 | 2026-12-05 | Functions are public (SeBS HTTP trigger); addresses never committed, functions deleted after each session | active |
 | D13 | 2026-12-05 | GCP functions: one request per instance, 512 MB for code-exec | active |
+| D14 | 2026-12-10 | 730.browser: one invocation per agent session, browser open throughout | active |
+| D15 | 2026-12-10 | 730.browser on GCP as a Cloud Run container with Chromium in the image, one request per instance | active |
 
 ---
 
@@ -86,3 +88,13 @@ the entry that replaces it.
 - **Choice:** one request per instance (`gcp-concurrency: 1`); `720.code-exec` deployed with 512 MB.
 - **Alternatives:** GCP's default of up to 80 concurrent requests per instance; 256 MB (the benchmark's default).
 - **Why:** one request per instance matches the AWS Lambda model, so parallel tool calls need separate instances and cold starts are visible. 256 MB ran out of memory on GCP, because Cloud Run keeps `/tmp` in memory and the extracted workspace and dependencies live there (E4, run 1).
+
+### D14: 730.browser keeps the browser open for the whole session (2026-12-10)
+- **Choice:** a recorded browser session is replayed in one invocation of `730.browser` (input `trace`). Chromium is launched once, the tab stays open while the function sleeps the recorded model waits, and it closes after the model's final answer. Model waits are billed from the first action to the final answer (rule agreed for all benchmarks on 2026-12-10).
+- **Alternatives:** one invocation per action with the page state (URL, cart, form fields) saved to storage, like 720's per-step mode; one invocation per action with a warm browser kept between calls (`reuse_browser`, which keeps the process but not the tab).
+- **Why:** requested by the TA. An agent's tab is its state; a new invocation starts from a blank page, and the shop's cart lives in the page's JavaScript. The cost of the alternative is still reported as an estimated break-even (restart cost of a browser, measured in the same runs). Recording and replay: `record_browser.py`, `replay_browser_session.py`; experiment `experiments/2026-12-10_browser-session.md`.
+
+### D15: 730.browser on GCP as a container (2026-12-10)
+- **Choice:** `730.browser` deploys to GCP with SeBS's `--system-variant container` (Cloud Run, gen2 environment, `europe-west1`). The image is `730.browser/python/Dockerfile.gcp`: SeBS's GCP Python Dockerfile plus Playwright's Chromium and the Ubuntu packages it needs. SeBS uses a benchmark's `<language>/Dockerfile.<deployment>` for container builds and includes it in the code hash. The `container` block of `configs/gcp.json` takes one request per instance, as D13.
+- **Alternatives:** the plain Python runtime of Cloud Functions gen2 (D11) with `package.sh` bundling Chromium's system libraries into the zip.
+- **Why:** suggested by Ivan. The zip would be ~475 MB, and `package.sh` downloads Debian 13 libraries that neither exist in nor load on Google's Ubuntu 22.04 build image (glibc 2.35). Cloud Functions gen2 runs on Cloud Run with the same request-based prices, so the numbers stay comparable with code-exec on D11; only the packaging differs. The other benchmarks stay on D11.
