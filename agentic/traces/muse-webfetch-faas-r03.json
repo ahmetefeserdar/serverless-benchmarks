@@ -1,0 +1,240 @@
+{
+  "version": "0.1",
+  "trace_id": "muse-webfetch-faas-r03",
+  "task": "What is function as a service, and which cloud providers offer it? Use Wikipedia.",
+  "source": {
+    "kind": "recorded",
+    "model": "muse-spark-1.3-contributor",
+    "agent": "minimal-loop",
+    "recorded_at": "2026-12-15"
+  },
+  "steps": [
+    {
+      "id": 1,
+      "type": "llm",
+      "latency_s": 1.595,
+      "input_tokens": 651,
+      "output_tokens": 197
+    },
+    {
+      "id": 2,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "page": "Function_as_a_service"
+      }
+    },
+    {
+      "id": 3,
+      "type": "llm",
+      "latency_s": 3.672,
+      "input_tokens": 2008,
+      "output_tokens": 539
+    },
+    {
+      "id": 4,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "page": "Serverless_computing"
+      },
+      "group": 2
+    },
+    {
+      "id": 5,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "page": "AWS_Lambda"
+      },
+      "group": 2
+    },
+    {
+      "id": 6,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "url": "https://en.wikipedia.org/wiki/Azure_Functions"
+      },
+      "error": "HTTPError: HTTP Error 500: Internal Server Error",
+      "group": 2
+    },
+    {
+      "id": 7,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "page": "Google_Cloud_Functions"
+      },
+      "group": 2
+    },
+    {
+      "id": 8,
+      "type": "llm",
+      "latency_s": 5.778,
+      "input_tokens": 6584,
+      "output_tokens": 639
+    },
+    {
+      "id": 9,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "url": "https://en.wikipedia.org/wiki/Azure_Functions"
+      },
+      "error": "HTTPError: HTTP Error 500: Internal Server Error",
+      "group": 3
+    },
+    {
+      "id": 10,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "page": "Microsoft_Azure"
+      },
+      "group": 3
+    },
+    {
+      "id": 11,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "url": "https://en.wikipedia.org/wiki/Cloud_Functions"
+      },
+      "error": "HTTPError: HTTP Error 500: Internal Server Error",
+      "group": 3
+    },
+    {
+      "id": 12,
+      "type": "llm",
+      "latency_s": 10.355,
+      "input_tokens": 8894,
+      "output_tokens": 1004
+    },
+    {
+      "id": 13,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "start_index": 5000,
+        "page": "Function_as_a_service"
+      },
+      "group": 4
+    },
+    {
+      "id": 14,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "start_index": 5000,
+        "page": "Microsoft_Azure"
+      },
+      "group": 4
+    },
+    {
+      "id": 15,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "page": "IBM_Cloud"
+      },
+      "group": 4
+    },
+    {
+      "id": 16,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "page": "Oracle_Cloud"
+      },
+      "group": 4
+    },
+    {
+      "id": 17,
+      "type": "llm",
+      "latency_s": 8.164,
+      "input_tokens": 13277,
+      "output_tokens": 887
+    },
+    {
+      "id": 18,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 8000,
+        "start_index": 5000,
+        "page": "Serverless_computing"
+      },
+      "group": 5
+    },
+    {
+      "id": 19,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "url": "https://en.wikipedia.org/wiki/IBM_Cloud_Functions"
+      },
+      "error": "HTTPError: HTTP Error 500: Internal Server Error",
+      "group": 5
+    },
+    {
+      "id": 20,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "url": "https://en.wikipedia.org/wiki/Oracle_Functions"
+      },
+      "error": "HTTPError: HTTP Error 500: Internal Server Error",
+      "group": 5
+    },
+    {
+      "id": 21,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "url": "https://en.wikipedia.org/wiki/Cloudflare_Workers"
+      },
+      "error": "HTTPError: HTTP Error 500: Internal Server Error",
+      "group": 5
+    },
+    {
+      "id": 22,
+      "type": "llm",
+      "latency_s": 8.847,
+      "input_tokens": 15828,
+      "output_tokens": 755
+    },
+    {
+      "id": 23,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 5000,
+        "url": "https://en.wikipedia.org/wiki/Azure_Functions"
+      },
+      "error": "HTTPError: HTTP Error 500: Internal Server Error"
+    },
+    {
+      "id": 24,
+      "type": "llm",
+      "latency_s": 10.755,
+      "input_tokens": 15964,
+      "output_tokens": 1252
+    }
+  ]
+}
