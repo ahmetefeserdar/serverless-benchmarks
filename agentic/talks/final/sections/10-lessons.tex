@@ -1,0 +1,9 @@
+% Ivan
+\begin{frame}{Lessons and pitfalls}
+  \begin{itemize}
+    \item Cloud Run keeps \texttt{/tmp} in memory: 256\,MB ran out of memory, 512\,MB works.
+    \item Forcing cold starts by updating the configuration disturbs the calls that follow.
+    \item The laptop on battery made local runs 1.8$\times$ slower: log the machine state.
+    \item Total GCP cost of all our runs: about one cent.
+  \end{itemize}
+\end{frame}

@@ -1,0 +1,40 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{default}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+
+% Placeholder for slides that are not written yet; remove before the talk.
+\newcommand{\todo}[1]{\textcolor{red}{\textbf{TODO:} #1}}
+
+\title{Agentic Workloads for SeBS}
+\subtitle{When should an agent's tools run as one serverless call, and when as many?}
+\author{Elif \"Ozsoy \and Ahmet Efe Serdar \and Jan Staszewicz \and Ivan Bozhanin}
+\institute{DPHPC HS26 \quad Mentor: Marcin Copik}
+\date{17 December 2026}
+
+\begin{document}
+
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% One file per part, so that everyone edits only their own file.
+\input{sections/01-problem}      % Ivan
+\input{sections/02-built}        % Ivan
+\input{sections/03-traces}       % Ivan + Ahmet
+\input{sections/04-pseudonet}    % Ivan
+\input{sections/05-browser}      % Jan
+\input{sections/06-local}        % Ivan
+\input{sections/07-gcp}          % Ivan
+\input{sections/08-sessions}     % Ahmet
+\input{sections/09-handoff}      % Elif
+\input{sections/10-lessons}      % Ivan
+\input{sections/11-takeaway}     % Ivan
+
+\end{document}

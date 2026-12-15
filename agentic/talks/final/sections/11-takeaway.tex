@@ -1,0 +1,11 @@
+% Ivan
+\begin{frame}{Takeaway}
+  \begin{itemize}
+    \item Split an agent's tools into one call per tool call when the model's wait per turn
+          exceeds the platform's overhead per call:
+          \textbf{$\sim$0.1\,s} locally, \textbf{$\sim$0.7\,s} on GCP, \textbf{$\sim$2.4\,s} while instances churn.
+    \item Keep ephemeral state cheap to rebuild; hand persistent state over through storage.
+    \item Everything is in \texttt{agentic/} on \texttt{agentic/integration}: traces, decisions,
+          one file per experiment with its hypothesis written before the run.
+  \end{itemize}
+\end{frame}

@@ -1,0 +1,19 @@
+% Ivan + Ahmet
+\begin{frame}{Real agent traces (Muse Spark 1.3)}
+  \begin{columns}[T]
+    \column{0.5\textwidth}
+    \textbf{web-fetch (E1, 20 runs of one task)}
+    \begin{itemize}
+      \item model turn: median \textbf{4.0\,s}, 5--95\%: 1.7--8.1\,s
+      \item grows with context: 2.0\,s (turn 1) $\to$ 7.9\,s (turn 6)
+      \item same task: 2--6 turns, 2--7 tool calls
+    \end{itemize}
+    \todo{E1b: two more tasks (recorded 15.12)}
+    \column{0.5\textwidth}
+    \textbf{code-exec (Ahmet, 17 sessions)}
+    \begin{itemize}
+      \item 3 harnesses: minimal loop, Claude Code + our tools (MCP), Claude Code own tools
+      \item \todo{Ahmet: sessions table, harness effect}
+    \end{itemize}
+  \end{columns}
+\end{frame}

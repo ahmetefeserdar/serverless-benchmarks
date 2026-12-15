@@ -1,0 +1,14 @@
+% Ivan
+\begin{frame}{What we built}
+  \begin{itemize}
+    \item Four SeBS benchmarks in \texttt{700.agentic}: \texttt{710.web-fetch}, \texttt{720.code-exec},
+          \texttt{730.browser}, \texttt{740.pipeline}.
+    \item \textbf{Traces}: an agent run is recorded once (model latency, tokens, tool calls);
+          our format maps to ATIF (Agent Trajectory Interchange Format).
+    \item \textbf{Replayer}: model turns become timed waits, tool calls run for real on the platform.
+    \item \textbf{Pseudo-internet}: our own web server with stored pages and injected latency.
+    \item \textbf{\texttt{sebs benchmark deploy}}: deploy a function without invoking it,
+          \texttt{--enforce-cold-start}; local backend and GCP.
+  \end{itemize}
+  \todo{architecture diagram}
+\end{frame}

@@ -1,0 +1,15 @@
+% Ivan
+\begin{frame}{The question}
+  \begin{itemize}
+    \item An agent alternates \textbf{model turns} (seconds of thinking) and \textbf{tool calls}
+          (fetch a page, run tests, click in a browser).
+    \item On serverless, each tool can run as a function. Two ways to invoke it:
+      \begin{itemize}
+        \item \textbf{one call per session}: one function stays alive for the whole agent run,
+              and is billed while it waits for the model;
+        \item \textbf{one call per tool call}: no idle billing, but state must be handed over
+              between calls and new instances can start cold.
+      \end{itemize}
+    \item Where is the cost/performance sweet spot, and what moves it?
+  \end{itemize}
+\end{frame}
