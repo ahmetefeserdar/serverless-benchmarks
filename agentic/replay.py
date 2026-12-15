@@ -110,6 +110,25 @@ def tool_row(rep, step, out, wall, group_size):
             "measurement": {k: v for k, v in m.items() if isinstance(v, (int, float))}}
 
 
+def timed_call(tools, s):
+    url, defaults = tools[s["tool"]]
+    t0 = time.perf_counter()
+    out = call(url, make_event(defaults, dict(s["args"])))
+    return s, out, time.perf_counter() - t0
+
+
+def collect_side_calls(rows, rep, side_calls, log):
+    """Wait for stateless calls that ran beside a session and record them."""
+    for f in side_calls:
+        s, out, dt = f.result()
+        row = tool_row(rep, s, out, dt, 2)
+        row["call_wall_s"] = dt
+        rows.append(row)
+        log(f"{s.get('id', '?'):2}. {dt:6.2f}s  TOOL {s['tool']:11} cold={str(out.get('is_cold')):5} "
+            f"function={row['function_s']:.2f}s [beside the session]")
+    return []
+
+
 def replay_session_per_step(rows, rep, span_steps, tools, latency_scale, log):
     """One invocation per tool step; the function saves its workspace to storage
     and the next step loads it (720.code-exec per-step mode). LLM waits happen
@@ -148,7 +167,11 @@ def replay_once(trace, tools, latency_scale, rep, verbose, session_mode="one-cal
     log = print if verbose else (lambda *a, **k: None)
     start = time.perf_counter()
     i = 0
+    skip, side_calls = set(), []
     while i < len(steps):
+        if i in skip:
+            i += 1
+            continue
         step = steps[i]
         sid = step.get("id", i + 1)
         t0 = time.perf_counter()
@@ -169,14 +192,34 @@ def replay_once(trace, tools, latency_scale, rep, verbose, session_mode="one-cal
             i += 1
             continue
 
+        # A model turn can call a session tool and a stateless tool in parallel (e.g. list_files
+        # in the code workspace and a web-fetch, combined traces). The stateless calls run beside
+        # the session, which starts at its first step; they are left out of the session's span.
+        if "group" in step and not side_calls:
+            members = [j for j in range(i, len(steps)) if steps[j].get("group") == step["group"]
+                       and steps[j]["type"] == "tool"]
+            in_session = [j for j in members if "session" in steps[j]]
+            if in_session and len(in_session) < len(members):
+                side = [steps[j] for j in members if "session" not in steps[j] and not steps[j].get("error")]
+                skip.update(j for j in members if "session" not in steps[j])
+                pool = concurrent.futures.ThreadPoolExecutor()
+                side_calls = [pool.submit(timed_call, tools, s) for s in side]
+                i = in_session[0]
+                continue
+
+        if "session" in step:
+            span = [j for j in session_span(steps, i) if j not in skip]
+            stray = [steps[j].get("id") for j in span if steps[j]["type"] == "tool" and "session" not in steps[j]]
+            if stray:
+                raise ValueError(f"tool calls without the session inside the session span: steps {stray}")
+
         if "session" in step and session_mode == "per-step":
-            span = session_span(steps, i)
             replay_session_per_step(rows, rep, [steps[j] for j in span], tools, latency_scale, log)
             i = span[-1] + 1
+            side_calls = collect_side_calls(rows, rep, side_calls, log)
             continue
 
         if "session" in step:
-            span = session_span(steps, i)
             span_steps = [steps[j] for j in span]
             url, defaults = tools[step["tool"]]
             out = call(url, session_event(defaults, span_steps, latency_scale))
@@ -193,6 +236,7 @@ def replay_once(trace, tools, latency_scale, rep, verbose, session_mode="one-cal
                 f"{len(span_steps) - n_tools} LLM waits in ONE invocation, cold={out.get('is_cold')}, "
                 f"llm-wait inside function={row['llm_wait_s']:.2f}s, diverged={row['diverged'] or 'none'}")
             i = span[-1] + 1
+            side_calls = collect_side_calls(rows, rep, side_calls, log)
             continue
 
         batch = [step]
@@ -220,11 +264,16 @@ def replay_once(trace, tools, latency_scale, rep, verbose, session_mode="one-cal
                 f"function={row['function_s']:.2f}s{par}{fed}")
         i += len(batch)
 
+    collect_side_calls(rows, rep, side_calls, log)
     total = time.perf_counter() - start
     llm = sum(r["wall_s"] for r in rows if r["type"] == "llm")
     tool = total - llm
-    print(f"rep {rep}: total {total:.2f}s | LLM (replayed) {llm:.2f}s | tools {tool:.2f}s ({tool / total:.0%})")
-    return rows, {"rep": rep, "total_s": total, "llm_s": llm, "tool_s": tool}
+    # Billed time: every invocation counts with its own duration, also when calls ran in parallel
+    # (tool_s is the time on the agent's critical path instead).
+    billed = sum(r.get("call_wall_s", r["wall_s"]) for r in rows if r["type"] in ("tool", "session"))
+    print(f"rep {rep}: total {total:.2f}s | LLM (replayed) {llm:.2f}s | tools {tool:.2f}s ({tool / total:.0%})"
+          f" | billed {billed:.2f}s")
+    return rows, {"rep": rep, "total_s": total, "llm_s": llm, "tool_s": tool, "billed_s": billed}
 
 
 def main():
