@@ -1,0 +1,91 @@
+{
+  "trace_id": "combined-tomli-r00",
+  "latency_scale": 1.0,
+  "session_mode": "one-call",
+  "pseudonet": null,
+  "runs": [
+    {
+      "rep": 0,
+      "total_s": 18.22102258601808,
+      "llm_s": 3.549315715994453,
+      "tool_s": 14.671706870023627,
+      "billed_s": 14.816110331012169
+    }
+  ],
+  "steps": [
+    {
+      "rep": 0,
+      "step": 1,
+      "type": "llm",
+      "wall_s": 1.889204612991307
+    },
+    {
+      "rep": 0,
+      "step": 3,
+      "type": "session",
+      "tool": "code-exec",
+      "group": null,
+      "wall_s": 14.663661185011733,
+      "is_cold": false,
+      "import_s": 6.9141387939453125e-06,
+      "function_s": 1.01922,
+      "measurement": {
+        "download_ms": 14.23,
+        "extract_ms": 85.82,
+        "archive_bytes": 11393986,
+        "repo_bytes": 769196,
+        "deps_bytes": 34119647,
+        "llm_wait_ms": 13571.73,
+        "peak_rss_function_kb": 60092,
+        "peak_rss_tools_kb": 53452
+      },
+      "session": "ws",
+      "steps": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "llm_wait_s": 13.571729999999999,
+      "diverged": []
+    },
+    {
+      "rep": 0,
+      "step": 2,
+      "type": "tool",
+      "tool": "web-fetch",
+      "group": 1,
+      "wall_s": 0.15244914600043558,
+      "is_cold": false,
+      "import_s": 6.9141387939453125e-06,
+      "function_s": 0.100621,
+      "measurement": {
+        "fetch_time": 1308.0,
+        "fetch_size": 129025,
+        "compute_time": 99313.0,
+        "markdown_length": 6123
+      },
+      "call_wall_s": 0.15244914600043558
+    },
+    {
+      "rep": 0,
+      "step": 21,
+      "type": "llm",
+      "wall_s": 1.6601111030031461
+    }
+  ]
+}
