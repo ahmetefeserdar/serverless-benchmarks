@@ -12,8 +12,14 @@ stored as snapshots and the trace is rewritten to reference them, so replays
 are reproducible. Restart the function (`sebs local start`) afterwards so the
 new snapshots get uploaded to storage.
 
+Combined mode (--code-exec <endpoints of 720.code-exec>): the model also gets the coding tools of
+720.code-exec (agentic/record_code_exec.py, one invocation per tool call with the workspace saved
+between calls), so one session can look things up on the web and then change code. The code steps
+are checked afterwards by replaying them in one call, as record_code_exec.py does.
+
 Usage:
   python3 record.py "<task>" <endpoints.json> <out_trace.json> [--mock]
+         [--code-exec <out_720.json>] [--max-turns N]
 """
 import concurrent.futures
 import datetime
@@ -60,15 +66,24 @@ def post_json(url, payload, headers=None, timeout=120):
         return json.load(resp)
 
 
+COMBINED_PROMPT = (
+    "You are a software engineering agent working in a Python repository. You can read web pages "
+    "with the web-fetch tool (Wikipedia URLs like https://en.wikipedia.org/wiki/Title) and act on the "
+    "repository only through the coding tools. Dependencies are not installed yet. Fix bugs in the "
+    "library code only: never edit the tests, and keep the change as small as possible. When all tests "
+    "pass, run the linter once, then reply with one sentence describing the fix.")
+
+
 class OpenAICompatibleLLM:
-    def __init__(self):
+    def __init__(self, tools=None):
+        self.tools = tools or TOOLS
         self.base_url = os.environ["LLM_BASE_URL"].rstrip("/")
         self.api_key = os.environ["LLM_API_KEY"]
         self.model = os.environ["LLM_MODEL"]
 
     def chat(self, messages):
         return post_json(f"{self.base_url}/chat/completions",
-                         {"model": self.model, "messages": messages, "tools": TOOLS},
+                         {"model": self.model, "messages": messages, "tools": self.tools},
                          headers={"Authorization": f"Bearer {self.api_key}"})
 
 
@@ -119,14 +134,30 @@ def freeze_pages(steps):
             step["args"] = args
 
 
-def record(task, endpoints_path, out_path, mock=False):
-    llm = MockLLM() if mock else OpenAICompatibleLLM()
+def record(task, endpoints_path, out_path, mock=False, code_exec_path=None, max_turns=MAX_TURNS):
     tools = load_deployment(endpoints_path)
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}, {"role": "user", "content": task}]
+    trace_id = os.path.splitext(os.path.basename(out_path))[0]
+    ws = rce = None
+    if code_exec_path:
+        import record_code_exec as rce
+        if mock:
+            raise SystemExit("--mock is not supported together with --code-exec")
+        ce = json.load(open(code_exec_path))
+        ce_url, ce_payload = ce["functions"][0]["url"], ce["inputs"][0]
+        repo = ce_payload["repo"]
+        ws = rce.Workspace(ce_url, ce_payload, trace_id)
+        llm = OpenAICompatibleLLM(TOOLS + rce.TOOLS)
+        system = COMBINED_PROMPT
+    else:
+        llm = MockLLM() if mock else OpenAICompatibleLLM()
+        system = SYSTEM_PROMPT
+    messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
     steps = []
     group = 0
+    answer = None
+    tests_passed = None
 
-    for _ in range(MAX_TURNS):
+    for _ in range(max_turns):
         t0 = time.perf_counter()
         response = llm.chat(messages)
         latency = time.perf_counter() - t0
@@ -137,40 +168,95 @@ def record(task, endpoints_path, out_path, mock=False):
         message = response["choices"][0]["message"]
         messages.append(message)
         calls = message.get("tool_calls") or []
+        turn = sum(s["type"] == "llm" for s in steps)
+        print(f"  turn {turn:2}: {latency:5.2f}s  "
+              + (", ".join(c["function"]["name"] for c in calls) or "answer"))
         if not calls:
+            answer = message.get("content")
             break
 
-        # Several tool calls in one LLM turn are issued in parallel, as agents do.
         group += 1
-        parsed = [(c["id"], c["function"]["name"], json.loads(c["function"]["arguments"])) for c in calls]
-        with concurrent.futures.ThreadPoolExecutor() as pool:
-            results = list(pool.map(lambda c: run_tool(tools, c[1], c[2]), parsed))
-        for (call_id, name, args), result in zip(parsed, results):
-            step = {"id": len(steps) + 1, "type": "tool", "tool": name, "args": args}
-            if "error" in result:
-                step["error"] = result["error"]
-                print(f"  tool error (returned to model): {name} {args} -> {result['error']}")
-            if len(parsed) > 1:
+        parsed = []
+        for c in calls:
+            try:
+                args = json.loads(c["function"]["arguments"] or "{}")
+            except json.JSONDecodeError:
+                args = {"_unparsed": c["function"]["arguments"]}
+            parsed.append((c["id"], c["function"]["name"], args))
+
+        def run(call):
+            _, name, args = call
+            if name == "web-fetch" or ws is None:
+                return run_tool(tools, name, args), None
+            return ws.call(name, args)
+
+        # Several tool calls in one LLM turn are issued in parallel, as agents do; in combined mode
+        # only if none of them changes the workspace (the workspace is passed from call to call).
+        read_only = ws is None or all(n == "web-fetch" or n in rce.READ_ONLY for _, n, _ in parsed)
+        parallel = len(parsed) > 1 and read_only
+        if parallel:
+            with concurrent.futures.ThreadPoolExecutor() as pool:
+                results = list(pool.map(run, parsed))
+        else:
+            results = [run(c) for c in parsed]
+
+        for (call_id, name, args), (result, wall) in zip(parsed, results):
+            if name == "web-fetch" or ws is None:
+                step = {"id": len(steps) + 1, "type": "tool", "tool": name, "args": args}
+                if "error" in result:
+                    step["error"] = result["error"]
+                    print(f"  tool error (returned to model): {name} {args} -> {result['error']}")
+                content = json.dumps(result)
+            else:
+                got, output = result.get("got", {}), result.get("output", "")
+                step = {"id": len(steps) + 1, "type": "tool", "tool": "code-exec", "session": "ws",
+                        "args": {"repo": repo, "op": name, **args}, "expect": rce.expect_from(name, got, output)}
+                if "error" in result:
+                    step["error"] = result["error"]
+                if name == "run_tests" and "error" not in result:
+                    tests_passed = got.get("exit_code") == 0
+                content = output
+                print(f"           {name:12} {wall:6.2f}s  {result.get('summary', '')[:80]}")
+            if parallel:
                 step["group"] = group
             steps.append(step)
-            messages.append({"role": "tool", "tool_call_id": call_id, "content": json.dumps(result)})
+            messages.append({"role": "tool", "tool_call_id": call_id, "content": content})
 
     freeze_pages(steps)
     trace = {
         "version": "0.1",
-        "trace_id": os.path.splitext(os.path.basename(out_path))[0],
+        "trace_id": trace_id,
         "task": task,
         "source": {"kind": "recorded" if not mock else "synthetic", "model": llm.model,
                    "agent": "minimal-loop", "recorded_at": datetime.date.today().isoformat()},
         "steps": steps,
     }
+    n_llm = sum(s["type"] == "llm" for s in steps)
+    if ws is not None:
+        code_steps = [s for s in steps if s["type"] == "llm" or s.get("tool") == "code-exec"]
+        bad, _ = rce.verify(ce_url, ce_payload, code_steps)
+        trace["source"]["tools"] = "710.web-fetch+720.code-exec"
+        trace["size"] = ce_payload.get("size")
+        trace["outcome"] = {"tests_pass_at_end": tests_passed, "finished": answer is not None,
+                            "llm_turns": n_llm, "tool_calls": len(steps) - n_llm,
+                            "web_fetch_calls": sum(s.get("tool") == "web-fetch" for s in steps),
+                            "replay_matches": not bad}
+        print(f"  code replay check: {'OK' if not bad else bad}; tests pass at end: {tests_passed}")
     json.dump(trace, open(out_path, "w"), indent=2)
     # Raw conversation for debugging only; not needed for replay.
     json.dump(messages, open(out_path.replace(".json", ".transcript.json"), "w"), indent=2)
-    n_llm = sum(s["type"] == "llm" for s in steps)
     print(f"wrote {out_path}: {len(steps)} steps ({n_llm} llm, {len(steps) - n_llm} tool)")
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if a != "--mock"]
-    record(args[0], args[1], args[2], mock="--mock" in sys.argv)
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("task")
+    ap.add_argument("endpoints")
+    ap.add_argument("out")
+    ap.add_argument("--mock", action="store_true")
+    ap.add_argument("--code-exec", metavar="ENDPOINTS")
+    ap.add_argument("--max-turns", type=int)
+    a = ap.parse_args()
+    record(a.task, a.endpoints, a.out, mock=a.mock, code_exec_path=a.code_exec,
+           max_turns=a.max_turns or (30 if a.code_exec else MAX_TURNS))
