@@ -1,0 +1,56 @@
+{
+  "functions": [
+    {
+      "benchmark": "730.browser",
+      "name": "sebs-ea3bfffc-730-python-3-11-x64-docker",
+      "url": "<function-url>",
+      "config": {
+        "architecture": "x64",
+        "memory": 2048,
+        "runtime": {
+          "language": "python",
+          "language-variant": "default",
+          "version": "3.11"
+        },
+        "timeout": 540
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "bucket": {
+        "bucket": "sebs-benchmarks-ea3bfffc",
+        "input": "730.browser-0-input"
+      },
+      "site": "form.tar.gz",
+      "actions": [
+        {
+          "op": "navigate",
+          "path": "index.html"
+        },
+        {
+          "op": "type",
+          "selector": "#name",
+          "text": "SeBS"
+        },
+        {
+          "op": "click",
+          "selector": "#greet"
+        },
+        {
+          "op": "wait_for",
+          "text": "Hello, SeBS!"
+        },
+        {
+          "op": "snapshot"
+        }
+      ],
+      "max_length": 5000,
+      "reuse_browser": false,
+      "size": "test",
+      "expect": [
+        "Hello, SeBS!"
+      ]
+    }
+  ]
+}

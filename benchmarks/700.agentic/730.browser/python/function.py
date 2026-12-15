@@ -7,23 +7,30 @@
 #
 # Pages are stored website snapshots, downloaded from object storage and served on localhost;
 # all other hosts are unreachable, so a replay never depends on the live web.
+#
+# Two inputs:
+# - "actions": a fixed list of actions (the hand-written tasks of input.py); stops at the
+#   first failing action.
+# - "trace": one recorded agent session (agentic/record_browser.py), replayed in ONE
+#   invocation with the browser open throughout. "llm" steps sleep latency_s * llm_scale
+#   while the tab stays open, as the function would wait for the model; "tool" steps run
+#   their action. A failed action is reported and the session goes on, because the recorded
+#   agent got the error back and continued.
 
-import functools
 import glob
-import hashlib
-import http.server
 import io
 import os
 import shutil
 import tarfile
 import tempfile
-import threading
 import time
 
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import sync_playwright
 
 from . import storage
+from .browser_actions import (ACTION_TIMEOUT_MS, LAUNCH_ARGS, VIEWPORT, SiteServer,
+                              output_fingerprint, run_action)
 client = storage.storage.get_instance()
 
 BROWSER_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'browser')
@@ -31,18 +38,6 @@ CHROME = (glob.glob(os.path.join(BROWSER_DIR, 'chromium_headless_shell-*', '*', 
 
 # Chromium and Playwright's Node.js driver load the bundled libraries (see package.sh).
 os.environ['LD_LIBRARY_PATH'] = os.path.join(BROWSER_DIR, 'lib') + ':' + os.environ.get('LD_LIBRARY_PATH', '')
-
-LAUNCH_ARGS = [
-    # The Chromium sandbox needs user namespaces, which function containers do not offer.
-    '--no-sandbox',
-    # /dev/shm is tiny in containers; Chromium uses /tmp instead.
-    '--disable-dev-shm-usage',
-    '--disable-gpu',
-    # Only localhost resolves: snapshots cannot load anything from the live web.
-    '--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1',
-]
-ACTION_TIMEOUT_MS = 15000
-VIEWPORT = {'width': 1280, 'height': 800}
 
 # Kept between warm invocations when the caller asks to reuse the browser.
 _playwright = None
@@ -65,37 +60,6 @@ def fontconfig_file():
 </fontconfig>
 """)
     return path
-
-
-class SiteServer:
-    """Serves an unpacked website snapshot on a free localhost port, counting requests."""
-
-    def __init__(self, directory):
-        self.requests = 0
-        self.bytes_sent = 0
-        server = self
-
-        class Handler(http.server.SimpleHTTPRequestHandler):
-            def log_message(self, *args):
-                pass
-
-            def send_head(self):
-                server.requests += 1
-                return super().send_head()
-
-            def copyfile(self, source, outputfile):
-                data = source.read()
-                server.bytes_sent += len(data)
-                outputfile.write(data)
-
-        self.httpd = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, directory=directory))
-        self.url = f'http://127.0.0.1:{self.httpd.server_address[1]}/'
-        self.thread = threading.Thread(target=self.httpd.serve_forever, daemon=True)
-        self.thread.start()
-
-    def close(self):
-        self.httpd.shutdown()
-        self.httpd.server_close()
 
 
 def process_tree_memory_kb():
@@ -142,7 +106,11 @@ def get_browser(reuse):
     driver_start = time.perf_counter() - begin
 
     begin = time.perf_counter()
-    env = dict(os.environ, FONTCONFIG_FILE=fontconfig_file(), HOME=tempfile.gettempdir())
+    env = dict(os.environ, HOME=tempfile.gettempdir())
+    # Code packages bundle Chromium and its fonts (package.sh); container images install both
+    # system-wide (Dockerfile.gcp), and Playwright then finds its own browser.
+    if os.path.isdir(os.path.join(BROWSER_DIR, 'fonts')):
+        env['FONTCONFIG_FILE'] = fontconfig_file()
     _browser = _playwright.chromium.launch(executable_path=CHROME, args=LAUNCH_ARGS, env=env)
     launch = time.perf_counter() - begin
     return _browser, True, driver_start, launch
@@ -160,46 +128,21 @@ def close_browser():
     _playwright, _browser = None, None
 
 
-def truncate(text, max_length):
-    if len(text) <= max_length:
-        return text
-    return text[:max_length] + f'\n\n<error>Content truncated: {len(text)} characters in total.</error>'
+def session_plan(event):
+    """-> (steps to run, whether to stop at the first failed action, llm wait scale).
 
-
-def run_action(page, base_url, action, max_length):
-    """Performs one agent action; returns the text the agent reads after it, if any."""
-    op = action['op']
-    if op == 'navigate':
-        page.goto(base_url + action.get('path', ''), wait_until='load')
-    elif op == 'click':
-        page.click(action['selector'])
-    elif op == 'type':
-        page.fill(action['selector'], action['text'])
-        if action.get('submit'):
-            page.press(action['selector'], 'Enter')
-    elif op == 'select':
-        page.select_option(action['selector'], action['value'])
-    elif op == 'press':
-        page.keyboard.press(action['key'])
-    elif op == 'wait_for':
-        page.get_by_text(action['text']).first.wait_for()
-    elif op == 'snapshot':
-        # What Playwright MCP returns to the model: the page's accessibility tree as text.
-        return truncate(page.locator('body').aria_snapshot(), max_length)
-    elif op == 'extract_text':
-        return truncate(page.inner_text(action.get('selector', 'body')), max_length)
-    elif op == 'screenshot':
-        image = page.screenshot(full_page=action.get('full_page', False))
-        return {'screenshot_bytes': len(image), 'screenshot_sha256': hashlib.sha256(image).hexdigest()}
-    else:
-        raise ValueError(f'Unknown action: {op}')
-    return None
+    Steps are ("llm", latency_s) or ("tool", action, expect)."""
+    if 'trace' in event:
+        plan = [('llm', s['latency_s']) if s['type'] == 'llm' else ('tool', s['args'], s.get('expect'))
+                for s in event['trace']]
+        return plan, False, float(event.get('llm_scale', 1.0))
+    return [('tool', a, None) for a in event['actions']], True, 0.0
 
 
 def handler(event):
     bucket = event['bucket']['bucket']
     site_key = os.path.join(event['bucket']['input'], event['site'])
-    actions = event['actions']
+    plan, stop_on_error, llm_scale = session_plan(event)
     max_length = event.get('max_length', 5000)
     reuse = event.get('reuse_browser', False)
 
@@ -229,11 +172,21 @@ def handler(event):
 
     steps, content, screenshots = [], '', []
     peak_memory_kb, peak_processes = 0, 0
-    actions_begin = time.perf_counter()
+    actions_time, llm_wait_time = 0.0, 0.0
     try:
-        for action in actions:
+        for entry in plan:
             begin = time.perf_counter()
-            step = {'op': action['op']}
+            if entry[0] == 'llm':
+                # The model is thinking; the tab stays open and the function stays billed.
+                time.sleep(entry[1] * llm_scale)
+                waited = time.perf_counter() - begin
+                llm_wait_time += waited
+                steps.append({'type': 'llm', 'time': waited * 1e6})
+                continue
+
+            _, action, expect = entry
+            step = {'type': 'tool', 'op': action['op']}
+            output = None
             try:
                 output = run_action(page, server.url, action, max_length)
                 step['ok'] = True
@@ -244,17 +197,20 @@ def handler(event):
                     screenshots.append(output)
                     step.update(output)
             except (PlaywrightError, KeyError, ValueError) as e:
-                # An agent would see the error and decide what to do; a replay stops here.
+                # An agent would see the error and decide what to do.
                 step['ok'] = False
                 step['error'] = str(e).splitlines()[0]
-            step['time'] = (time.perf_counter() - begin) * 1e6
+            elapsed = time.perf_counter() - begin
+            actions_time += elapsed
+            step['time'] = elapsed * 1e6
+            if expect is not None:
+                step['matches_recording'] = output_fingerprint(step['ok'], output) == expect
             memory_kb, processes = process_tree_memory_kb()
             peak_memory_kb = max(peak_memory_kb, memory_kb)
             peak_processes = max(peak_processes, processes)
             steps.append(step)
-            if not step['ok']:
+            if stop_on_error and not step['ok']:
                 break
-        actions_time = time.perf_counter() - actions_begin
         title, final_path = page.title(), page.url.replace(server.url, '/')
     finally:
         begin = time.perf_counter()
@@ -286,6 +242,7 @@ def handler(event):
             'browser_launch_time': launch_time * 1e6,
             'context_time': context_time * 1e6,
             'actions_time': actions_time * 1e6,
+            'llm_wait_time': llm_wait_time * 1e6,
             'close_time': close_time * 1e6,
             'total_time': total_time * 1e6,
             'browser_launched': launched,

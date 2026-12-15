@@ -1,0 +1,118 @@
+{
+  "functions": [
+    {
+      "benchmark": "730.browser",
+      "name": "sebs-ea3bfffc-730-python-3-11-x64-docker",
+      "url": "<function-url>",
+      "config": {
+        "architecture": "x64",
+        "memory": 2048,
+        "runtime": {
+          "language": "python",
+          "language-variant": "default",
+          "version": "3.11"
+        },
+        "timeout": 540
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "bucket": {
+        "bucket": "sebs-benchmarks-ea3bfffc",
+        "input": "730.browser-0-input"
+      },
+      "site": "shop.tar.gz",
+      "actions": [
+        {
+          "op": "navigate",
+          "path": "index.html"
+        },
+        {
+          "op": "wait_for",
+          "text": "2000 products"
+        },
+        {
+          "op": "type",
+          "selector": "#search",
+          "text": "headphones"
+        },
+        {
+          "op": "select",
+          "selector": "#sort",
+          "value": "price-asc"
+        },
+        {
+          "op": "click",
+          "selector": "#search-btn"
+        },
+        {
+          "op": "snapshot"
+        },
+        {
+          "op": "click",
+          "selector": "#results .product-card:first-child a.view"
+        },
+        {
+          "op": "type",
+          "selector": "#qty",
+          "text": "2"
+        },
+        {
+          "op": "click",
+          "selector": "#add-to-cart"
+        },
+        {
+          "op": "wait_for",
+          "text": "Added 2 to cart."
+        },
+        {
+          "op": "click",
+          "selector": "#cart-link"
+        },
+        {
+          "op": "click",
+          "selector": "#checkout"
+        },
+        {
+          "op": "type",
+          "selector": "#name",
+          "text": "Ada Lovelace"
+        },
+        {
+          "op": "type",
+          "selector": "#email",
+          "text": "ada@example.com"
+        },
+        {
+          "op": "type",
+          "selector": "#address",
+          "text": "Universitaetstrasse 6, 8092 Zurich"
+        },
+        {
+          "op": "click",
+          "selector": "#place-order"
+        },
+        {
+          "op": "wait_for",
+          "text": "Order confirmed"
+        },
+        {
+          "op": "snapshot"
+        },
+        {
+          "op": "screenshot",
+          "full_page": true
+        }
+      ],
+      "max_length": 5000,
+      "reuse_browser": false,
+      "size": "large",
+      "expect": [
+        "Order confirmed",
+        "2 \u00d7 Acme Smart Headphones",
+        "Total: CHF 79.72"
+      ]
+    }
+  ]
+}

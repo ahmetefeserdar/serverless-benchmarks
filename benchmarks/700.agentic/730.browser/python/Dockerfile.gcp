@@ -1,0 +1,44 @@
+# Function image of 730.browser for GCP's container deployment (SeBS system variant
+# `container`, Cloud Run). Same as dockerfiles/gcp/python/Dockerfile.function, plus Chromium:
+# the plain Python runtime has neither Chromium nor the ~20 system libraries it needs, and
+# package.sh's Debian 13 libraries do not exist in this Ubuntu 22.04 base image. Here
+# Playwright installs the headless shell of its pinned version with the system packages that
+# Ubuntu 22.04 needs for it (`--with-deps`), so function.py finds no bundled browser/ directory
+# and launches Playwright's own.
+ARG BASE_IMAGE
+FROM $BASE_IMAGE
+ARG VERSION
+ENV PYTHON_VERSION=${VERSION}
+ARG TARGET_ARCHITECTURE
+
+COPY . function/
+
+ENV PLATFORM_ARG=""
+
+USER root
+
+RUN pip install --no-cache-dir functions-framework==3.10.1 gunicorn==25.3.0 \
+    && pip cache purge
+
+RUN touch function/__init__.py \
+    && pip install --no-cache-dir ${PLATFORM_ARG} --target . \
+        -r function/requirements.txt \
+        function/ \
+    && pip cache purge
+
+# Playwright's installer is its bundled Node.js, which needs libatomic1 before `--with-deps`
+# can install anything; the base image does not ship it.
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libatomic1 \
+    && PYTHONPATH=/ python -m playwright install --with-deps --only-shell chromium \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN printf '%s\n' \
+    'from functions_framework import create_app' \
+    'app = create_app(target="handler", source="function/handler.py")' \
+    > /ff_app.py
+
+ENV PYTHONPATH="/"
+
+CMD ["sh", "-c", "exec gunicorn --bind :${PORT:-8080} --workers ${GUNICORN_WORKERS:-1} --threads ${GUNICORN_THREADS:-8} --timeout 0 ff_app:app"]

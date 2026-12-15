@@ -693,7 +693,7 @@ class Benchmark(LoggingBase):
             Language.JAVA: ["src"],
             Language.CPP: ["*.cpp", "*.hpp"],
         }
-        NON_LANG_FILES = ["*.sh", "*.json"]
+        NON_LANG_FILES = ["*.sh", "*.json", f"Dockerfile.{deployment}"]
         selected_files = FILES[language] + NON_LANG_FILES
         for file_type in selected_files:
             for f in glob.glob(os.path.join(directory, file_type)):
@@ -1485,6 +1485,17 @@ class Benchmark(LoggingBase):
                             f"({previous_version_image_name}) version build image available, "
                             "build may fail"
                         )
+
+            """
+                A benchmark can ship its own function image (e.g., with system packages
+                that a code package cannot carry) as <language>/Dockerfile.<deployment>.
+            """
+            benchmark_dockerfile = os.path.join(
+                self.benchmark_path, self.language_name, f"Dockerfile.{self._deployment_name}"
+            )
+            if os.path.exists(benchmark_dockerfile):
+                shutil.copy2(benchmark_dockerfile, os.path.join(self._output_dir, "Dockerfile"))
+                self.logging.info(f"Using the benchmark's own Dockerfile {benchmark_dockerfile}")
 
             """
                 Generate custom Dockerfile for C++ benchmarks

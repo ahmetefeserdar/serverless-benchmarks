@@ -10,7 +10,7 @@ When an AI agent needs a website that a plain HTTP download can't handle, like a
 
 This benchmark is that tool, packaged as a serverless function. Each invocation opens a stored website, performs a list of actions in order, and returns what the agent would read next. It also times every phase along the way: downloading the site, starting the browser, each action, and shutting down.
 
-There is no LLM inside the function. The action list comes from the input. Right now that's a hand-written task per size; later, it will come from traces recorded with a real model and replayed (see `agentic/TRACE_FORMAT.md`). The function doesn't care where the actions come from.
+There is no LLM inside the function. The action list comes from the input: either a hand-written task per size, or a session recorded with a real model and replayed in one invocation (see [Replaying a recorded session](#replaying-a-recorded-session)). The function doesn't care where the actions come from.
 
 ### Why this one is interesting for serverless
 
@@ -79,12 +79,20 @@ The names follow Playwright MCP's tools, so traces recorded from real agents map
 
 Each action waits up to 15 seconds for its element before failing.
 
+Recorded agents name elements the way the model sees them in the snapshot, instead of a CSS selector: `{"op": "click", "role": "button", "name": "Send"}`, with an optional `index` when several elements match (e.g. the "View" link of the third product). With `"snapshot": true` an action also returns the page's snapshot afterwards, as Playwright MCP does for every action.
+
+### Replaying a recorded session
+
+Instead of `actions`, the input can hold `trace`: one agent session recorded with `agentic/record_browser.py`, as a list of `{"type": "tool", "args": <action>, "expect": ...}` and `{"type": "llm", "latency_s": ...}` steps. The whole session runs in **one invocation with the browser open throughout** (`agentic/DECISIONS.md` D14). On an `llm` step the function sleeps `latency_s × llm_scale` while the tab stays open, because a real agent's function waits for the model there. A failing action is reported and the session continues, since the recorded agent got the error back. Every action is compared with the recording (`matches_recording`), and `llm_wait_time` reports the time spent waiting.
+
+The timeout is 540 s, so a session with several minutes of model waits fits in one invocation. `agentic/replay_browser_session.py` replays the recordings and reports the billed time; the experiment is described in `agentic/experiments/2026-12-10_browser-session.md`.
+
 ## Output
 
 The `result` part is what the agent would see:
 
 - `content`: the text from the last `snapshot` or `extract_text`, truncated to `max_length`
-- `steps`: one entry per action with `ok`, its duration (`time`, in microseconds), and an `error` if it failed
+- `steps`: one entry per action with `ok`, its duration (`time`, in microseconds), and an `error` if it failed; for a `trace` input also one entry per model wait (`"type": "llm"`)
 - `screenshots`, `title`, and `url` of the final page
 
 The `measurement` part is for us. All times are in microseconds, like in the other benchmarks:
@@ -95,7 +103,8 @@ The `measurement` part is for us. All times are in microseconds, like in the oth
 | `driver_start_time` | Starting Playwright's Node.js driver |
 | `browser_launch_time` | Launching Chromium (0 if a warm browser was reused) |
 | `context_time` | Opening a fresh tab with its own cookies and storage |
-| `actions_time` | All actions together |
+| `actions_time` | All actions together, without model waits |
+| `llm_wait_time` | Recorded model waits slept with the tab open (`trace` input only) |
 | `close_time` | Closing the tab, and the browser unless it's reused |
 | `total_time` | Everything above |
 | `fetch_time`, `compute_time` | Input vs. work, with the same meaning as in `710.web-fetch`, so `agentic/replay.py` can show both tools the same way |
@@ -140,3 +149,4 @@ The benchmark only needs object storage, so starting just `object` saves the mem
 - **Storage on macOS.** On Mac and Windows, SeBS gives function containers the storage address `localhost:<port>`, which doesn't work from inside a container (it works on Linux). Until that's fixed in SeBS, set `address` to the `external_address` value in `out_storage.json`. Then stop old function containers, because they keep the address they were created with.
 - **Local timings on a Mac are noisy.** The code is shared into containers through Docker Desktop's file sharing, which slows down loading Chromium, and memory pressure on a laptop makes it worse. Use a Linux machine or the cloud for numbers you want to report.
 - **AWS Lambda** won't accept a 475 MB zip, so it will need a container image deployment. The libraries are also built for Debian 13 (glibc 2.41), which is newer than what Lambda's Python runtimes provide.
+- **Google Cloud** runs this benchmark as a container (`--system-variant container`, `agentic/DECISIONS.md` D15), not as a code package: `python/Dockerfile.gcp` installs Chromium into SeBS's GCP Python image (`playwright install --with-deps`, after `libatomic1` so Playwright's Node driver can start). `package.sh` is not used there. Without a bundled `browser/` directory the function launches Playwright's own Chromium. Experiment: `agentic/experiments/2026-12-10_browser-session.md` (Jan Staszewicz, 2026-12-11).

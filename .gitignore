@@ -117,6 +117,10 @@ celerybeat.pid
 # Environments
 .env
 .venv
+
+# GCP service-account keys downloaded from the console (project id + key id).
+# SeBS reads GOOGLE_APPLICATION_CREDENTIALS, which points outside this repo.
+configs/project-*.json
 env/
 venv/
 ENV/
