@@ -1,16 +1,17 @@
 % Jan (slide drafted from agentic/experiments/2026-12-10_browser-session.md)
-\begin{frame}{Browser: keep the browser open (730.browser)}
+\begin{frame}{Browser: per-action bills less (730.browser)}
   \begin{columns}[T]
     \column{0.52\textwidth}
     \begin{itemize}\small
       \item 9 Muse recordings, all tasks done: contact form, Wikipedia look-up, shop with 2\,000 products.
-      \item One invocation per session, Chromium and the tab stay open (D14); on GCP as a Cloud Run
+      \item Measured as one invocation, tab kept open (D14); on GCP as a Cloud Run
             container with Chromium (D15).
-      \item The function waits for the model \textbf{67--93\%} of the bill.
-      \item Splitting per action would relaunch the browser: \textbf{0.9--1.5\,s} per action
+      \item Waiting for the model is \textbf{67--93\%} of that bill.
+      \item A new browser per action costs \textbf{0.9--1.5\,s}
             $\to$ break-even \textbf{0.6--1.4\,s} per model turn.
-      \item Muse turns are longer in every recording $\to$ \textbf{keeping the browser open wins}:
-            the opposite of code-exec, because a tab is expensive state to rebuild.
+      \item Muse turns are longer in every recording $\to$ \textbf{per-action bills less},
+            same direction as code-exec. The tab stays open because the cart and form
+            live in the page, not because that bill is smaller.
     \end{itemize}
     \column{0.46\textwidth}
     {\footnotesize\setlength{\tabcolsep}{3pt}
@@ -25,7 +26,8 @@
     \end{tabular}}
 
     \vspace{0.6em}
-    {\scriptsize Break-even is a lower bound: it leaves out restoring the cart or form.
-    Shop replays do not always reproduce the page text (GCP 0/3), timing still consistent.}
+    {\scriptsize Estimate only: restoring the cart or form would raise the break-even.
+    It would still have to pass the Muse turns before keep-open bills less.
+    Shop replays do not always reproduce the page text (GCP 0/3); timing still consistent.}
   \end{columns}
 \end{frame}
