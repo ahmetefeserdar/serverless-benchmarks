@@ -10,5 +10,45 @@
     \item \textbf{\texttt{sebs benchmark deploy}}: deploy a function without invoking it,
           \texttt{--enforce-cold-start}; local backend and GCP.
   \end{itemize}
-  \todo{architecture diagram}
+\end{frame}
+
+% Ivan
+\begin{frame}{Architecture: record once, replay many times}
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+      font=\footnotesize, >={Stealth[length=2mm]},
+      box/.style={draw, rounded corners=2pt, align=center, inner sep=4pt, minimum height=9mm},
+      fn/.style={box, fill=blue!8, minimum width=24mm, minimum height=7mm},
+      grp/.style={draw, dashed, rounded corners=4pt, inner sep=6pt}]
+    % record (left column)
+    \node[box, fill=orange!12] (llm) {LLM API\\Muse Spark / Ember};
+    \node[box, below=7mm of llm] (harness) {agent harness\\ReAct loop, plan-and-execute,\\Claude Code};
+    \draw[<->] (llm) -- (harness);
+    \node[grp, fit=(llm)(harness), label={above:\textbf{1.\ record once (live model)}}] (rec) {};
+    % trace (middle column, top)
+    \node[box, fill=green!10, right=14mm of harness] (trace) {\textbf{trace} (JSON, ATIF-compatible)\\model turns: latency, tokens\\tool calls: arguments, results};
+    \draw[->, thick] (harness) -- (trace);
+    % replay (right column)
+    \node[box, fill=green!10, right=14mm of trace] (replay) {\textbf{replayer}\\model turn $\to$ timed wait\\tool call $\to$ real invocation};
+    \node[box, above=7mm of replay] (modes) {one call per session\\vs one call per tool call};
+    \node[box, fill=yellow!15, below=7mm of replay] (metric) {billed time, end to end,\\cold starts $\to$ break-even};
+    \draw[->] (modes) -- (replay);
+    \draw[->] (replay) -- (metric);
+    \node[grp, fit=(modes)(replay)(metric), label={above:\textbf{2.\ replay many times (no model)}}] (rep) {};
+    \draw[->, thick] (trace) -- (replay);
+    % functions (middle column, below)
+    \node[fn, below=16mm of trace, xshift=-13mm] (f710) {\texttt{710.web-fetch}};
+    \node[fn, right=2mm of f710] (f720) {\texttt{720.code-exec}};
+    \node[fn, below=2mm of f710] (f730) {\texttt{730.browser}};
+    \node[fn, right=2mm of f730] (f740) {\texttt{740.pipeline}};
+    \node[grp, fit=(f710)(f740), label={[font=\footnotesize, align=center]above:\textbf{SeBS functions}\\{\scriptsize local (Docker) \textbar\ GCP Cloud Functions gen2}}] (fns) {};
+    \draw[->] (harness.south) |- node[pos=0.75, below, font=\scriptsize] {tool calls} (fns.west);
+    \draw[->] (rep.south) |- node[pos=0.75, below, font=\scriptsize] {invocations} (fns.east);
+    % state
+    \node[box, fill=gray!10, anchor=north east, font=\scriptsize, minimum height=7mm] (store) at ([xshift=-1mm, yshift=-6mm]fns.south) {object storage\\workspaces, page snapshots};
+    \node[box, fill=gray!10, anchor=north west, font=\scriptsize, minimum height=7mm] (pnet) at ([xshift=1mm, yshift=-6mm]fns.south) {pseudo-internet\\pages + injected delay};
+    \draw[<->] (store.north) -- (store.north |- fns.south);
+    \draw[<->] (pnet.north) -- (pnet.north |- fns.south);
+  \end{tikzpicture}}
 \end{frame}
