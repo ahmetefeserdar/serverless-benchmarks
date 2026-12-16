@@ -54,6 +54,10 @@ TOOLS = [
     },
 ]
 
+PLAN_EXECUTE_NOTE = (" This harness gives you ONE round of tool use: request every page you will "
+                     "need in your first reply, all at once. After the results arrive you must answer "
+                     "without further tool calls.")
+
 SYSTEM_PROMPT = ("You are a research assistant. Never answer from memory: always read the relevant "
                  "Wikipedia pages with the web-fetch tool first (URLs like https://en.wikipedia.org/wiki/Title), "
                  "read further with start_index if a page is truncated and you need more, then answer concisely.")
@@ -83,8 +87,15 @@ class OpenAICompatibleLLM:
 
     def chat(self, messages):
         return post_json(f"{self.base_url}/chat/completions",
-                         {"model": self.model, "messages": messages, "tools": self.tools},
+                         self.payload(messages),
                          headers={"Authorization": f"Bearer {self.api_key}"})
+
+
+    def payload(self, messages):
+        body = {"model": self.model, "messages": messages}
+        if self.tools:  # plan-execute switches tools off for its final turn
+            body["tools"] = self.tools
+        return body
 
 
 class MockLLM:
@@ -134,7 +145,8 @@ def freeze_pages(steps):
             step["args"] = args
 
 
-def record(task, endpoints_path, out_path, mock=False, code_exec_path=None, max_turns=MAX_TURNS, model=None):
+def record(task, endpoints_path, out_path, mock=False, code_exec_path=None, max_turns=MAX_TURNS, model=None,
+           harness="react"):
     tools = load_deployment(endpoints_path)
     trace_id = os.path.splitext(os.path.basename(out_path))[0]
     ws = rce = None
@@ -151,6 +163,10 @@ def record(task, endpoints_path, out_path, mock=False, code_exec_path=None, max_
     else:
         llm = MockLLM() if mock else OpenAICompatibleLLM(model=model)
         system = SYSTEM_PROMPT
+        if harness == "plan-execute":
+            system = SYSTEM_PROMPT + PLAN_EXECUTE_NOTE
+    if harness == "plan-execute" and code_exec_path:
+        raise SystemExit("--harness plan-execute is only implemented for web-fetch sessions")
     messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
     steps = []
     group = 0
@@ -173,6 +189,10 @@ def record(task, endpoints_path, out_path, mock=False, code_exec_path=None, max_
               + (", ".join(c["function"]["name"] for c in calls) or "answer"))
         if not calls:
             answer = message.get("content")
+            break
+        if harness == "plan-execute" and group == 1:
+            # tools are off after the one planned round; a tool call here breaks the protocol
+            print("  plan-execute: tool call after the planned round, stopping")
             break
 
         group += 1
@@ -221,6 +241,8 @@ def record(task, endpoints_path, out_path, mock=False, code_exec_path=None, max_
                 step["group"] = group
             steps.append(step)
             messages.append({"role": "tool", "tool_call_id": call_id, "content": content})
+        if harness == "plan-execute":
+            llm.tools = None  # final turn: the model must answer from what it fetched
 
     freeze_pages(steps)
     trace = {
@@ -228,7 +250,7 @@ def record(task, endpoints_path, out_path, mock=False, code_exec_path=None, max_
         "trace_id": trace_id,
         "task": task,
         "source": {"kind": "recorded" if not mock else "synthetic", "model": llm.model,
-                   "agent": "minimal-loop", "recorded_at": datetime.date.today().isoformat()},
+                   "agent": "minimal-loop" if harness == "react" else "plan-execute", "recorded_at": datetime.date.today().isoformat()},
         "steps": steps,
     }
     n_llm = sum(s["type"] == "llm" for s in steps)
@@ -258,6 +280,10 @@ if __name__ == "__main__":
     ap.add_argument("--code-exec", metavar="ENDPOINTS")
     ap.add_argument("--max-turns", type=int)
     ap.add_argument("--model", help="model name sent to the API (default: $LLM_MODEL)")
+    ap.add_argument("--harness", choices=["react", "plan-execute"], default="react",
+                    help="react: minimal loop, tools every turn (default); plan-execute: one round of "
+                         "tool calls requested up front, then an answer with tools off")
     a = ap.parse_args()
     record(a.task, a.endpoints, a.out, mock=a.mock, code_exec_path=a.code_exec,
-           max_turns=a.max_turns or (30 if a.code_exec else MAX_TURNS), model=a.model)
+           max_turns=a.max_turns or (30 if a.code_exec else MAX_TURNS), model=a.model,
+           harness=a.harness)
