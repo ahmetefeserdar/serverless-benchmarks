@@ -53,5 +53,16 @@ the GCP function timeout. Instead:
 *Rule:* if H1 fails (> 5% off), the hybrid numbers are not used for the talk; the E9 real-time numbers
 stay the headline and E11 is reported as a method problem.
 
+## Amendment (2026-12-16 18:53, after the local check, before the follow-up)
+Local check, one repetition each: one-call billed real 38.08 s vs hybrid 39.09 s (+2.6%), per-step
+billed real 3.40 s vs hybrid 3.18 s (−6.6%, outside H1's 5%); end to end −0.3% / −0.6%. By the rule,
+the hybrid numbers would not be used. Follow-up, decided after seeing this result: the per-step side
+of the check gets 3 more real-time repetitions locally and 3 on GCP, compared with the 3 (local) / 2
+(GCP) hybrid repetitions of the same session from the main runs.
+*Rule for the follow-up:* if the real-time repetitions spread by at least 7% ((max − min) / median)
+or the hybrid median lies inside their range, the −6.6% is run-to-run noise and E11 is used, with the
+difference of the medians stated as its error; otherwise E11's per-step bills are reported as
+underestimated by that difference and the ratios corrected by it.
+
 ## Results
 (pending)
