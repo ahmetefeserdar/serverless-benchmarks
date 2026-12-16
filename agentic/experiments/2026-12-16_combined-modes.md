@@ -1,6 +1,6 @@
 # E9: one-call vs per-step on combined agent sessions (2026-12-16)
 
-**Status:** planned. Local hypotheses below were written after a one-run local check of `r01`
+**Status:** done (2026-12-16). Local hypotheses were written after a one-run local check of `r01`
 (2026-12-15, setup validation, numbers below) and before the full runs. GCP hypotheses are locked
 after the local results and before any GCP run.
 
@@ -71,5 +71,41 @@ overhead is ~3–5 s; one-call carries the 15–27 s of model waits.
 pays on GCP, by N×, at an end-to-end cost of M%". If per-step is not cheaper, the slide shows the
 crossover and we explain it with the per-call overhead (E5, Elif's E7).
 
-## Results: GCP
-*(to be filled)*
+## Results: GCP (2026-12-16 12:20–12:42 CET, plugged in, 36 replays)
+Setup problems before the run (fixed, not part of the data): the tomli workspace archive was not in
+Cloud Storage (earlier GCP runs had uploaded only the `large` inputs) → `720.code-exec` redeployed with
+`--update-storage`; a one-run check of `r01` (per-step, scale 0) then passed. Raw outputs in the
+git-ignored `private/`; committed copy without addresses and project id: `data/2026-12-16_combined-modes/gcp/`.
+Both functions deleted after the run.
+
+| session | turns | waits | one-call billed | per-step billed | ratio | per-step end to end | break-even per turn |
+|---|---|---|---|---|---|---|---|
+| r00 | 9 | 15.2 s | 21.08 s | 12.78 s | 1.65× | +30.8% | 0.77 s |
+| r01 | 8 | 21.3 s | 27.22 s | 13.99 s | 1.94× | +28.7% | 1.01 s |
+| r02 | 8 | 16.2 s | 21.89 s | 13.43 s | 1.63× | +34.2% | 0.97 s |
+| r03 | 9 | 18.3 s | 24.00 s | 12.88 s | 1.86× | +28.6% | 0.80 s |
+| r04 | 11 | 27.1 s | 32.96 s | 17.09 s | 1.93× | +33.6% | 1.02 s |
+| r05 | 10 | 22.1 s | 28.03 s | 15.09 s | 1.86× | +31.0% | 0.92 s |
+
+No replay diverged. One cold call in 36 replays (first call of `r00` per-step, repetition 2).
+
+**Where per-step's overhead comes from** (medians over the 18 per-step replays, 12 code calls + 1 web-fetch):
+sum of call durations 14.09 s, of which 10.57 s inside the functions; workspace restore (download +
+extract) **4.61 s ≈ 0.38 s per call**, saves 1.00 s; the remaining 3.5 s is round trips and platform time
+(~0.27 s per call). One-call's session invocation spends only 4.68 s in the function besides its model waits.
+The ~0.4 s per hand-off matches Elif's E7 (storage hand-off of a 0.2–0.4 MB state on GCP: ~0.42 s).
+
+## Verdict: GCP
+- **H4 right.** 36 of 36 replays match the recordings.
+- **H5 wrong, direction right.** Per-step bills **1.6–1.9×** less in every session (predicted 2–4×). The
+  tool work on GCP was heavier than assumed (`install_deps` 5 s instead of 0.6 s locally) and per-step pays
+  ~0.65 s per call (restore + round trip), about twice E5's estimate, over 12–18 calls.
+- **H6 wrong.** Break-even **0.77–1.02 s per turn** (predicted 0.2–0.6 s). Still below the sessions' real
+  model turns (median 1.7 s), so per-step stays cheaper, but with less margin than in E5 (0.72 s/turn).
+- **H7 wrong.** Per-step is **29–34% slower** end to end (predicted 10–25%): every call adds ~0.65 s to the
+  agent's critical path.
+- **H8 right.** One cold call in 18 per-step replays.
+- **Rule outcome:** H5's direction held, so the integration slide says: *on a real multi-tool session,
+  splitting still pays on GCP, by 1.6–1.9×, at an end-to-end cost of ~30%*. The margin shrinks with fast
+  model turns and many tool calls per turn; the per-call price is mostly the workspace hand-off (E7).
+- Locally the same sessions gave 8–12× and +4%: the platform's per-call overhead decides.
