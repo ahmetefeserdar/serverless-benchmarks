@@ -13,14 +13,14 @@
     \begin{itemize}
       \item 3 harnesses: minimal loop, Claude Code + our tools (MCP), Claude Code own tools
     \end{itemize}
-    {\footnotesize\setlength{\tabcolsep}{3pt}
+    {\footnotesize\setlength{\tabcolsep}{2.5pt}
     \begin{tabular}{lccc}
       \toprule
-      sessions & turns & tools & wait/turn \\
+      task, harness & turns & tools & wait/turn \\
       \midrule
-      easy, 1 bug (12)     & 6--13  & 7--15  & 1.1--2.0\,s \\
-      hard, minimal (3)    & 28--40 & 37--45 & 5.2--7.5\,s \\
-      hard, Claude Code (2) & 29--34 & 27--37 & 2.2--2.4\,s \\
+      easy (tomli, click), all     & 6--13  & 7--15  & 1.1--2.0\,s \\
+      click hard, minimal loop     & 28--40 & 37--45 & 5.2--7.5\,s \\
+      click hard, Claude Code      & 29--34 & 27--37 & 2.2--2.4\,s \\
       \bottomrule
     \end{tabular}}
     {\small

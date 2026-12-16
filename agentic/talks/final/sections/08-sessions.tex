@@ -1,22 +1,22 @@
 % Ahmet
 \begin{frame}{Real coding sessions on GCP (720.code-exec)}
   \begin{columns}[T]
-    \column{0.55\textwidth}
+    \column{0.56\textwidth}
     \small Billed time, one call per session $\div$ one call per tool call:\\[0.4em]
-    {\footnotesize\setlength{\tabcolsep}{3pt}
+    {\footnotesize\setlength{\tabcolsep}{2.5pt}
     \begin{tabular}{lccc}
       \toprule
-      sessions & wait/turn & local & GCP \\
+      task, harness & wait/turn & local & GCP \\
       \midrule
-      tomli (3)              & 1.7--1.8\,s & 3.3--5.2$\times$ & 2.1--2.6$\times$ \\
-      click easy (9)         & 1.1--2.0\,s & 3.0--4.6$\times$ & 1.8--2.3$\times$ \\
-      hard, Claude Code (2)  & 2.2--2.4\,s & 8.2--15$\times$  & 3.5--5.4$\times$ \\
-      hard, minimal (3)      & 5.2--7.5\,s & 33--47$\times$   & 12--17$\times$ \\
+      tomli, all                & 1.7--1.8\,s & 3.3--5.2$\times$ & 2.1--2.6$\times$ \\
+      click easy, all           & 1.1--2.0\,s & 3.0--4.6$\times$ & 1.8--2.3$\times$ \\
+      click hard, minimal loop  & 5.2--7.5\,s & 33--47$\times$   & 12--17$\times$ \\
+      click hard, Claude Code   & 2.2--2.4\,s & 8.2--15$\times$  & 3.5--5.4$\times$ \\
       \bottomrule
     \end{tabular}}\\[0.6em]
     \small Break-even on GCP: \textbf{0.23--0.66\,s} per turn (1.6--10\,s per session);
     every recorded session is far above it.
-    \column{0.42\textwidth}
+    \column{0.41\textwidth}
     \small
     \begin{itemize}
       \item \textbf{reply vs step}: within $\sim$10\%; loading the repo in a warm container
