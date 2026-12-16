@@ -75,11 +75,11 @@ COMBINED_PROMPT = (
 
 
 class OpenAICompatibleLLM:
-    def __init__(self, tools=None):
+    def __init__(self, tools=None, model=None):
         self.tools = tools or TOOLS
         self.base_url = os.environ["LLM_BASE_URL"].rstrip("/")
         self.api_key = os.environ["LLM_API_KEY"]
-        self.model = os.environ["LLM_MODEL"]
+        self.model = model or os.environ["LLM_MODEL"]
 
     def chat(self, messages):
         return post_json(f"{self.base_url}/chat/completions",
@@ -134,7 +134,7 @@ def freeze_pages(steps):
             step["args"] = args
 
 
-def record(task, endpoints_path, out_path, mock=False, code_exec_path=None, max_turns=MAX_TURNS):
+def record(task, endpoints_path, out_path, mock=False, code_exec_path=None, max_turns=MAX_TURNS, model=None):
     tools = load_deployment(endpoints_path)
     trace_id = os.path.splitext(os.path.basename(out_path))[0]
     ws = rce = None
@@ -146,10 +146,10 @@ def record(task, endpoints_path, out_path, mock=False, code_exec_path=None, max_
         ce_url, ce_payload = ce["functions"][0]["url"], ce["inputs"][0]
         repo = ce_payload["repo"]
         ws = rce.Workspace(ce_url, ce_payload, trace_id)
-        llm = OpenAICompatibleLLM(TOOLS + rce.TOOLS)
+        llm = OpenAICompatibleLLM(TOOLS + rce.TOOLS, model=model)
         system = COMBINED_PROMPT
     else:
-        llm = MockLLM() if mock else OpenAICompatibleLLM()
+        llm = MockLLM() if mock else OpenAICompatibleLLM(model=model)
         system = SYSTEM_PROMPT
     messages = [{"role": "system", "content": system}, {"role": "user", "content": task}]
     steps = []
@@ -257,6 +257,7 @@ if __name__ == "__main__":
     ap.add_argument("--mock", action="store_true")
     ap.add_argument("--code-exec", metavar="ENDPOINTS")
     ap.add_argument("--max-turns", type=int)
+    ap.add_argument("--model", help="model name sent to the API (default: $LLM_MODEL)")
     a = ap.parse_args()
     record(a.task, a.endpoints, a.out, mock=a.mock, code_exec_path=a.code_exec,
-           max_turns=a.max_turns or (30 if a.code_exec else MAX_TURNS))
+           max_turns=a.max_turns or (30 if a.code_exec else MAX_TURNS), model=a.model)
