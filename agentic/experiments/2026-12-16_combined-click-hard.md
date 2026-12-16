@@ -41,5 +41,13 @@ for Copik's core question (cost of one invocation per tool call vs one per sessi
 failure rate. If the model is switched off before 5 runs, the completed runs are kept and the count is
 stated.
 
+## Amendment (2026-12-16 16:10, before r06–r08)
+Three more Spark sessions (r06–r08) were added after r00–r04 and E12b (Ember, 2.0 s per turn vs Spark
+8.5 s) had been seen. Reason: Spark's median per turn is above Ahmet's on the same task on 12-08
+(5.2–7.5 s), possibly from load on the model's last day; more Spark samples are only possible before
+17:00. No new hypotheses; H1–H4 are judged on all runs, and the decision to add runs is stated.
+To finish before the cutoff, r06 and r07 run at the same time (r05 may still be running); start
+times are logged, so overlapping and non-overlapping sessions can be compared.
+
 ## Results
 (pending)
