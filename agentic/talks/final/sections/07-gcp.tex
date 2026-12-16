@@ -1,6 +1,6 @@
 % Ivan
 \begin{frame}{On GCP: two regimes (E4, E5)}
-  \begin{tabular}{lcc}
+  {\small\begin{tabular}{lcc}
     \toprule
     & per-step cheaper at real waits & break-even per model turn \\
     \midrule
@@ -8,11 +8,10 @@
     GCP, stable deployment (E5)   & 2.0$\times$  & 0.72\,s \\
     GCP, instances churn (E4)     & 1.4$\times$  & 2.44\,s \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}}
   \vspace{0.6em}
   \begin{itemize}
     \item A call on a new instance loses the cached dependencies in \texttt{/tmp}: +3--4\,s.
     \item Real Muse turns take 1--7\,s: per-step wins except with churn and fast turns.
   \end{itemize}
-  \todo{figure: E5 sweep with E4 point}
 \end{frame}

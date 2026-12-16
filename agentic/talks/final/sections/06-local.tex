@@ -1,9 +1,9 @@
 % Ivan
-\begin{frame}{Mechanism, locally (E3)}
-  \begin{itemize}
-    \item One-call is billed for every second the model thinks; per-step is flat.
-    \item Real model waits: per-step bills \textbf{7.6$\times$} less, 1\% slower end to end.
-    \item Break-even: \textbf{0.07\,s} of model wait per turn.
-  \end{itemize}
-  \todo{figure: billed time vs model wait, both modes}
+\begin{frame}{The mechanism: who pays for the model's thinking}
+  \centering
+  \includegraphics[width=\textwidth]{breakeven.png}
+
+  \small One call per session is billed for every second the model thinks; one call per tool call
+  pays a fixed price per call instead (workspace hand-off, round trip). The lines cross at the
+  break-even: \textbf{0.07\,s} per model turn locally, \textbf{0.72\,s} on GCP.
 \end{frame}

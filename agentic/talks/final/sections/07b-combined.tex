@@ -1,0 +1,10 @@
+% Ivan
+\begin{frame}{A real multi-tool agent: look up docs, then fix code (E8, E9)}
+  \centering
+  \includegraphics[width=\textwidth]{combined.png}
+
+  \small 6 recorded Muse sessions (web-fetch + code-exec on tomli), all fixed the bug.
+  Per tool call is cheaper in every session: \textbf{8--12$\times$ locally, 1.6--1.9$\times$ on GCP},
+  at \textbf{+4\%} vs \textbf{+30\%} end-to-end time. On GCP each call pays $\sim$0.4\,s of workspace
+  hand-off (matches E7) and $\sim$0.3\,s of round trip.
+\end{frame}
