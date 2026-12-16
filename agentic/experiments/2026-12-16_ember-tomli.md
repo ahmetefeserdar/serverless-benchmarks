@@ -1,6 +1,7 @@
 # E12: same task, another model, combined tomli sessions with Muse Ember (2026-12-16)
 
-**Status:** planned. Hypotheses committed before any run.
+**Status:** recorded 2026-12-16 15:44–16:08 (tomli r00–r05, click hard r01–r03, all completed).
+Hypotheses committed before any run (31cd780e; E12b 26aa72cb). Replays: E11.
 
 ## Question
 At the midterm Copik suggested trying the newer Muse model as well ("slightly pricier, possibly
@@ -49,4 +50,31 @@ workspace key). Traces: `agentic/traces/combined-click-hard-ember-rNN.json`.
 moving the wait little on both tasks.
 
 ## Results
-(pending)
+| task | model | sessions fixed | turns | tool calls | web-fetch | median per turn | model time per session | input tokens |
+|---|---|---|---|---|---|---|---|---|
+| tomli | Ember r00–r05 | 6/6 | 8–10 | 10–12 | 1 | **1.41 s** (p95 2.95) | 11.9–25.3 s | 108k–121k |
+| tomli | Spark (E8, r00–r05) | 6/6 | 9–12 | 11–17 | 1 | 1.61 s (p95 5.48) | 17.1–28.6 s | |
+| click hard | Ember r01–r03 | 3/3 | 17–29 | 20–38 | 1–5 | **2.02 s** (p95 6.92) | 37.3–85.2 s | 317k–1.27M |
+| click hard | Spark (E10, r00–r08) | 9/9 | 20–44 | 24–50 | 2–7 | 7.96 s (p95 34.9) | 179–784 s | 454k–1.88M |
+
+All code replay checks match. Ember tokens: 2.83M in, 42k out (price on the shared key not known).
+Deviation: the plan said the tomli sessions run on their own `720.code-exec` container; SeBS reused the
+one local container for both repositories (the input selects the repository), so E12 and E10 sessions
+shared it at the same time, each with its own workspace key. Laptop on battery (see E10).
+
+## Verdict
+- **H0 right.** Ember takes the `tools` parameter and returns (parallel) tool calls.
+- **H1 right.** 6 of 6 tomli sessions read the page and fixed the bug.
+- **H2 right.** 8–10 turns, 10–12 tool calls, 1 web-fetch each.
+- **H3 wrong.** Ember is not slower: 1.41 s per turn vs Spark's 1.61 s on the same sessions' pooled
+  turns (−12%). *Rule:* below 30%, so on tomli the model moved the per-turn wait little.
+- **H4 right.** 3 of 3 click hard sessions fixed both bugs, in fewer turns than Spark (17–29 vs 20–44).
+- **H5 wrong.** Ember 2.02 s per turn vs Spark 7.96 s: 3.9× faster, far outside ±30%. *Rule:* the model
+  is listed as a factor. Ember's wait barely grows from the small to the large repository (1.41 → 2.02 s),
+  Spark's grows 4.9× (1.61 → 7.96 s), so the gap only shows on long sessions. Model time per session:
+  Ember 37–85 s vs Spark 179–784 s.
+- **Confounder.** Spark ran on its last day (see E10: slower than on 12-08); the Ember and Spark
+  sessions overlapped in time, so both saw the same laptop and network.
+- **Meaning for the break-even.** Ember's 2.0 s per turn is above the GCP stable break-even (0.72 s per
+  turn) and below the instance-churn one (2.44 s): with Ember, per-step stays cheaper on a stable
+  deployment, but under churn the choice can flip. To be checked with replays (E11).

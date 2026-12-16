@@ -1,0 +1,36 @@
+{
+  "version": "0.1",
+  "trace_id": "harness-plan-history-r04",
+  "task": "Summarise the history of cloud computing in three sentences. Use Wikipedia.",
+  "source": {
+    "kind": "recorded",
+    "model": "muse-spark-1.3-contributor",
+    "agent": "plan-execute",
+    "recorded_at": "2026-12-16"
+  },
+  "steps": [
+    {
+      "id": 1,
+      "type": "llm",
+      "latency_s": 5.664,
+      "input_tokens": 687,
+      "output_tokens": 514
+    },
+    {
+      "id": 2,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "max_length": 8000,
+        "page": "Cloud_computing"
+      }
+    },
+    {
+      "id": 3,
+      "type": "llm",
+      "latency_s": 6.759,
+      "input_tokens": 2858,
+      "output_tokens": 702
+    }
+  ]
+}

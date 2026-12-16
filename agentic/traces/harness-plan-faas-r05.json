@@ -1,0 +1,45 @@
+{
+  "version": "0.1",
+  "trace_id": "harness-plan-faas-r05",
+  "task": "What is function as a service, and which cloud providers offer it? Use Wikipedia.",
+  "source": {
+    "kind": "recorded",
+    "model": "muse-spark-1.3-contributor",
+    "agent": "plan-execute",
+    "recorded_at": "2026-12-16"
+  },
+  "steps": [
+    {
+      "id": 1,
+      "type": "llm",
+      "latency_s": 6.334,
+      "input_tokens": 689,
+      "output_tokens": 628
+    },
+    {
+      "id": 2,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "Function_as_a_service"
+      },
+      "group": 1
+    },
+    {
+      "id": 3,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "Serverless_computing"
+      },
+      "group": 1
+    },
+    {
+      "id": 4,
+      "type": "llm",
+      "latency_s": 8.128,
+      "input_tokens": 2714,
+      "output_tokens": 749
+    }
+  ]
+}

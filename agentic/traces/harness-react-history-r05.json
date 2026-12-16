@@ -1,0 +1,66 @@
+{
+  "version": "0.1",
+  "trace_id": "harness-react-history-r05",
+  "task": "Summarise the history of cloud computing in three sentences. Use Wikipedia.",
+  "source": {
+    "kind": "recorded",
+    "model": "muse-spark-1.3-contributor",
+    "agent": "minimal-loop",
+    "recorded_at": "2026-12-16"
+  },
+  "steps": [
+    {
+      "id": 1,
+      "type": "llm",
+      "latency_s": 2.4,
+      "input_tokens": 650,
+      "output_tokens": 199
+    },
+    {
+      "id": 2,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "Cloud_computing"
+      }
+    },
+    {
+      "id": 3,
+      "type": "llm",
+      "latency_s": 3.764,
+      "input_tokens": 2802,
+      "output_tokens": 246
+    },
+    {
+      "id": 4,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "History_of_cloud_computing"
+      }
+    },
+    {
+      "id": 5,
+      "type": "llm",
+      "latency_s": 3.031,
+      "input_tokens": 4083,
+      "output_tokens": 228
+    },
+    {
+      "id": 6,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "start_index": 5000,
+        "page": "History_of_cloud_computing"
+      }
+    },
+    {
+      "id": 7,
+      "type": "llm",
+      "latency_s": 8.037,
+      "input_tokens": 5404,
+      "output_tokens": 860
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+{
+  "version": "0.1",
+  "trace_id": "harness-react-faas-r02",
+  "task": "What is function as a service, and which cloud providers offer it? Use Wikipedia.",
+  "source": {
+    "kind": "recorded",
+    "model": "muse-spark-1.3-contributor",
+    "agent": "minimal-loop",
+    "recorded_at": "2026-12-16"
+  },
+  "steps": [
+    {
+      "id": 1,
+      "type": "llm",
+      "latency_s": 3.02,
+      "input_tokens": 652,
+      "output_tokens": 198
+    },
+    {
+      "id": 2,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "Function_as_a_service"
+      }
+    },
+    {
+      "id": 3,
+      "type": "llm",
+      "latency_s": 3.282,
+      "input_tokens": 1991,
+      "output_tokens": 351
+    },
+    {
+      "id": 4,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "Serverless_computing"
+      },
+      "group": 2
+    },
+    {
+      "id": 5,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "AWS_Lambda"
+      },
+      "group": 2
+    },
+    {
+      "id": 6,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "Google_Cloud_Functions"
+      },
+      "group": 2
+    },
+    {
+      "id": 7,
+      "type": "llm",
+      "latency_s": 3.379,
+      "input_tokens": 6412,
+      "output_tokens": 378
+    },
+    {
+      "id": 8,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "start_index": 5000,
+        "page": "Function_as_a_service"
+      },
+      "group": 3
+    },
+    {
+      "id": 9,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "start_index": 5000,
+        "page": "Serverless_computing"
+      },
+      "group": 3
+    },
+    {
+      "id": 10,
+      "type": "llm",
+      "latency_s": 4.714,
+      "input_tokens": 8289,
+      "output_tokens": 494
+    },
+    {
+      "id": 11,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "url": "https://en.wikipedia.org/wiki/Azure_Functions"
+      },
+      "error": "HTTPError: HTTP Error 500: Internal Server Error",
+      "group": 4
+    },
+    {
+      "id": 12,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "IBM_Cloud"
+      },
+      "group": 4
+    },
+    {
+      "id": 13,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "Oracle_Cloud"
+      },
+      "group": 4
+    },
+    {
+      "id": 14,
+      "type": "llm",
+      "latency_s": 7.639,
+      "input_tokens": 10834,
+      "output_tokens": 597
+    },
+    {
+      "id": 15,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "Microsoft_Azure"
+      },
+      "group": 5
+    },
+    {
+      "id": 16,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "url": "https://en.wikipedia.org/wiki/IBM_Cloud_Functions"
+      },
+      "error": "HTTPError: HTTP Error 500: Internal Server Error",
+      "group": 5
+    },
+    {
+      "id": 17,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "Oracle_Cloud_Infrastructure"
+      },
+      "group": 5
+    },
+    {
+      "id": 18,
+      "type": "llm",
+      "latency_s": 5.964,
+      "input_tokens": 14279,
+      "output_tokens": 511
+    },
+    {
+      "id": 19,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "start_index": 5000,
+        "max_length": 5000,
+        "page": "Microsoft_Azure"
+      }
+    },
+    {
+      "id": 20,
+      "type": "llm",
+      "latency_s": 8.749,
+      "input_tokens": 15503,
+      "output_tokens": 776
+    },
+    {
+      "id": 21,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "url": "https://en.wikipedia.org/wiki/Azure_Functions",
+        "max_length": 5000
+      },
+      "error": "HTTPError: HTTP Error 500: Internal Server Error"
+    },
+    {
+      "id": 22,
+      "type": "llm",
+      "latency_s": 6.587,
+      "input_tokens": 15635,
+      "output_tokens": 602
+    },
+    {
+      "id": 23,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "url": "https://en.wikipedia.org/wiki/Apache_OpenWhisk"
+      },
+      "error": "HTTPError: HTTP Error 500: Internal Server Error",
+      "group": 8
+    },
+    {
+      "id": 24,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "Cloud_computing"
+      },
+      "group": 8
+    },
+    {
+      "id": 25,
+      "type": "llm",
+      "latency_s": 11.601,
+      "input_tokens": 17885,
+      "output_tokens": 1154
+    }
+  ]
+}

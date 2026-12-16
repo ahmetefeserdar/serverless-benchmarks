@@ -1,0 +1,100 @@
+{
+  "version": "0.1",
+  "trace_id": "harness-react-faas-r05",
+  "task": "What is function as a service, and which cloud providers offer it? Use Wikipedia.",
+  "source": {
+    "kind": "recorded",
+    "model": "muse-spark-1.3-contributor",
+    "agent": "minimal-loop",
+    "recorded_at": "2026-12-16"
+  },
+  "steps": [
+    {
+      "id": 1,
+      "type": "llm",
+      "latency_s": 2.256,
+      "input_tokens": 652,
+      "output_tokens": 213
+    },
+    {
+      "id": 2,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "Function_as_a_service"
+      }
+    },
+    {
+      "id": 3,
+      "type": "llm",
+      "latency_s": 3.208,
+      "input_tokens": 1990,
+      "output_tokens": 378
+    },
+    {
+      "id": 4,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "Serverless_computing"
+      },
+      "group": 2
+    },
+    {
+      "id": 5,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "AWS_Lambda"
+      },
+      "group": 2
+    },
+    {
+      "id": 6,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "Google_Cloud_Functions"
+      },
+      "group": 2
+    },
+    {
+      "id": 7,
+      "type": "llm",
+      "latency_s": 5.127,
+      "input_tokens": 6412,
+      "output_tokens": 352
+    },
+    {
+      "id": 8,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "url": "https://en.wikipedia.org/wiki/Azure_Functions"
+      },
+      "error": "HTTPError: HTTP Error 500: Internal Server Error"
+    },
+    {
+      "id": 9,
+      "type": "llm",
+      "latency_s": 3.853,
+      "input_tokens": 6528,
+      "output_tokens": 254
+    },
+    {
+      "id": 10,
+      "type": "tool",
+      "tool": "web-fetch",
+      "args": {
+        "page": "Microsoft_Azure"
+      }
+    },
+    {
+      "id": 11,
+      "type": "llm",
+      "latency_s": 7.695,
+      "input_tokens": 8606,
+      "output_tokens": 713
+    }
+  ]
+}
