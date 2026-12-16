@@ -108,8 +108,11 @@ Harness sessions (E13, web-fetch only; one-call **modelled** = per-step's measur
 | history plan-execute (5) | GCP | 2.0–4.0 s | 1–2 | 8.5–12 s | 2.6–4.4× |
 
 (Invocations below E13's fetch counts: fetches that failed while recording, e.g. non-existent pages,
-are skipped in replay.) Cold calls on GCP: 7 runs with a call on a new instance, all among the first
-calls after the deploy or the first of a new trace; no divergence in any replay.
+are skipped in replay.) Cold calls on GCP: 7 one-call runs (of 24) had 1–2 calls on a new instance:
+the web-fetches that run beside the open session need instances of their own (one request per
+instance, D13), and some start new ones. No per-step run had a cold call; no replay diverged. The cold
+fetches add a few seconds to one-call's measured bill (e.g. r02: 30.2 s with 2 cold vs ~18 s typical),
+small next to its 3–13 min of waits.
 
 ## Verdict
 - **H1 half right, corrected per the rule.** Locally one-call +2.6–3.3% (in 5%), per-step −3.2% with a
