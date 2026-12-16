@@ -145,6 +145,14 @@ def replay_session_per_step(rows, rep, span_steps, tools, latency_scale, log):
             rows.append({"rep": rep, "step": sid, "type": "llm", "wall_s": dt})
             log(f"{sid:2}. {dt:6.2f}s  LLM  think")
             continue
+        if "session" not in s:
+            # a stateless tool called between two steps of the session (e.g. a web-fetch in the
+            # middle of a coding session): its own invocation, in its place; failed ones are skipped
+            if not s.get("error"):
+                _, out, dt = timed_call(tools, s)
+                rows.append(tool_row(rep, s, out, dt, 1))
+                log(f"{sid:2}. {dt:6.2f}s  TOOL {s['tool']:11} cold={str(out.get('is_cold')):5} [inside the session span]")
+            continue
         event = dict(defaults)
         event.update({"trace": [inner_step(s)], "llm_scale": 0.0,
                       "session": {"id": first["session"], "load": key, "save": "changed"}})
@@ -209,9 +217,16 @@ def replay_once(trace, tools, latency_scale, rep, verbose, session_mode="one-cal
 
         if "session" in step:
             span = [j for j in session_span(steps, i) if j not in skip]
-            stray = [steps[j].get("id") for j in span if steps[j]["type"] == "tool" and "session" not in steps[j]]
-            if stray:
-                raise ValueError(f"tool calls without the session inside the session span: steps {stray}")
+            stray = [j for j in span if steps[j]["type"] == "tool" and "session" not in steps[j]]
+            if stray and session_mode == "one-call":
+                # Stateless calls between steps of the session (e.g. a web-fetch in the middle of a
+                # coding session) run as their own invocations beside the open session, which replays
+                # only its own steps. The session is then not open while they run: one-call is billed
+                # slightly less than an agent holding the function open through them would be.
+                pool = concurrent.futures.ThreadPoolExecutor()
+                side_calls = list(side_calls) + [pool.submit(timed_call, tools, steps[j])
+                                                 for j in stray if not steps[j].get("error")]
+                span = [j for j in span if j not in stray]
 
         if "session" in step and session_mode == "per-step":
             replay_session_per_step(rows, rep, [steps[j] for j in span], tools, latency_scale, log)
