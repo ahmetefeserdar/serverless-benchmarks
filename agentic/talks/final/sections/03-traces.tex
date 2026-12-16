@@ -10,10 +10,24 @@
     \end{itemize}
     \todo{E1b: two more tasks (recorded 15.12)}
     \column{0.5\textwidth}
-    \textbf{code-exec (Ahmet, 17 sessions)}
+    \textbf{code-exec (17 sessions: fix a bugged repo)}
     \begin{itemize}
       \item 3 harnesses: minimal loop, Claude Code + our tools (MCP), Claude Code own tools
-      \item \todo{Ahmet: sessions table, harness effect}
     \end{itemize}
+    {\footnotesize\setlength{\tabcolsep}{3pt}
+    \begin{tabular}{lccc}
+      \toprule
+      sessions & turns & tools & wait/turn \\
+      \midrule
+      easy, 1 bug (12)     & 6--13  & 7--15  & 1.1--2.0\,s \\
+      hard, minimal (3)    & 28--40 & 37--45 & 5.2--7.5\,s \\
+      hard, Claude Code (2) & 29--34 & 27--37 & 2.2--2.4\,s \\
+      \bottomrule
+    \end{tabular}}
+    {\small
+    \begin{itemize}
+      \item 16/17 fixed (one hard run ran out of turns)
+      \item same model, other harness: Claude Code waits 2--3$\times$ less per turn on the hard task
+    \end{itemize}}
   \end{columns}
 \end{frame}
