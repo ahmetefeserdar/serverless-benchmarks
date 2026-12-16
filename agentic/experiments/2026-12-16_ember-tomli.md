@@ -36,5 +36,17 @@ model moves the per-turn wait, and with it where a workload sits relative to the
 the per-turn wait little on this task; otherwise the model is listed beside the harness as a factor that
 moves a workload relative to the break-even.
 
+## E12b: Ember on click hard (added 2026-12-16 15:50, before these runs)
+The tomli runs (r00–r05, done) are short, so the two models are hard to tell apart there. E12b runs
+E10's task (combined web-fetch + code-exec on click hard, same task text, `--max-turns 45`) with
+`muse-ember-1.1`: 2–3 sessions, sequential, at the same time as the E10 Spark runs and on the same
+`720.code-exec` container (SeBS reuses one container per benchmark locally; every session has its own
+workspace key). Traces: `agentic/traces/combined-click-hard-ember-rNN.json`.
+- **H4 (the task works).** At least 2 of 3 sessions end with all tests passing within 45 turns.
+- **H5 (latency).** Ember's median per turn lies within ±30% of the E10 Spark sessions' median on the
+  same task (tomli: 1.41 vs 1.61 s), so between 5 and 13 s.
+*Rule:* as for H3: a difference above 30% lists the model as a factor; below, the model is reported as
+moving the wait little on both tasks.
+
 ## Results
 (pending)
