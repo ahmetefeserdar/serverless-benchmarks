@@ -1,4 +1,22 @@
 % Elif
 \begin{frame}{Cost of handing state over (740.pipeline, E7)}
-  \todo{Elif: figure data/2026-12-10\_handoff/handoff.png and the decision rule}
+  \begin{columns}[T]
+    \column{0.57\textwidth}
+    \includegraphics[width=\linewidth]{handoff.png}\\[-0.1em]
+    {\scriptsize produce $\rightarrow$ consume, 10\,KB--20\,MB, 10 reps each, GCP \texttt{europe-west1}
+    512\,MB and local. Repeated the next day: medians within 1--15\%, same conclusions.}
+    \column{0.41\textwidth}
+    \small
+    \begin{itemize}
+      \item \textbf{storage}: 0.41\,s $+$ 0.044\,s/MB on GCP
+            (half of the 0.41\,s: laptop $\leftrightarrow$ Belgium).
+      \item \textbf{inline}: cheaper below \textbf{$\sim$0.5\,MB}, then 5$\times$ steeper.
+            Local server rejects $>$100\,KB.
+      \item \textbf{real workspaces} (0.2--0.4\,MB): \textbf{$\approx$0.4\,s per step};
+            1\,s only at $\sim$13\,MB.
+    \end{itemize}
+    \vspace{0.3em}
+    \textbf{Rule:} per step stays cheaper while hand-off $<$ model wait per turn (1--7\,s).
+    Persistent state $>$0.5\,MB: through storage.
+  \end{columns}
 \end{frame}
