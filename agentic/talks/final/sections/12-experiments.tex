@@ -1,0 +1,25 @@
+% backup
+\begin{frame}{Backup: the experiments}
+  {\scriptsize\setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lll}
+    \toprule
+    & question & answer \\
+    \midrule
+    E1, E1b & how long does a model turn take? (web-fetch, 3 tasks)        & 2.7--5.6\,s median, grows with context \\
+    E2      & does the network matter? (pseudo-internet, injected delay)   & barely: +4.7\% at 200\,ms \\
+    E3      & one call per session vs per tool call, local                   & break-even 0.07\,s per turn \\
+    E4      & same on GCP, calls on fresh instances (churn)                  & break-even 2.4\,s per turn \\
+    E5      & same on GCP, warm instances (stable)                           & break-even 0.7\,s per turn \\
+    E7      & what does handing state between calls cost?                    & 0.41\,s + 0.044\,s/MB on GCP \\
+    E8, E9  & real sessions, web-fetch + code-exec, small repo               & per tool call 1.6--1.9$\times$ cheaper on GCP \\
+    E10, E11 & real sessions on a large repo, replayed local + GCP           & 8--22$\times$ cheaper on GCP \\
+    E12     & same tasks, another model (Ember)                              & 4$\times$ shorter turns $\to$ 2.7--3.8$\times$ \\
+    E13     & two harnesses on web-fetch: ReAct vs plan-and-execute          & 2 calls instead of 5--12, $-60\%$ model time \\
+    browser & keep the browser open for the whole session?                   & per action bills less on time alone \\
+    code-exec & 17 sessions, 3 harnesses, 4 ways to invoke                  & per tool call 1.8--17$\times$ cheaper on GCP \\
+    \bottomrule
+  \end{tabular}}
+
+  \vspace{0.5em}
+  {\scriptsize Each experiment: one file in \texttt{agentic/experiments/}, hypothesis committed before the run.}
+\end{frame}

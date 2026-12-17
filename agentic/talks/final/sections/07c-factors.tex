@@ -1,23 +1,19 @@
 % Ivan
-\begin{frame}{What moves the gain: workload, model, harness (E10--E13, GCP)}
-  {\small\setlength{\tabcolsep}{4pt}\begin{tabular}{lcccc}
+\begin{frame}{What moves the gain (GCP)}
+  {\small\begin{tabular}{lccc}
     \toprule
-    sessions (web-fetch + code-exec) & wait / turn & per tool call cheaper & end to end & break-even / turn \\
+    real sessions: look up docs, then fix code & model wait / turn & per tool call cheaper & slower by \\
     \midrule
-    tomli, Spark (E9, 6)        & 1.7\,s & 1.6--1.9$\times$ & +29--34\% & 0.8--1.0\,s \\
-    click hard, Spark (E10, 9)  & 8.0\,s & \textbf{8--22$\times$} & \textbf{+1--3\%} & 0.3\,s \\
-    click hard, Ember (E12, 3)  & 2.0\,s & 2.7--3.8$\times$ & +9--11\% & 0.4\,s \\
+    small repo (\texttt{tomli}, 1 bug), Spark          & 1.7\,s & 1.6--1.9$\times$ & 29--34\% \\
+    large repo (\texttt{click}, 2 bugs), Spark          & 8.0\,s & \textbf{8--22$\times$} & \textbf{1--3\%} \\
+    large repo (\texttt{click}, 2 bugs), Ember         & 2.0\,s & 2.7--3.8$\times$ & 9--11\% \\
     \bottomrule
   \end{tabular}}
-  \vspace{0.5em}
-  \begin{itemize}\small
-    \item \textbf{Workload:} long sessions on a larger repository wait 3--13\,min on the model; one call per
-          session pays all of it. All 18 sessions in the table fixed the bugs.
-    \item \textbf{Model:} Ember waits 4$\times$ less per turn on the same task $\to$ the gain shrinks to
-          2.7--3.8$\times$, still above the break-even.
-    \item \textbf{Harness} (web-fetch, same model): plan-and-execute instead of a ReAct loop: 2 calls instead
-          of 5--12, model time $-60\%$, per-step bill 12--25\,s $\to$ 1.7--2.0\,s.
+  \vspace{0.8em}
+  \begin{itemize}
+    \item \textbf{Workload:} longer sessions wait longer on the model $\to$ bigger gain.
+    \item \textbf{Model:} a faster model (Ember) $\to$ smaller gain.
+    \item \textbf{Harness:} asking for all pages at once (plan-and-execute) instead of one by one
+          (ReAct loop): 2 calls instead of 5--12.
   \end{itemize}
-  {\scriptsize Hybrid replay: waits added by calculation, checked against real-time replays
-  (per-step on GCP +12.5\% after real pauses, corrected).}
 \end{frame}
