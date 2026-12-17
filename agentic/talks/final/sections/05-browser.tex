@@ -2,19 +2,20 @@
 \begin{frame}{Browser: per-action bills less (730.browser)}
   \begin{columns}[T]
     \column{0.52\textwidth}
-    \begin{itemize}\small
-      \item 9 Muse recordings, all tasks done. One call per session, tab kept open.
+    \begin{itemize}\small\setlength{\itemsep}{1pt}
+      \item Goal: what does a browser agent cost when the tab stays open for the whole session?
+      \item Record Muse on the laptop (9 sessions, all finished), then replay as one function call.
             On Google Cloud, Chromium is inside the container.
       \item Three saved websites, never the live internet:
             a one-field contact form;
             the Wikipedia article ``Serverless computing'';
             a shop with 2\,000 products.
       \item Waiting for the model is \textbf{67--93\%} of that bill.
-      \item A new browser per action costs \textbf{0.9--1.5\,s}
-            $\to$ break-even \textbf{0.6--1.4\,s} per model turn.
+            A new browser per action costs \textbf{0.9--1.5\,s}
+            $\to$ break-even \textbf{0.6--1.4\,s} per turn.
       \item Muse turns are longer in every recording $\to$ \textbf{per-action bills less},
             same direction as code-exec. The tab stays open because the cart and form
-            live in the page, not because that bill is smaller.
+            live in the page.
     \end{itemize}
     \column{0.46\textwidth}
     {\footnotesize\setlength{\tabcolsep}{3pt}
