@@ -3,9 +3,12 @@
   \begin{columns}[T]
     \column{0.52\textwidth}
     \begin{itemize}\small
-      \item 9 Muse recordings, all tasks done: contact form, Wikipedia look-up, shop with 2\,000 products.
-      \item Measured as one invocation, tab kept open (D14); on GCP as a Cloud Run
-            container with Chromium (D15).
+      \item 9 Muse recordings, all tasks done. One call per session, tab kept open.
+            On Google Cloud, Chromium is inside the container.
+      \item Three saved websites, never the live internet:
+            a one-field contact form;
+            the Wikipedia article ``Serverless computing'';
+            a shop with 2\,000 products.
       \item Waiting for the model is \textbf{67--93\%} of that bill.
       \item A new browser per action costs \textbf{0.9--1.5\,s}
             $\to$ break-even \textbf{0.6--1.4\,s} per model turn.
@@ -17,7 +20,7 @@
     {\footnotesize\setlength{\tabcolsep}{3pt}
     \begin{tabular}{lcccc}
       \toprule
-      GCP & actions & billed & waiting & break-even \\
+      site & actions & billed & waiting & break-even \\
       \midrule
       form    & 3     & 6.5--7.7\,s & 67--69\% & 0.8--1.0\,s \\
       wiki    & 4--12 & 37--165\,s  & 79--92\% & 1.1--1.2\,s \\
@@ -28,6 +31,6 @@
     \vspace{0.6em}
     {\scriptsize Estimate only: restoring the cart or form would raise the break-even.
     It would still have to pass the Muse turns before keep-open bills less.
-    Shop replays do not always reproduce the page text (GCP 0/3); timing still consistent.}
+    Shop replays do not always reproduce the page text (Google Cloud: 0/3); timing still consistent.}
   \end{columns}
 \end{frame}
